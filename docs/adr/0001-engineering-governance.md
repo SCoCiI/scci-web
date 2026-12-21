@@ -45,6 +45,29 @@ SCCI（Safety Committee of Chinese in Ireland，爱尔兰华人安全委员会�
 - 仓库归属组织（`SCoCiI`）而非个人账号，便于未来加入其他维护者、转移所有权。
 - 组织事务使用专用的 GitHub 账号，不使用维护者的个人账号，避免公开仓库暴露个人身份。
 
+### 5. 单一仓库（monorepo），使用 pnpm workspaces，不引入 Turborepo
+
+状态：已接受
+
+- 前端、后端与共享代码（如 zod schema，ADR-0004 §4）放在同一仓库，一次 PR 即可完成跨端修改，CI 一次验证全部代码。
+- 包管理器使用 **pnpm**：原生支持 workspaces，依赖安装快、占用磁盘少，并严格隔离未声明的依赖，避免「本地能跑、CI 失败」。
+- 不引入 Turborepo、Nx 等构建编排工具：只有两个应用和少量共享包，pnpm 的 workspace 过滤与递归命令已经足够；构建变慢时再评估。
+- 具体目录结构在 SPEC 中确定。
+
+备选方案：
+- npm workspaces：无需额外安装，但依赖隔离不严格，安装较慢。
+- 前后端分仓：边界更硬，但共享 schema 需要发布内部包，跨端修改要多个 PR。
+
+### 6. 单元测试使用 Vitest，端到端测试使用 Playwright
+
+状态：已接受
+
+- **Vitest**：前后端共用一套单元测试框架；原生支持 TypeScript 与 ESM，无需额外编译配置，API 与 Jest 兼容。
+- **Playwright**：端到端测试，按 ADR-0002 §7 以手机、平板、桌面三种视口运行。
+- 两者均纳入 CI（ADR-0005 §2）。
+
+备选方案：Jest。生态成熟，但对 ESM 与 TypeScript 需要额外配置，速度较慢。
+
 ## 后果
 
 - 每个功能开发前都有文档成本，但换来可追溯性，也让 AI 辅助开发有明确约束。
@@ -57,3 +80,4 @@ SCCI（Safety Committee of Chinese in Ireland，爱尔兰华人安全委员会�
 ## 变更记录
 
 - 2026-12-20：初版。
+- 2026-12-21：新增 §5（monorepo 与 pnpm）、§6（Vitest 与 Playwright）。
