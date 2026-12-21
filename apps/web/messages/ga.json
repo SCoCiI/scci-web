@@ -54,5 +54,24 @@
     "downloadPdfHint": "Leagan oifigiúil i mBéarla, i Sínis Shimplithe, i Sínis Thraidisiúnta agus i nGaeilge (4 leathanach).",
     "unofficialNotice": "Is aistriúchán neamhoifigiúil é seo, curtha ar fáil mar threoir amháin. Foilsítear an Dearbhú Bunaidh go hoifigiúil i mBéarla, i Sínis Shimplithe, i Sínis Thraidisiúnta agus i nGaeilge. Má tá aon difríocht ann, is é an leagan Béarla a bheidh i réim.",
     "officialVersions": "Leaganacha oifigiúla:"
+  },
+  "pastEvents": {
+    "title": "Imeachtaí roimhe seo",
+    "intro": "Imeachtaí a d'eagraigh an Coiste nó ar ghlac sé páirt iontu.",
+    "sort": "Sórtáil",
+    "newest": "Is nuaí ar dtús",
+    "oldest": "Is sine ar dtús",
+    "place": "Áit",
+    "allPlaces": "Gach áit",
+    "empty": "Níl aon imeachtaí roimhe seo fós.",
+    "previous": "Roimhe",
+    "next": "Ar aghaidh",
+    "pageStatus": "Leathanach {page} de {total}",
+    "photoCredit": "Grianghraf: {author}",
+    "pagination": "Uimhriú leathanach",
+    "date": "Dáta"
+  },
+  "places": {
+    "dublin": "Baile Átha Cliath"
   }
 }

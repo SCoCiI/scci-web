@@ -54,5 +54,24 @@
     "downloadPdfHint": "正式版本，含英文、简体中文、繁体中文和爱尔兰语（共 4 页）。",
     "unofficialNotice": "本页为非正式译本，仅供参考。《共同宣言》以英文、简体中文、繁体中文和爱尔兰语正式发布；如有出入，以英文版为准。",
     "officialVersions": "正式版本："
+  },
+  "pastEvents": {
+    "title": "过往活动",
+    "intro": "委员会举办或参与的活动。",
+    "sort": "排序",
+    "newest": "从新到旧",
+    "oldest": "从旧到新",
+    "place": "地点",
+    "allPlaces": "全部地点",
+    "empty": "暂无过往活动。",
+    "previous": "上一页",
+    "next": "下一页",
+    "pageStatus": "第 {page} 页，共 {total} 页",
+    "photoCredit": "照片：{author}",
+    "pagination": "分页",
+    "date": "日期"
+  },
+  "places": {
+    "dublin": "都柏林"
   }
 }

@@ -54,5 +54,24 @@
     "downloadPdfHint": "Official version in English, Simplified Chinese, Traditional Chinese and Irish (4 pages).",
     "unofficialNotice": "This is an unofficial translation, provided for reference only. The Founding Declaration is officially published in English, Simplified Chinese, Traditional Chinese and Irish. If there is any difference, the English version prevails.",
     "officialVersions": "Official versions:"
+  },
+  "pastEvents": {
+    "title": "Past events",
+    "intro": "Events organised or joined by the Committee.",
+    "sort": "Sort",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "place": "Location",
+    "allPlaces": "All locations",
+    "empty": "No past events yet.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageStatus": "Page {page} of {total}",
+    "photoCredit": "Photo: {author}",
+    "pagination": "Pagination",
+    "date": "Date"
+  },
+  "places": {
+    "dublin": "Dublin"
   }
 }

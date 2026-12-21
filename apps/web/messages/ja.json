@@ -54,5 +54,24 @@
     "downloadPdfHint": "英語・簡体字中国語・繁体字中国語・アイルランド語の正式版（全4ページ）。",
     "unofficialNotice": "これは参考のための非公式翻訳です。設立宣言は英語、簡体字中国語、繁体字中国語、アイルランド語で正式に発表されています。内容に相違がある場合は、英語版が優先されます。",
     "officialVersions": "正式版："
+  },
+  "pastEvents": {
+    "title": "過去のイベント",
+    "intro": "当委員会が主催または参加したイベントです。",
+    "sort": "並べ替え",
+    "newest": "新しい順",
+    "oldest": "古い順",
+    "place": "場所",
+    "allPlaces": "すべての場所",
+    "empty": "過去のイベントはまだありません。",
+    "previous": "前へ",
+    "next": "次へ",
+    "pageStatus": "{page} / {total} ページ",
+    "photoCredit": "写真：{author}",
+    "pagination": "ページ送り",
+    "date": "日付"
+  },
+  "places": {
+    "dublin": "ダブリン"
   }
 }

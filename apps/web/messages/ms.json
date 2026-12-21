@@ -54,5 +54,24 @@
     "downloadPdfHint": "Versi rasmi dalam bahasa Inggeris, Cina Ringkas, Cina Tradisional dan Ireland (4 halaman).",
     "unofficialNotice": "Ini ialah terjemahan tidak rasmi, untuk rujukan sahaja. Deklarasi Penubuhan diterbitkan secara rasmi dalam bahasa Inggeris, Cina Ringkas, Cina Tradisional dan Ireland. Sekiranya terdapat perbezaan, versi bahasa Inggeris diguna pakai.",
     "officialVersions": "Versi rasmi:"
+  },
+  "pastEvents": {
+    "title": "Acara lepas",
+    "intro": "Acara yang dianjurkan atau disertai oleh Jawatankuasa.",
+    "sort": "Isih",
+    "newest": "Terbaharu dahulu",
+    "oldest": "Terlama dahulu",
+    "place": "Lokasi",
+    "allPlaces": "Semua lokasi",
+    "empty": "Belum ada acara lepas.",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "pageStatus": "Halaman {page} daripada {total}",
+    "photoCredit": "Foto: {author}",
+    "pagination": "Penomboran halaman",
+    "date": "Tarikh"
+  },
+  "places": {
+    "dublin": "Dublin"
   }
 }

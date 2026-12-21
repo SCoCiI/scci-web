@@ -54,5 +54,24 @@
     "downloadPdfHint": "Opisyal na bersyon sa Ingles, Pinasimpleng Tsino, Tradisyonal na Tsino at Irish (4 na pahina).",
     "unofficialNotice": "Ito ay isang di-opisyal na salin, para sa sanggunian lamang. Opisyal na inilathala ang Pahayag ng Pagkakatatag sa Ingles, Pinasimpleng Tsino, Tradisyonal na Tsino at Irish. Kung may pagkakaiba, ang bersyong Ingles ang masusunod.",
     "officialVersions": "Mga opisyal na bersyon:"
+  },
+  "pastEvents": {
+    "title": "Mga nakaraang kaganapan",
+    "intro": "Mga kaganapang inorganisa o sinalihan ng Komite.",
+    "sort": "Ayusin",
+    "newest": "Pinakabago muna",
+    "oldest": "Pinakaluma muna",
+    "place": "Lugar",
+    "allPlaces": "Lahat ng lugar",
+    "empty": "Wala pang nakaraang kaganapan.",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "pageStatus": "Pahina {page} ng {total}",
+    "photoCredit": "Larawan: {author}",
+    "pagination": "Paglipat ng pahina",
+    "date": "Petsa"
+  },
+  "places": {
+    "dublin": "Dublin"
   }
 }
