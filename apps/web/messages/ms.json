@@ -45,5 +45,14 @@
   "home": {
     "tagline": "Kami tidak akan berdiam diri. Kami menolak kebencian dan membalas keganasan dengan perpaduan.",
     "underConstruction": "Laman web kami sedang dibina. Lebih banyak kandungan akan datang tidak lama lagi."
+  },
+  "declaration": {
+    "title": "Deklarasi Penubuhan",
+    "description": "Deklarasi Penubuhan · Safety Committee of Chinese in Ireland",
+    "officialLanguagesNotice": "Deklarasi Penubuhan diterbitkan secara rasmi dalam bahasa Inggeris, Cina Ringkas, Cina Tradisional dan Ireland. Versi bahasa Inggeris dipaparkan di bawah. Versi rasmi lain:",
+    "downloadPdf": "Muat turun PDF",
+    "downloadPdfHint": "Versi rasmi dalam bahasa Inggeris, Cina Ringkas, Cina Tradisional dan Ireland (4 halaman).",
+    "unofficialNotice": "Ini ialah terjemahan tidak rasmi, untuk rujukan sahaja. Deklarasi Penubuhan diterbitkan secara rasmi dalam bahasa Inggeris, Cina Ringkas, Cina Tradisional dan Ireland. Sekiranya terdapat perbezaan, versi bahasa Inggeris diguna pakai.",
+    "officialVersions": "Versi rasmi:"
   }
 }

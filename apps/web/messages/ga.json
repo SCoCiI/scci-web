@@ -45,5 +45,14 @@
   "home": {
     "tagline": "Ní fhanfaimid inár dtost. Diúltaímid don fhuath, agus freagraímid an foréigean le dlúthpháirtíocht.",
     "underConstruction": "Tá ár suíomh gréasáin á thógáil. Beidh tuilleadh ábhair ar fáil go luath."
+  },
+  "declaration": {
+    "title": "Dearbhú Bunaidh",
+    "description": "Dearbhú Bunaidh Choiste Sábháilteachta na Síneach in Éirinn: cé sinn féin, an méid a dhéanfaimid agus na prionsabail a sheasaimid leo.",
+    "officialLanguagesNotice": "Foilsítear an Dearbhú Bunaidh go hoifigiúil i mBéarla, i Sínis Shimplithe, i Sínis Thraidisiúnta agus i nGaeilge. Taispeántar an leagan Béarla thíos. Leaganacha oifigiúla eile:",
+    "downloadPdf": "Íoslódáil PDF",
+    "downloadPdfHint": "Leagan oifigiúil i mBéarla, i Sínis Shimplithe, i Sínis Thraidisiúnta agus i nGaeilge (4 leathanach).",
+    "unofficialNotice": "Is aistriúchán neamhoifigiúil é seo, curtha ar fáil mar threoir amháin. Foilsítear an Dearbhú Bunaidh go hoifigiúil i mBéarla, i Sínis Shimplithe, i Sínis Thraidisiúnta agus i nGaeilge. Má tá aon difríocht ann, is é an leagan Béarla a bheidh i réim.",
+    "officialVersions": "Leaganacha oifigiúla:"
   }
 }

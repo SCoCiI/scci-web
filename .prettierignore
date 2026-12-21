@@ -7,3 +7,4 @@ chat_history/
 # Documentation is hand-formatted (CJK tables do not align well under Prettier).
 *.md
 LICENSE
+apps/web/content/**/*.mdx

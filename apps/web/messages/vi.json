@@ -45,5 +45,14 @@
   "home": {
     "tagline": "Chúng tôi sẽ không im lặng. Chúng tôi khước từ thù hận và đáp lại bạo lực bằng tình đoàn kết.",
     "underConstruction": "Trang web đang được xây dựng. Nội dung sẽ sớm được cập nhật."
+  },
+  "declaration": {
+    "title": "Tuyên bố thành lập",
+    "description": "Tuyên bố thành lập · Safety Committee of Chinese in Ireland",
+    "officialLanguagesNotice": "Tuyên bố thành lập được công bố chính thức bằng tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể và tiếng Ireland. Dưới đây là bản tiếng Anh. Các bản chính thức khác:",
+    "downloadPdf": "Tải PDF",
+    "downloadPdfHint": "Bản chính thức bằng tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể và tiếng Ireland (4 trang).",
+    "unofficialNotice": "Đây là bản dịch không chính thức, chỉ để tham khảo. Tuyên bố thành lập được công bố chính thức bằng tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể và tiếng Ireland. Nếu có khác biệt, bản tiếng Anh được ưu tiên áp dụng.",
+    "officialVersions": "Các bản chính thức:"
   }
 }

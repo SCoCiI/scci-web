@@ -45,5 +45,14 @@
   "home": {
     "tagline": "私たちは沈黙しません。憎しみを拒み、暴力には連帯で応えます。",
     "underConstruction": "ウェブサイトは現在準備中です。近日中に内容を追加します。"
+  },
+  "declaration": {
+    "title": "設立宣言",
+    "description": "設立宣言 · Safety Committee of Chinese in Ireland",
+    "officialLanguagesNotice": "設立宣言は英語、簡体字中国語、繁体字中国語、アイルランド語で正式に発表されています。以下は英語版です。その他の正式版：",
+    "downloadPdf": "PDF をダウンロード",
+    "downloadPdfHint": "英語・簡体字中国語・繁体字中国語・アイルランド語の正式版（全4ページ）。",
+    "unofficialNotice": "これは参考のための非公式翻訳です。設立宣言は英語、簡体字中国語、繁体字中国語、アイルランド語で正式に発表されています。内容に相違がある場合は、英語版が優先されます。",
+    "officialVersions": "正式版："
   }
 }

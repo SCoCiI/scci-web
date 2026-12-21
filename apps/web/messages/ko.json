@@ -45,5 +45,14 @@
   "home": {
     "tagline": "우리는 침묵하지 않겠습니다. 증오를 거부하고, 폭력에는 연대로 답합니다.",
     "underConstruction": "웹사이트를 준비하고 있습니다. 곧 더 많은 내용이 추가됩니다."
+  },
+  "declaration": {
+    "title": "창립 선언문",
+    "description": "창립 선언문 · Safety Committee of Chinese in Ireland",
+    "officialLanguagesNotice": "창립 선언문은 영어, 중국어 간체, 중국어 번체, 아일랜드어로 공식 발표되었습니다. 아래는 영어판입니다. 다른 공식 판본:",
+    "downloadPdf": "PDF 다운로드",
+    "downloadPdfHint": "영어, 중국어 간체, 중국어 번체, 아일랜드어 공식판(총 4쪽).",
+    "unofficialNotice": "이 글은 참고용 비공식 번역본입니다. 창립 선언문은 영어, 중국어 간체, 중국어 번체, 아일랜드어로 공식 발표되었습니다. 내용에 차이가 있을 경우 영어판이 우선합니다.",
+    "officialVersions": "공식 판본:"
   }
 }
