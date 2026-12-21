@@ -11,7 +11,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
 
   return (
     <section className="relative overflow-hidden">
-      <div className="bg-brand-gradient absolute inset-x-0 top-0 h-64 opacity-15" aria-hidden />
+      <div className="absolute inset-x-0 top-0 h-64 bg-brand-gradient opacity-15" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <p className="text-sm font-medium tracking-wide text-brand-500">{ORG.names.ga}</p>
         <h1 className="mt-3 max-w-3xl text-3xl leading-tight font-bold text-brand-700 sm:text-5xl">

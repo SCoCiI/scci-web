@@ -12,11 +12,10 @@
   --color-yellow: #fcde5a;
 
   --font-sans:
-    var(--font-noto-sans), "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP",
-    "Noto Sans KR", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Sans Bengali",
-    "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Gurmukhi", "Noto Sans Sinhala",
-    "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei",
-    "Microsoft JhengHei", system-ui, sans-serif;
+    var(--font-noto-sans), "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR",
+    "Noto Sans Thai", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Malayalam", "Noto Sans Tamil",
+    "Noto Sans Gurmukhi", "Noto Sans Sinhala", "PingFang SC", "PingFang TC", "Hiragino Sans",
+    "Apple SD Gothic Neo", "Microsoft YaHei", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
 /* Urdu reads better in Nastaliq; fall back to any Arabic-script system font. */

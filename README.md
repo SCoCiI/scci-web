@@ -17,7 +17,7 @@ This repository contains the organisation's website:
 
 ## Project status
 
-Design phase. Architecture decisions and the product requirements overview are written; no application code yet.
+Early development. Architecture decisions, the product requirements overview and the public site shell (header, footer, language switcher, 404 page) are in place; feature pages are next.
 
 ## Principles
 
@@ -52,6 +52,19 @@ Every feature starts with a PRD; technical decisions are recorded as ADRs, and f
 
 See [`docs/adr/`](docs/adr/) for the reasoning behind each choice.
 
+## Development
+
+Requires Node.js 24 (see `.nvmrc`) and pnpm.
+
+```sh
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm test
+pnpm build && pnpm e2e
+```
+
+Every pull request runs the same checks, plus a secret scan, in GitHub Actions.
+
 ## Contact
 
 - Email: chinesesafetyie@zohomail.eu
@@ -78,7 +91,7 @@ Licensed under the [GNU Affero General Public License v3.0](LICENSE). If you run
 - **公开站点**：组织介绍、《共同宣言》、过往与未来活动、求助指引，以及经匿名化汇总的袭击事件统计。支持 20 种语言。
 - **内部后台**：仅限受邀志愿者使用，用于记录袭击事件、发布未来活动、发送邮件推送和管理用户。
 
-**项目状态**：设计阶段，已完成架构决策与产品需求总览，尚未开始编码。
+**项目状态**：开发初期。已完成架构决策、产品需求总览与公开站点框架（页头、页脚、语言切换、404 页面），接下来开发各功能页面。
 
 **原则**：代码公开、数据私有；公开站点不追踪访客、不嵌入第三方内容；袭击事件不记录姓名与联系方式；数据存放在爱尔兰境内。
 

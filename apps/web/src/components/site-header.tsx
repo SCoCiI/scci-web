@@ -14,11 +14,18 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div className="bg-brand-gradient h-1" aria-hidden />
+      <div className="h-1 bg-brand-gradient" aria-hidden />
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link href="/" className="shrink-0" aria-label={`${meta("siteName")} – ${t("home")}`}>
           {/* Square mark on small screens, horizontal logo from lg up. */}
-          <Image src="/brand/logo-mark.png" alt="" width={44} height={44} priority className="size-11 lg:hidden" />
+          <Image
+            src="/brand/logo-mark.png"
+            alt=""
+            width={44}
+            height={44}
+            priority
+            className="size-11 lg:hidden"
+          />
           <Image
             src="/brand/logo-horizontal.png"
             alt=""

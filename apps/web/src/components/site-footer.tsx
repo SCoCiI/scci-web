@@ -18,7 +18,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-16 bg-brand-700 text-white">
-      <div className="bg-brand-gradient h-1" aria-hidden />
+      <div className="h-1 bg-brand-gradient" aria-hidden />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div
@@ -43,7 +43,9 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">{t("contactHeading")}</h2>
+            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">
+              {t("contactHeading")}
+            </h2>
             <ul className="mt-3 space-y-2">
               <li>
                 <a
@@ -69,7 +71,9 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">{t("linksHeading")}</h2>
+            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">
+              {t("linksHeading")}
+            </h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 md:grid-cols-1">
               {links.map((l) => (
                 <li key={l.href}>
@@ -82,7 +86,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-white/20 pt-6 text-sm text-white/70">{t("copyright", { year })}</p>
+        <p className="mt-10 border-t border-white/20 pt-6 text-sm text-white/70">
+          {t("copyright", { year })}
+        </p>
       </div>
     </footer>
   );

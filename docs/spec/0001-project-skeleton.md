@@ -1,6 +1,6 @@
 # SPEC-0001 工程骨架
 
-- 状态：草稿
+- 状态：已确认（部分实施）
 - 日期：2026-12-21
 - 相关 ADR：0001 §5–§6、0002、0003、0004、0005、0007、0008
 
@@ -53,7 +53,7 @@ scci-web/
 
 | 项目 | 选择 |
 |---|---|
-| Node.js | 初始化时的 Active LTS 版本，用 `.nvmrc` 与 `package.json` 的 `engines` 固定 |
+| Node.js | Node 24 LTS，用 `.nvmrc` 固定；`engines` 要求 `>=22.12`（Tailwind CSS 4 的依赖需要） |
 | 包管理 | pnpm workspaces（ADR-0001 §5）；`packageManager` 字段固定版本 |
 | 语言 | TypeScript，`strict` 模式，全部使用 ESM |
 | 代码检查 | ESLint（flat config）+ typescript-eslint |
@@ -141,7 +141,9 @@ GitHub Actions，按以下顺序执行，任一步失败即不能合并（ADR-00
 8. 构建 web 与 api
 9. 端到端测试（Playwright，三种视口）
 
-合并到 main 后的部署流程（备份 → 迁移 → 部署）待 AWS 资源就绪后补充到本 SPEC。
+第 7 步（空库迁移）待后端与 Prisma 引入后加入流水线。合并到 main 后的部署流程（备份 → 迁移 → 部署）待 AWS 资源就绪后补充到本 SPEC。
+
+流水线定义见 `.github/workflows/ci.yml`。
 
 ## 10. 容器化
 

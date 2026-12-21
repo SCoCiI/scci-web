@@ -23,7 +23,7 @@ export function MobileMenu({ showSubscribe }: { showSubscribe: boolean }) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Content className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden">
-          <div className="bg-brand-gradient h-1" aria-hidden />
+          <div className="h-1 bg-brand-gradient" aria-hidden />
           <div className="flex h-16 items-center justify-between border-b border-neutral-200 px-4">
             <Dialog.Title className="text-lg font-semibold text-brand-700">{t("menu")}</Dialog.Title>
             <Dialog.Close

@@ -11,7 +11,11 @@ function flatten(obj, prefix = "") {
     typeof v === "object" && v !== null ? flatten(v, `${prefix}${k}.`) : [[`${prefix}${k}`, String(v)]],
   );
 }
-const placeholders = (s) => [...s.matchAll(/\{\s*([a-zA-Z0-9_]+)/g)].map((m) => m[1]).sort().join(",");
+const placeholders = (s) =>
+  [...s.matchAll(/\{\s*([a-zA-Z0-9_]+)/g)]
+    .map((m) => m[1])
+    .sort()
+    .join(",");
 
 for (const dir of dirs) {
   const base = new Map(flatten(JSON.parse(readFileSync(join(dir, "en.json"), "utf8"))));
