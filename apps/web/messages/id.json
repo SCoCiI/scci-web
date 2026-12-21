@@ -45,5 +45,14 @@
   "home": {
     "tagline": "Kami tidak akan diam. Kami menolak kebencian dan menjawab kekerasan dengan solidaritas.",
     "underConstruction": "Situs web kami sedang dibangun. Konten lainnya akan segera hadir."
+  },
+  "declaration": {
+    "title": "Deklarasi Pendirian",
+    "description": "Deklarasi Pendirian · Safety Committee of Chinese in Ireland",
+    "officialLanguagesNotice": "Deklarasi Pendirian diterbitkan secara resmi dalam bahasa Inggris, Tionghoa Sederhana, Tionghoa Tradisional, dan Irlandia. Versi bahasa Inggris ditampilkan di bawah. Versi resmi lainnya:",
+    "downloadPdf": "Unduh PDF",
+    "downloadPdfHint": "Versi resmi dalam bahasa Inggris, Tionghoa Sederhana, Tionghoa Tradisional, dan Irlandia (4 halaman).",
+    "unofficialNotice": "Ini adalah terjemahan tidak resmi, hanya sebagai rujukan. Deklarasi Pendirian diterbitkan secara resmi dalam bahasa Inggris, Tionghoa Sederhana, Tionghoa Tradisional, dan Irlandia. Jika terdapat perbedaan, versi bahasa Inggris yang berlaku.",
+    "officialVersions": "Versi resmi:"
   }
 }

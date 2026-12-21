@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
-import { AtSign, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import { InstagramIcon } from "./icons/instagram-icon";
 import { Link } from "@/i18n/navigation";
 import { ORG } from "@/lib/site";
 
@@ -63,7 +64,7 @@ export function SiteFooter() {
                   target="_blank"
                   className="inline-flex min-h-11 items-center gap-2 break-all hover:underline"
                 >
-                  <AtSign className="size-4 shrink-0" aria-hidden />
+                  <InstagramIcon className="size-4 shrink-0" />
                   {ORG.instagram.handle}
                 </a>
               </li>

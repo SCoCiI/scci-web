@@ -45,5 +45,14 @@
   "home": {
     "tagline": "不再沉默，拒绝仇恨，以团结回应暴力。",
     "underConstruction": "网站正在建设中，更多内容即将上线。"
+  },
+  "declaration": {
+    "title": "共同宣言",
+    "description": "爱尔兰华人安全委员会《共同宣言》：我们是谁、我们将做什么，以及我们坚持的原则。",
+    "officialLanguagesNotice": "《共同宣言》以英文、简体中文、繁体中文和爱尔兰语正式发布，以下显示英文版本。其他正式版本：",
+    "downloadPdf": "下载 PDF",
+    "downloadPdfHint": "正式版本，含英文、简体中文、繁体中文和爱尔兰语（共 4 页）。",
+    "unofficialNotice": "本页为非正式译本，仅供参考。《共同宣言》以英文、简体中文、繁体中文和爱尔兰语正式发布；如有出入，以英文版为准。",
+    "officialVersions": "正式版本："
   }
 }

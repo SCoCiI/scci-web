@@ -61,3 +61,29 @@ test("footer shows the emergency notice", async ({ page }) => {
   await page.goto("/en");
   await expect(page.getByRole("note")).toContainText("999 or 112");
 });
+
+test.describe("Founding Declaration (PRD-0002)", () => {
+  test("shows the official Traditional Chinese text", async ({ page }) => {
+    await page.goto("/zh-hant/declaration");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("共同宣言");
+    await expect(page.getByRole("heading", { level: 2, name: "我們的原則" })).toBeVisible();
+    await expect(page.getByRole("note")).toHaveCount(1); // only the footer notice, no fallback notice
+    await expect(page.getByRole("link", { name: "下載 PDF" })).toHaveAttribute(
+      "href",
+      "/documents/scci-founding-declaration.pdf",
+    );
+  });
+
+  test("unofficial translations are marked at the top and bottom", async ({ page }) => {
+    await page.goto("/ja/declaration");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("設立宣言");
+    const notices = page.getByTestId("unofficial-notice");
+    await expect(notices).toHaveCount(2);
+    await expect(notices.first()).toContainText("非公式翻訳");
+    await expect(notices.first()).toContainText("英語版が優先");
+    await notices.first().getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/en\/declaration$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Founding Declaration");
+    await expect(page.getByTestId("unofficial-notice")).toHaveCount(0);
+  });
+});

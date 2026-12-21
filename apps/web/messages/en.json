@@ -45,5 +45,14 @@
   "home": {
     "tagline": "We will not stay silent. We reject hatred, and we answer violence with solidarity.",
     "underConstruction": "Our website is under construction. More content is coming soon."
+  },
+  "declaration": {
+    "title": "Founding Declaration",
+    "description": "The Founding Declaration of the Safety Committee of Chinese in Ireland: who we are, what we will do and the principles we stand by.",
+    "officialLanguagesNotice": "The Founding Declaration is officially published in English, Simplified Chinese, Traditional Chinese and Irish. The English version is shown below. Other official versions:",
+    "downloadPdf": "Download PDF",
+    "downloadPdfHint": "Official version in English, Simplified Chinese, Traditional Chinese and Irish (4 pages).",
+    "unofficialNotice": "This is an unofficial translation, provided for reference only. The Founding Declaration is officially published in English, Simplified Chinese, Traditional Chinese and Irish. If there is any difference, the English version prevails.",
+    "officialVersions": "Official versions:"
   }
 }

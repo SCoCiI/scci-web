@@ -45,5 +45,14 @@
   "home": {
     "tagline": "Hindi kami mananahimik. Tinatanggihan namin ang poot, at sinasagot namin ang karahasan ng pagkakaisa.",
     "underConstruction": "Ginagawa pa ang aming website. Darating ang iba pang nilalaman sa lalong madaling panahon."
+  },
+  "declaration": {
+    "title": "Pahayag ng Pagkakatatag",
+    "description": "Pahayag ng Pagkakatatag · Safety Committee of Chinese in Ireland",
+    "officialLanguagesNotice": "Opisyal na inilathala ang Pahayag ng Pagkakatatag sa Ingles, Pinasimpleng Tsino, Tradisyonal na Tsino at Irish. Ang bersyong Ingles ang ipinapakita sa ibaba. Iba pang opisyal na bersyon:",
+    "downloadPdf": "I-download ang PDF",
+    "downloadPdfHint": "Opisyal na bersyon sa Ingles, Pinasimpleng Tsino, Tradisyonal na Tsino at Irish (4 na pahina).",
+    "unofficialNotice": "Ito ay isang di-opisyal na salin, para sa sanggunian lamang. Opisyal na inilathala ang Pahayag ng Pagkakatatag sa Ingles, Pinasimpleng Tsino, Tradisyonal na Tsino at Irish. Kung may pagkakaiba, ang bersyong Ingles ang masusunod.",
+    "officialVersions": "Mga opisyal na bersyon:"
   }
 }

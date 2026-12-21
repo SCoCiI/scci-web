@@ -45,5 +45,14 @@
   "home": {
     "tagline": "不再沉默，拒絕仇恨，以團結回應暴力。",
     "underConstruction": "網站建置中，更多內容即將推出。"
+  },
+  "declaration": {
+    "title": "共同宣言",
+    "description": "愛爾蘭華人安全委員會《共同宣言》：我們是誰、我們將做什麼，以及我們堅持的原則。",
+    "officialLanguagesNotice": "《共同宣言》以英文、簡體中文、繁體中文及愛爾蘭語正式發布，以下顯示英文版本。其他正式版本：",
+    "downloadPdf": "下載 PDF",
+    "downloadPdfHint": "正式版本，含英文、簡體中文、繁體中文及愛爾蘭語（共 4 頁）。",
+    "unofficialNotice": "本頁為非正式譯本，僅供參考。《共同宣言》以英文、簡體中文、繁體中文及愛爾蘭語正式發布；如有出入，以英文版為準。",
+    "officialVersions": "正式版本："
   }
 }

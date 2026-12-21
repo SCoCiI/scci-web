@@ -44,3 +44,64 @@
     @apply outline-2 outline-offset-2 outline-brand-500;
   }
 }
+
+/* Long-form content (MDX). Logical properties only, so RTL works (ADR-0003 §7). */
+@layer components {
+  .prose-scci {
+    @apply text-[17px] leading-relaxed text-neutral-800;
+  }
+  .prose-scci h1 {
+    @apply text-3xl font-bold text-brand-700 sm:text-4xl;
+  }
+  .prose-scci .dateline {
+    @apply mt-2 text-sm font-medium tracking-widest text-brand-500 uppercase;
+  }
+  .prose-scci h2 {
+    @apply mt-12 mb-4 flex items-center gap-4 text-sm font-semibold tracking-widest text-brand-700 uppercase;
+  }
+  .prose-scci h2::after {
+    @apply h-px flex-1 bg-brand-100 content-[''];
+  }
+  .prose-scci p {
+    @apply mt-4;
+  }
+  .prose-scci > p:first-of-type {
+    @apply mt-8;
+  }
+  .prose-scci ul {
+    @apply mt-4 space-y-4;
+  }
+  .prose-scci li {
+    @apply relative ps-6;
+  }
+  .prose-scci li::before {
+    @apply absolute start-0 top-[0.6em] size-2.5 rounded-full bg-green content-[''];
+  }
+  .prose-scci strong {
+    @apply font-semibold text-brand-700;
+  }
+  .prose-scci a {
+    @apply text-brand-700 underline underline-offset-2 hover:text-brand-900;
+  }
+  .prose-scci .declaration-box {
+    @apply mt-10 rounded-xl border-s-4 border-green bg-brand-50 px-5 py-1 text-[15px];
+  }
+  .prose-scci .declaration-box p {
+    @apply my-4;
+  }
+  .prose-scci .declaration-closing {
+    @apply mt-10 grid gap-6 border-t border-brand-100 pt-8 md:grid-cols-2 md:items-end;
+  }
+  .prose-scci .declaration-closing p {
+    @apply mt-0;
+  }
+  .prose-scci .declaration-closing em {
+    @apply text-lg font-medium text-brand-700;
+  }
+  .prose-scci .declaration-closing p:last-child {
+    @apply text-sm text-neutral-600 md:col-start-2 md:text-end;
+  }
+  .prose-scci .declaration-closing p:last-child strong {
+    @apply text-base;
+  }
+}
