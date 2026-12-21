@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Safety Committee of Chinese in Ireland",
+    "description": "아일랜드에 사는 중국계 사람들이 설립한 풀뿌리 단체로, 안전과 연대, 시민 참여를 위해 활동합니다."
+  },
+  "a11y": {
+    "skipToContent": "본문으로 건너뛰기"
+  },
+  "nav": {
+    "home": "홈",
+    "about": "소개",
+    "aboutUs": "단체 소개",
+    "declaration": "창립 선언문",
+    "events": "행사",
+    "upcoming": "예정된 행사",
+    "past": "지난 행사",
+    "help": "도움 받기",
+    "data": "데이터",
+    "joinUs": "함께하기",
+    "contact": "연락처",
+    "subscribe": "구독",
+    "menu": "메뉴",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기"
+  },
+  "language": {
+    "button": "언어",
+    "title": "언어 선택",
+    "close": "닫기"
+  },
+  "footer": {
+    "emergency": "긴급 상황에는 999 또는 112로 전화하세요. 본 위원회는 경찰이나 응급 서비스를 대신하지 않습니다.",
+    "contactHeading": "연락처",
+    "linksHeading": "링크",
+    "privacy": "개인정보 처리방침",
+    "terms": "이용약관",
+    "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "찾으시는 페이지가 존재하지 않거나 이동되었을 수 있습니다.",
+    "backHome": "홈으로 돌아가기",
+    "explore": "다음 페이지도 방문해 보세요:"
+  },
+  "home": {
+    "tagline": "우리는 침묵하지 않겠습니다. 증오를 거부하고, 폭력에는 연대로 답합니다.",
+    "underConstruction": "웹사이트를 준비하고 있습니다. 곧 더 많은 내용이 추가됩니다."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "愛爾蘭華人安全委員會",
+    "description": "由在愛爾蘭生活的華人發起的民間組織，致力於安全、團結與公共參與。"
+  },
+  "a11y": {
+    "skipToContent": "跳至主要內容"
+  },
+  "nav": {
+    "home": "首頁",
+    "about": "關於",
+    "aboutUs": "關於我們",
+    "declaration": "共同宣言",
+    "events": "活動",
+    "upcoming": "近期活動",
+    "past": "過往活動",
+    "help": "求助",
+    "data": "數據",
+    "joinUs": "加入我們",
+    "contact": "聯絡我們",
+    "subscribe": "訂閱",
+    "menu": "選單",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單"
+  },
+  "language": {
+    "button": "語言",
+    "title": "選擇語言",
+    "close": "關閉"
+  },
+  "footer": {
+    "emergency": "緊急狀況請撥打 999 或 112。本委員會不取代警方或緊急服務。",
+    "contactHeading": "聯絡方式",
+    "linksHeading": "連結",
+    "privacy": "隱私權政策",
+    "terms": "使用條款",
+    "copyright": "© {year} 愛爾蘭華人安全委員會"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "description": "您要找的頁面不存在，或已被移動。",
+    "backHome": "回到首頁",
+    "explore": "您也可以前往："
+  },
+  "home": {
+    "tagline": "不再沉默，拒絕仇恨，以團結回應暴力。",
+    "underConstruction": "網站建置中，更多內容即將推出。"
+  }
+}

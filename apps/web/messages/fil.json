@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Safety Committee of Chinese in Ireland",
+    "description": "Isang samahang nagmula sa komunidad na itinatag ng mga taong may lahing Tsino na naninirahan sa Ireland, para sa kaligtasan, pagkakaisa, at pakikilahok ng mamamayan."
+  },
+  "a11y": {
+    "skipToContent": "Lumaktaw sa pangunahing nilalaman"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "Tungkol",
+    "aboutUs": "Tungkol sa amin",
+    "declaration": "Pahayag ng Pagkakatatag",
+    "events": "Mga kaganapan",
+    "upcoming": "Mga paparating na kaganapan",
+    "past": "Mga nakaraang kaganapan",
+    "help": "Humingi ng tulong",
+    "data": "Datos",
+    "joinUs": "Sumali sa amin",
+    "contact": "Makipag-ugnayan",
+    "subscribe": "Mag-subscribe",
+    "menu": "Menu",
+    "openMenu": "Buksan ang menu",
+    "closeMenu": "Isara ang menu"
+  },
+  "language": {
+    "button": "Wika",
+    "title": "Pumili ng wika",
+    "close": "Isara"
+  },
+  "footer": {
+    "emergency": "Sa emergency, tumawag sa 999 o 112. Hindi pinapalitan ng Komite ang pulisya o mga serbisyong pang-emergency.",
+    "contactHeading": "Makipag-ugnayan",
+    "linksHeading": "Mga link",
+    "privacy": "Patakaran sa privacy",
+    "terms": "Mga tuntunin ng paggamit",
+    "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "notFound": {
+    "title": "Hindi nahanap ang pahina",
+    "description": "Ang pahinang hinahanap mo ay wala o maaaring nailipat na.",
+    "backHome": "Bumalik sa home",
+    "explore": "Maaari mo ring bisitahin ang:"
+  },
+  "home": {
+    "tagline": "Hindi kami mananahimik. Tinatanggihan namin ang poot, at sinasagot namin ang karahasan ng pagkakaisa.",
+    "underConstruction": "Ginagawa pa ang aming website. Darating ang iba pang nilalaman sa lalong madaling panahon."
+  }
+}

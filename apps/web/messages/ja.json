@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Safety Committee of Chinese in Ireland",
+    "description": "アイルランドに暮らす中国系の人々が立ち上げた草の根団体です。安全、連帯、市民参加のために活動しています。"
+  },
+  "a11y": {
+    "skipToContent": "メインコンテンツへスキップ"
+  },
+  "nav": {
+    "home": "ホーム",
+    "about": "団体について",
+    "aboutUs": "私たちについて",
+    "declaration": "設立宣言",
+    "events": "イベント",
+    "upcoming": "今後のイベント",
+    "past": "過去のイベント",
+    "help": "相談・支援",
+    "data": "データ",
+    "joinUs": "参加する",
+    "contact": "お問い合わせ",
+    "subscribe": "購読",
+    "menu": "メニュー",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
+  },
+  "language": {
+    "button": "言語",
+    "title": "言語を選択",
+    "close": "閉じる"
+  },
+  "footer": {
+    "emergency": "緊急時は 999 または 112 に電話してください。当委員会は警察や緊急サービスに代わるものではありません。",
+    "contactHeading": "連絡先",
+    "linksHeading": "リンク",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "お探しのページは存在しないか、移動した可能性があります。",
+    "backHome": "ホームに戻る",
+    "explore": "こちらもご覧ください："
+  },
+  "home": {
+    "tagline": "私たちは沈黙しません。憎しみを拒み、暴力には連帯で応えます。",
+    "underConstruction": "ウェブサイトは現在準備中です。近日中に内容を追加します。"
+  }
+}

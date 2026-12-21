@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Coiste Sábháilteachta na Síneach in Éirinn",
+    "description": "Eagraíocht phobail ón mbonn aníos a bhunaigh daoine de bhunadh Síneach atá ina gcónaí in Éirinn, ag obair ar son na sábháilteachta, na dlúthpháirtíochta agus na rannpháirtíochta sibhialta."
+  },
+  "a11y": {
+    "skipToContent": "Léim chuig an bpríomhábhar"
+  },
+  "nav": {
+    "home": "Baile",
+    "about": "Eolas",
+    "aboutUs": "Fúinn",
+    "declaration": "Dearbhú Bunaidh",
+    "events": "Imeachtaí",
+    "upcoming": "Imeachtaí le teacht",
+    "past": "Imeachtaí roimhe seo",
+    "help": "Faigh cabhair",
+    "data": "Sonraí",
+    "joinUs": "Bí linn",
+    "contact": "Teagmháil",
+    "subscribe": "Liostáil",
+    "menu": "Roghchlár",
+    "openMenu": "Oscail an roghchlár",
+    "closeMenu": "Dún an roghchlár"
+  },
+  "language": {
+    "button": "Teanga",
+    "title": "Roghnaigh teanga",
+    "close": "Dún"
+  },
+  "footer": {
+    "emergency": "I gcás éigeandála, glaoigh ar 999 nó 112. Ní ghlacann an Coiste áit na nGardaí ná na seirbhísí éigeandála.",
+    "contactHeading": "Teagmháil",
+    "linksHeading": "Naisc",
+    "privacy": "Beartas príobháideachta",
+    "terms": "Téarmaí úsáide",
+    "copyright": "© {year} Coiste Sábháilteachta na Síneach in Éirinn"
+  },
+  "notFound": {
+    "title": "Níor aimsíodh an leathanach",
+    "description": "Níl an leathanach atá á lorg agat ann, nó b'fhéidir gur bogadh é.",
+    "backHome": "Ar ais chuig an leathanach baile",
+    "explore": "Is féidir leat cuairt a thabhairt freisin ar:"
+  },
+  "home": {
+    "tagline": "Ní fhanfaimid inár dtost. Diúltaímid don fhuath, agus freagraímid an foréigean le dlúthpháirtíocht.",
+    "underConstruction": "Tá ár suíomh gréasáin á thógáil. Beidh tuilleadh ábhair ar fáil go luath."
+  }
+}

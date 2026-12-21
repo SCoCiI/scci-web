@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Safety Committee of Chinese in Ireland",
+    "description": "Organisasi akar rumput yang didirikan oleh orang-orang keturunan Tionghoa di Irlandia, bekerja untuk keselamatan, solidaritas, dan partisipasi warga."
+  },
+  "a11y": {
+    "skipToContent": "Langsung ke konten utama"
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "aboutUs": "Tentang kami",
+    "declaration": "Deklarasi Pendirian",
+    "events": "Acara",
+    "upcoming": "Acara mendatang",
+    "past": "Acara sebelumnya",
+    "help": "Cari bantuan",
+    "data": "Data",
+    "joinUs": "Bergabung",
+    "contact": "Kontak",
+    "subscribe": "Berlangganan",
+    "menu": "Menu",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu"
+  },
+  "language": {
+    "button": "Bahasa",
+    "title": "Pilih bahasa",
+    "close": "Tutup"
+  },
+  "footer": {
+    "emergency": "Dalam keadaan darurat, hubungi 999 atau 112. Komite tidak menggantikan polisi atau layanan darurat.",
+    "contactHeading": "Kontak",
+    "linksHeading": "Tautan",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan penggunaan",
+    "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Halaman yang Anda cari tidak ada atau mungkin telah dipindahkan.",
+    "backHome": "Kembali ke beranda",
+    "explore": "Anda juga dapat mengunjungi:"
+  },
+  "home": {
+    "tagline": "Kami tidak akan diam. Kami menolak kebencian dan menjawab kekerasan dengan solidaritas.",
+    "underConstruction": "Situs web kami sedang dibangun. Konten lainnya akan segera hadir."
+  }
+}

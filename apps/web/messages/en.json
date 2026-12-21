@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Safety Committee of Chinese in Ireland",
+    "description": "A grassroots organisation founded by people of Chinese heritage living in Ireland, working for safety, solidarity and civic participation."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "aboutUs": "About us",
+    "declaration": "Founding Declaration",
+    "events": "Events",
+    "upcoming": "Upcoming events",
+    "past": "Past events",
+    "help": "Get help",
+    "data": "Data",
+    "joinUs": "Join us",
+    "contact": "Contact",
+    "subscribe": "Subscribe",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "language": {
+    "button": "Language",
+    "title": "Choose a language",
+    "close": "Close"
+  },
+  "footer": {
+    "emergency": "In an emergency, call 999 or 112. The Committee does not replace the police or emergency services.",
+    "contactHeading": "Contact",
+    "linksHeading": "Links",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or may have moved.",
+    "backHome": "Back to home",
+    "explore": "You can also visit:"
+  },
+  "home": {
+    "tagline": "We will not stay silent. We reject hatred, and we answer violence with solidarity.",
+    "underConstruction": "Our website is under construction. More content is coming soon."
+  }
+}

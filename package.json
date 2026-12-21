@@ -1,0 +1,16 @@
+{
+  "name": "scci-web",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @scci/web dev",
+    "build": "pnpm --filter @scci/web build",
+    "start": "pnpm --filter @scci/web start",
+    "typecheck": "pnpm -r typecheck",
+    "check:i18n": "node scripts/check-i18n.mjs"
+  }
+}

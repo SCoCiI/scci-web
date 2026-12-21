@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "爱尔兰华人安全委员会",
+    "description": "由在爱华人发起的民间组织，致力于安全、团结与公共参与。"
+  },
+  "a11y": {
+    "skipToContent": "跳到主要内容"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于",
+    "aboutUs": "关于我们",
+    "declaration": "共同宣言",
+    "events": "活动",
+    "upcoming": "未来活动",
+    "past": "过往活动",
+    "help": "求助",
+    "data": "数据",
+    "joinUs": "加入我们",
+    "contact": "联系我们",
+    "subscribe": "订阅",
+    "menu": "菜单",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  },
+  "language": {
+    "button": "语言",
+    "title": "选择语言",
+    "close": "关闭"
+  },
+  "footer": {
+    "emergency": "紧急情况请拨打 999 或 112。本委员会不替代警方或紧急服务。",
+    "contactHeading": "联系方式",
+    "linksHeading": "链接",
+    "privacy": "隐私政策",
+    "terms": "使用条款",
+    "copyright": "© {year} 爱尔兰华人安全委员会"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "description": "你访问的页面不存在，或已被移动。",
+    "backHome": "返回首页",
+    "explore": "你也可以访问："
+  },
+  "home": {
+    "tagline": "不再沉默，拒绝仇恨，以团结回应暴力。",
+    "underConstruction": "网站正在建设中，更多内容即将上线。"
+  }
+}

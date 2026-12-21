@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Safety Committee of Chinese in Ireland",
+    "description": "Organisasi akar umbi yang diasaskan oleh orang berketurunan Cina yang tinggal di Ireland, berusaha untuk keselamatan, perpaduan dan penyertaan sivik."
+  },
+  "a11y": {
+    "skipToContent": "Langkau ke kandungan utama"
+  },
+  "nav": {
+    "home": "Laman utama",
+    "about": "Mengenai",
+    "aboutUs": "Mengenai kami",
+    "declaration": "Deklarasi Penubuhan",
+    "events": "Acara",
+    "upcoming": "Acara akan datang",
+    "past": "Acara lepas",
+    "help": "Dapatkan bantuan",
+    "data": "Data",
+    "joinUs": "Sertai kami",
+    "contact": "Hubungi",
+    "subscribe": "Langgan",
+    "menu": "Menu",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu"
+  },
+  "language": {
+    "button": "Bahasa",
+    "title": "Pilih bahasa",
+    "close": "Tutup"
+  },
+  "footer": {
+    "emergency": "Dalam kecemasan, hubungi 999 atau 112. Jawatankuasa ini tidak menggantikan polis atau perkhidmatan kecemasan.",
+    "contactHeading": "Hubungi",
+    "linksHeading": "Pautan",
+    "privacy": "Dasar privasi",
+    "terms": "Terma penggunaan",
+    "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemui",
+    "description": "Halaman yang anda cari tidak wujud atau mungkin telah dialihkan.",
+    "backHome": "Kembali ke laman utama",
+    "explore": "Anda juga boleh melawat:"
+  },
+  "home": {
+    "tagline": "Kami tidak akan berdiam diri. Kami menolak kebencian dan membalas keganasan dengan perpaduan.",
+    "underConstruction": "Laman web kami sedang dibina. Lebih banyak kandungan akan datang tidak lama lagi."
+  }
+}

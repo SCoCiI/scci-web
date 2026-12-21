@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "siteName": "Safety Committee of Chinese in Ireland",
+    "description": "Tổ chức cộng đồng do những người gốc Hoa sống tại Ireland thành lập, hoạt động vì an toàn, đoàn kết và sự tham gia của công dân."
+  },
+  "a11y": {
+    "skipToContent": "Chuyển đến nội dung chính"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "about": "Giới thiệu",
+    "aboutUs": "Về chúng tôi",
+    "declaration": "Tuyên bố thành lập",
+    "events": "Sự kiện",
+    "upcoming": "Sự kiện sắp tới",
+    "past": "Sự kiện đã qua",
+    "help": "Tìm trợ giúp",
+    "data": "Dữ liệu",
+    "joinUs": "Tham gia",
+    "contact": "Liên hệ",
+    "subscribe": "Đăng ký nhận tin",
+    "menu": "Menu",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
+  },
+  "language": {
+    "button": "Ngôn ngữ",
+    "title": "Chọn ngôn ngữ",
+    "close": "Đóng"
+  },
+  "footer": {
+    "emergency": "Trong trường hợp khẩn cấp, hãy gọi 999 hoặc 112. Ủy ban không thay thế cảnh sát hay các dịch vụ khẩn cấp.",
+    "contactHeading": "Liên hệ",
+    "linksHeading": "Liên kết",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Điều khoản sử dụng",
+    "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+    "backHome": "Về trang chủ",
+    "explore": "Bạn cũng có thể truy cập:"
+  },
+  "home": {
+    "tagline": "Chúng tôi sẽ không im lặng. Chúng tôi khước từ thù hận và đáp lại bạo lực bằng tình đoàn kết.",
+    "underConstruction": "Trang web đang được xây dựng. Nội dung sẽ sớm được cập nhật."
+  }
+}
