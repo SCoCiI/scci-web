@@ -54,5 +54,24 @@
     "downloadPdfHint": "Versi resmi dalam bahasa Inggris, Tionghoa Sederhana, Tionghoa Tradisional, dan Irlandia (4 halaman).",
     "unofficialNotice": "Ini adalah terjemahan tidak resmi, hanya sebagai rujukan. Deklarasi Pendirian diterbitkan secara resmi dalam bahasa Inggris, Tionghoa Sederhana, Tionghoa Tradisional, dan Irlandia. Jika terdapat perbedaan, versi bahasa Inggris yang berlaku.",
     "officialVersions": "Versi resmi:"
+  },
+  "pastEvents": {
+    "title": "Acara sebelumnya",
+    "intro": "Acara yang diselenggarakan atau diikuti oleh Komite.",
+    "sort": "Urutkan",
+    "newest": "Terbaru dahulu",
+    "oldest": "Terlama dahulu",
+    "place": "Lokasi",
+    "allPlaces": "Semua lokasi",
+    "empty": "Belum ada acara sebelumnya.",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "pageStatus": "Halaman {page} dari {total}",
+    "photoCredit": "Foto: {author}",
+    "pagination": "Navigasi halaman",
+    "date": "Tanggal"
+  },
+  "places": {
+    "dublin": "Dublin"
   }
 }

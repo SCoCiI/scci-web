@@ -54,5 +54,24 @@
     "downloadPdfHint": "Bản chính thức bằng tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể và tiếng Ireland (4 trang).",
     "unofficialNotice": "Đây là bản dịch không chính thức, chỉ để tham khảo. Tuyên bố thành lập được công bố chính thức bằng tiếng Anh, tiếng Trung giản thể, tiếng Trung phồn thể và tiếng Ireland. Nếu có khác biệt, bản tiếng Anh được ưu tiên áp dụng.",
     "officialVersions": "Các bản chính thức:"
+  },
+  "pastEvents": {
+    "title": "Sự kiện đã qua",
+    "intro": "Các sự kiện do Ủy ban tổ chức hoặc tham gia.",
+    "sort": "Sắp xếp",
+    "newest": "Mới nhất trước",
+    "oldest": "Cũ nhất trước",
+    "place": "Địa điểm",
+    "allPlaces": "Tất cả địa điểm",
+    "empty": "Chưa có sự kiện nào.",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "pageStatus": "Trang {page} / {total}",
+    "photoCredit": "Ảnh: {author}",
+    "pagination": "Phân trang",
+    "date": "Ngày"
+  },
+  "places": {
+    "dublin": "Dublin"
   }
 }

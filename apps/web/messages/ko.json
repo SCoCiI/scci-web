@@ -54,5 +54,24 @@
     "downloadPdfHint": "영어, 중국어 간체, 중국어 번체, 아일랜드어 공식판(총 4쪽).",
     "unofficialNotice": "이 글은 참고용 비공식 번역본입니다. 창립 선언문은 영어, 중국어 간체, 중국어 번체, 아일랜드어로 공식 발표되었습니다. 내용에 차이가 있을 경우 영어판이 우선합니다.",
     "officialVersions": "공식 판본:"
+  },
+  "pastEvents": {
+    "title": "지난 행사",
+    "intro": "위원회가 주최하거나 참여한 행사입니다.",
+    "sort": "정렬",
+    "newest": "최신순",
+    "oldest": "오래된순",
+    "place": "장소",
+    "allPlaces": "모든 장소",
+    "empty": "아직 지난 행사가 없습니다.",
+    "previous": "이전",
+    "next": "다음",
+    "pageStatus": "{total}쪽 중 {page}쪽",
+    "photoCredit": "사진: {author}",
+    "pagination": "페이지 이동",
+    "date": "날짜"
+  },
+  "places": {
+    "dublin": "더블린"
   }
 }

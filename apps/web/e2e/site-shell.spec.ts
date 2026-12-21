@@ -87,3 +87,36 @@ test.describe("Founding Declaration (PRD-0002)", () => {
     await expect(page.getByTestId("unofficial-notice")).toHaveCount(0);
   });
 });
+
+test.describe("Past events list (PRD-0003)", () => {
+  test("lists the Dublin vigil with date, location and photo credit", async ({ page }) => {
+    await page.goto("/zh-hans/events/past");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("过往活动");
+    const card = page.getByRole("article").filter({ hasText: "悼念梁杰财（Jacky）集会" });
+    await expect(card).toContainText("2026年12月12日");
+    await expect(card).toContainText("都柏林 GPO");
+    await expect(card.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+    );
+  });
+
+  test("sort and location filter are kept in the URL", async ({ page }) => {
+    await page.goto("/en/events/past");
+    await page.getByRole("combobox", { name: "Sort" }).click();
+    await page.getByRole("option", { name: "Oldest first" }).click();
+    await expect(page).toHaveURL(/\?sort=oldest$/);
+    await page.getByRole("combobox", { name: "Location" }).click();
+    await page.getByRole("option", { name: "Dublin" }).click();
+    await expect(page).toHaveURL(/\?sort=oldest&place=dublin$/);
+    await expect(page.getByRole("article")).toHaveCount(1);
+    await page.reload();
+    await expect(page.getByRole("combobox", { name: "Sort" })).toHaveText("Oldest first");
+  });
+
+  test("the card links to the event detail page", async ({ page }) => {
+    await page.goto("/en/events/past");
+    await page.getByRole("link", { name: "Vigil for Jie Cai ‘Jacky’ Liang" }).click();
+    await expect(page).toHaveURL(/\/en\/events\/past\/2026-12-12-dublin-vigil$/);
+  });
+});

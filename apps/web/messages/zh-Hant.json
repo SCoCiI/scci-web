@@ -54,5 +54,24 @@
     "downloadPdfHint": "正式版本，含英文、簡體中文、繁體中文及愛爾蘭語（共 4 頁）。",
     "unofficialNotice": "本頁為非正式譯本，僅供參考。《共同宣言》以英文、簡體中文、繁體中文及愛爾蘭語正式發布；如有出入，以英文版為準。",
     "officialVersions": "正式版本："
+  },
+  "pastEvents": {
+    "title": "過往活動",
+    "intro": "委員會舉辦或參與的活動。",
+    "sort": "排序",
+    "newest": "由新到舊",
+    "oldest": "由舊到新",
+    "place": "地點",
+    "allPlaces": "所有地點",
+    "empty": "目前沒有過往活動。",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "pageStatus": "第 {page} 頁，共 {total} 頁",
+    "photoCredit": "照片：{author}",
+    "pagination": "分頁",
+    "date": "日期"
+  },
+  "places": {
+    "dublin": "都柏林"
   }
 }
