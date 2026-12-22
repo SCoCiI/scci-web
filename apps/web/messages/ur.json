@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "ڈبلن"
+  },
+  "eventDetail": {
+    "backToList": "تمام گزشتہ تقریبات",
+    "media": "میڈیا کوریج",
+    "social": "سوشل میڈیا",
+    "archive": "میڈیا آرکائیو",
+    "thanks": "تعاون اور شکریہ",
+    "gallery": "تصاویر",
+    "inProgress": "جلد آ رہا ہے",
+    "previous": "پچھلی تصویر",
+    "next": "اگلی تصویر",
+    "slide": "تصویر {current} از {total}",
+    "photoBy": "تصویر: {author}",
+    "newTab": "نئے ٹیب میں کھلتا ہے",
+    "fontCredit": "فونٹ کا حوالہ",
+    "slideStatus": "{current} / {total}"
   }
 }

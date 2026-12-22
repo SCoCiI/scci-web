@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "डब्लिन"
+  },
+  "eventDetail": {
+    "backToList": "सबै विगतका कार्यक्रमहरू",
+    "media": "सञ्चारमाध्यम कभरेज",
+    "social": "सामाजिक सञ्जाल",
+    "archive": "मिडिया अभिलेख",
+    "thanks": "सहयोग र आभार",
+    "gallery": "तस्बिरहरू",
+    "inProgress": "चाँडै आउँदैछ",
+    "previous": "अघिल्लो तस्बिर",
+    "next": "अर्को तस्बिर",
+    "slide": "तस्बिर {current} / {total}",
+    "photoBy": "फोटो: {author}",
+    "newTab": "नयाँ ट्याबमा खुल्छ",
+    "fontCredit": "फन्टको श्रेय",
+    "slideStatus": "{current} / {total}"
   }
 }

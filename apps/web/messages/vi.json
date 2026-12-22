@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "Dublin"
+  },
+  "eventDetail": {
+    "backToList": "Tất cả sự kiện đã qua",
+    "media": "Báo chí đưa tin",
+    "social": "Mạng xã hội",
+    "archive": "Kho lưu trữ đa phương tiện",
+    "thanks": "Hỗ trợ và cảm ơn",
+    "gallery": "Hình ảnh",
+    "inProgress": "Sắp có",
+    "previous": "Ảnh trước",
+    "next": "Ảnh tiếp theo",
+    "slide": "Ảnh {current} / {total}",
+    "photoBy": "Ảnh: {author}",
+    "newTab": "mở trong thẻ mới",
+    "fontCredit": "Bản quyền phông chữ",
+    "slideStatus": "{current} / {total}"
   }
 }

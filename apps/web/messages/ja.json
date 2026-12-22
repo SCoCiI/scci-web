@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "ダブリン"
+  },
+  "eventDetail": {
+    "backToList": "すべての過去のイベント",
+    "media": "報道",
+    "social": "ソーシャルメディア",
+    "archive": "メディアアーカイブ",
+    "thanks": "支援と謝辞",
+    "gallery": "写真",
+    "inProgress": "準備中",
+    "previous": "前の写真",
+    "next": "次の写真",
+    "slide": "{total} 枚中 {current} 枚目",
+    "photoBy": "写真：{author}",
+    "newTab": "新しいタブで開きます",
+    "fontCredit": "フォントの著作権情報",
+    "slideStatus": "{current} / {total}"
   }
 }

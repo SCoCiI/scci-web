@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "더블린"
+  },
+  "eventDetail": {
+    "backToList": "모든 지난 행사",
+    "media": "언론 보도",
+    "social": "소셜 미디어",
+    "archive": "미디어 아카이브",
+    "thanks": "후원과 감사",
+    "gallery": "사진",
+    "inProgress": "준비 중",
+    "previous": "이전 사진",
+    "next": "다음 사진",
+    "slide": "{total}장 중 {current}번째 사진",
+    "photoBy": "사진: {author}",
+    "newTab": "새 탭에서 열림",
+    "fontCredit": "글꼴 저작권 정보",
+    "slideStatus": "{current} / {total}"
   }
 }

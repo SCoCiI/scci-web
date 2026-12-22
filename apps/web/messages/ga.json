@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "Baile Átha Cliath"
+  },
+  "eventDetail": {
+    "backToList": "Gach imeacht roimhe seo",
+    "media": "Clúdach sna meáin",
+    "social": "Na meáin shóisialta",
+    "archive": "Cartlann meán",
+    "thanks": "Tacaíocht agus buíochas",
+    "gallery": "Grianghraif",
+    "inProgress": "Ag teacht go luath",
+    "previous": "An grianghraf roimhe seo",
+    "next": "An chéad ghrianghraf eile",
+    "slide": "Grianghraf {current} de {total}",
+    "photoBy": "Grianghraf: {author}",
+    "newTab": "osclaítear i gcluaisín nua é",
+    "fontCredit": "Creidiúint an chló",
+    "slideStatus": "{current} / {total}"
   }
 }

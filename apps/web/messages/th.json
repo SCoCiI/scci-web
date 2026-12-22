@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "ดับลิน"
+  },
+  "eventDetail": {
+    "backToList": "กิจกรรมที่ผ่านมาทั้งหมด",
+    "media": "ข่าวจากสื่อ",
+    "social": "โซเชียลมีเดีย",
+    "archive": "คลังสื่อ",
+    "thanks": "การสนับสนุนและคำขอบคุณ",
+    "gallery": "ภาพถ่าย",
+    "inProgress": "เร็ว ๆ นี้",
+    "previous": "ภาพก่อนหน้า",
+    "next": "ภาพถัดไป",
+    "slide": "ภาพที่ {current} จาก {total}",
+    "photoBy": "ภาพ: {author}",
+    "newTab": "เปิดในแท็บใหม่",
+    "fontCredit": "ข้อมูลลิขสิทธิ์แบบอักษร",
+    "slideStatus": "{current} / {total}"
   }
 }
