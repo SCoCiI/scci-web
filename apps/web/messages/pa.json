@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "ਡਬਲਿਨ"
+  },
+  "eventDetail": {
+    "backToList": "ਸਾਰੇ ਪਿਛਲੇ ਸਮਾਗਮ",
+    "media": "ਮੀਡੀਆ ਕਵਰੇਜ",
+    "social": "ਸੋਸ਼ਲ ਮੀਡੀਆ",
+    "archive": "ਮੀਡੀਆ ਪੁਰਾਲੇਖ",
+    "thanks": "ਸਹਿਯੋਗ ਅਤੇ ਧੰਨਵਾਦ",
+    "gallery": "ਤਸਵੀਰਾਂ",
+    "inProgress": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ",
+    "previous": "ਪਿਛਲੀ ਤਸਵੀਰ",
+    "next": "ਅਗਲੀ ਤਸਵੀਰ",
+    "slide": "ਤਸਵੀਰ {current} / {total}",
+    "photoBy": "ਫ਼ੋਟੋ: {author}",
+    "newTab": "ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ",
+    "fontCredit": "ਫੌਂਟ ਦਾ ਸਿਹਰਾ",
+    "slideStatus": "{current} / {total}"
   }
 }

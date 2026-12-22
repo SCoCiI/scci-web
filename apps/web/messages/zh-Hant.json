@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "都柏林"
+  },
+  "eventDetail": {
+    "backToList": "所有過往活動",
+    "media": "媒體報導",
+    "social": "社群媒體",
+    "archive": "多媒體存檔",
+    "thanks": "支持與致謝",
+    "gallery": "照片集",
+    "inProgress": "整理中",
+    "previous": "上一張",
+    "next": "下一張",
+    "slide": "第 {current} 張，共 {total} 張",
+    "photoBy": "照片：{author}",
+    "newTab": "在新視窗開啟",
+    "fontCredit": "字型版權資訊",
+    "slideStatus": "{current} / {total}"
   }
 }

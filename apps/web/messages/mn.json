@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "Дублин"
+  },
+  "eventDetail": {
+    "backToList": "Бүх өнгөрсөн арга хэмжээ",
+    "media": "Хэвлэл мэдээлэл",
+    "social": "Олон нийтийн сүлжээ",
+    "archive": "Медиа архив",
+    "thanks": "Дэмжлэг ба талархал",
+    "gallery": "Зургууд",
+    "inProgress": "Удахгүй",
+    "previous": "Өмнөх зураг",
+    "next": "Дараагийн зураг",
+    "slide": "{total}-с {current}-р зураг",
+    "photoBy": "Зураг: {author}",
+    "newTab": "шинэ табд нээгдэнэ",
+    "fontCredit": "Үсгийн фонтын зохиогчийн эрх",
+    "slideStatus": "{current} / {total}"
   }
 }

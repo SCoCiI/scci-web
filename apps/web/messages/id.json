@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "Dublin"
+  },
+  "eventDetail": {
+    "backToList": "Semua acara sebelumnya",
+    "media": "Liputan media",
+    "social": "Media sosial",
+    "archive": "Arsip media",
+    "thanks": "Dukungan dan terima kasih",
+    "gallery": "Foto",
+    "inProgress": "Segera hadir",
+    "previous": "Foto sebelumnya",
+    "next": "Foto berikutnya",
+    "slide": "Foto {current} dari {total}",
+    "photoBy": "Foto: {author}",
+    "newTab": "terbuka di tab baru",
+    "fontCredit": "Kredit fon",
+    "slideStatus": "{current} / {total}"
   }
 }

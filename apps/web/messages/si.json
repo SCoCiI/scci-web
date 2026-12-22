@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "ඩබ්ලින්"
+  },
+  "eventDetail": {
+    "backToList": "සියලු පසුගිය වැඩසටහන්",
+    "media": "මාධ්‍ය ආවරණය",
+    "social": "සමාජ මාධ්‍ය",
+    "archive": "මාධ්‍ය ලේඛනාගාරය",
+    "thanks": "සහාය සහ කෘතඥතාව",
+    "gallery": "ඡායාරූප",
+    "inProgress": "ඉක්මනින්",
+    "previous": "පෙර ඡායාරූපය",
+    "next": "ඊළඟ ඡායාරූපය",
+    "slide": "ඡායාරූපය {current} / {total}",
+    "photoBy": "ඡායාරූපය: {author}",
+    "newTab": "නව ටැබයක විවෘත වේ",
+    "fontCredit": "අකුරු හිමිකම් තොරතුරු",
+    "slideStatus": "{current} / {total}"
   }
 }

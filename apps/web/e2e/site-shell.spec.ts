@@ -120,3 +120,38 @@ test.describe("Past events list (PRD-0003)", () => {
     await expect(page).toHaveURL(/\/en\/events\/past\/2026-12-12-dublin-vigil$/);
   });
 });
+
+test.describe("Dublin vigil detail page (zh-Hans draft)", () => {
+  const url = "/zh-hans/events/past/2026-12-12-dublin-vigil";
+
+  test("shows the hero, link panels, epigraph, body and elegy", async ({ page }) => {
+    await page.goto(url);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("悼念梁杰财（Jacky）集会");
+    await expect(page.getByRole("link", { name: /Hundreds gather outside GPO/ })).toHaveAttribute(
+      "href",
+      /independent\.ie/,
+    );
+    await expect(page.getByText("民吾同胞，物吾与也")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "一个想回家的人" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "悼词" })).toContainText("魂兮归来");
+  });
+
+  test("font credit opens from the info button", async ({ page }) => {
+    await page.goto(url);
+    await page.getByRole("button", { name: "字体版权信息" }).click();
+    await expect(page.getByRole("link", { name: "CC BY-ND 3.0 TW" })).toBeVisible();
+  });
+
+  test("gallery moves between photos", async ({ page }) => {
+    await page.goto(url);
+    const gallery = page.getByRole("region", { name: "照片集" });
+    await expect(gallery).toContainText("1 / 7");
+    await gallery.getByRole("button", { name: "下一张" }).click();
+    await expect(gallery).toContainText("2 / 7");
+  });
+
+  test("locales without finished text are not generated yet", async ({ page }) => {
+    const response = await page.goto("/en/events/past/2026-12-12-dublin-vigil");
+    expect(response?.status()).toBe(404);
+  });
+});

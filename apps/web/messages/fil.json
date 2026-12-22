@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "Dublin"
+  },
+  "eventDetail": {
+    "backToList": "Lahat ng nakaraang kaganapan",
+    "media": "Saklaw ng media",
+    "social": "Social media",
+    "archive": "Archive ng media",
+    "thanks": "Suporta at pasasalamat",
+    "gallery": "Mga larawan",
+    "inProgress": "Malapit na",
+    "previous": "Nakaraang larawan",
+    "next": "Susunod na larawan",
+    "slide": "Larawan {current} ng {total}",
+    "photoBy": "Larawan: {author}",
+    "newTab": "magbubukas sa bagong tab",
+    "fontCredit": "Kredito ng font",
+    "slideStatus": "{current} / {total}"
   }
 }

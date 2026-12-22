@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "ডাবলিন"
+  },
+  "eventDetail": {
+    "backToList": "সব বিগত অনুষ্ঠান",
+    "media": "গণমাধ্যমে প্রকাশ",
+    "social": "সামাজিক মাধ্যম",
+    "archive": "মিডিয়া আর্কাইভ",
+    "thanks": "সমর্থন ও কৃতজ্ঞতা",
+    "gallery": "ছবি",
+    "inProgress": "শিগগিরই আসছে",
+    "previous": "আগের ছবি",
+    "next": "পরের ছবি",
+    "slide": "ছবি {current} / {total}",
+    "photoBy": "ছবি: {author}",
+    "newTab": "নতুন ট্যাবে খোলে",
+    "fontCredit": "ফন্টের কৃতিত্ব",
+    "slideStatus": "{current} / {total}"
   }
 }

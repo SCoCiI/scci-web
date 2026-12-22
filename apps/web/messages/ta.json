@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "டப்ளின்"
+  },
+  "eventDetail": {
+    "backToList": "அனைத்து கடந்த நிகழ்வுகள்",
+    "media": "ஊடகச் செய்திகள்",
+    "social": "சமூக ஊடகங்கள்",
+    "archive": "ஊடகக் காப்பகம்",
+    "thanks": "ஆதரவும் நன்றியும்",
+    "gallery": "புகைப்படங்கள்",
+    "inProgress": "விரைவில்",
+    "previous": "முந்தைய புகைப்படம்",
+    "next": "அடுத்த புகைப்படம்",
+    "slide": "புகைப்படம் {current} / {total}",
+    "photoBy": "படம்: {author}",
+    "newTab": "புதிய தாவலில் திறக்கும்",
+    "fontCredit": "எழுத்துருவின் உரிமைத் தகவல்",
+    "slideStatus": "{current} / {total}"
   }
 }

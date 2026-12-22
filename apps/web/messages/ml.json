@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "ഡബ്ലിൻ"
+  },
+  "eventDetail": {
+    "backToList": "എല്ലാ കഴിഞ്ഞ പരിപാടികളും",
+    "media": "മാധ്യമ റിപ്പോർട്ടുകൾ",
+    "social": "സമൂഹമാധ്യമങ്ങൾ",
+    "archive": "മീഡിയ ആർക്കൈവ്",
+    "thanks": "പിന്തുണയും നന്ദിയും",
+    "gallery": "ഫോട്ടോകൾ",
+    "inProgress": "ഉടൻ വരുന്നു",
+    "previous": "മുമ്പത്തെ ഫോട്ടോ",
+    "next": "അടുത്ത ഫോട്ടോ",
+    "slide": "ഫോട്ടോ {current} / {total}",
+    "photoBy": "ഫോട്ടോ: {author}",
+    "newTab": "പുതിയ ടാബിൽ തുറക്കും",
+    "fontCredit": "ഫോണ്ട് കടപ്പാട്",
+    "slideStatus": "{current} / {total}"
   }
 }

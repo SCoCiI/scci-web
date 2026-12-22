@@ -73,5 +73,21 @@
   },
   "places": {
     "dublin": "Dublin"
+  },
+  "eventDetail": {
+    "backToList": "All past events",
+    "media": "Press coverage",
+    "social": "Social media",
+    "archive": "Media archive",
+    "thanks": "Support and thanks",
+    "gallery": "Photos",
+    "inProgress": "Coming soon",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "slideStatus": "{current} / {total}",
+    "slide": "Photo {current} of {total}",
+    "photoBy": "Photo: {author}",
+    "newTab": "opens in a new tab",
+    "fontCredit": "Font credit"
   }
 }

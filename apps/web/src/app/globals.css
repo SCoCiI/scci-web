@@ -105,3 +105,20 @@
     @apply text-base;
   }
 }
+
+@layer components {
+  /* Section headings start below any floated figure (e.g. posters). */
+  .prose-scci h2 {
+    clear: both;
+  }
+  .prose-scci > h2:first-child {
+    @apply mt-0;
+  }
+}
+
+@theme {
+  /* Serif for short ceremonial text (epigraphs). Uses locally installed Song/Ming faces for CJK. */
+  --font-serif:
+    "Noto Serif SC", "Noto Serif TC", "Songti SC", "Songti TC", "STSong", "SimSun", "PMingLiU", Georgia,
+    "Times New Roman", serif;
+}
