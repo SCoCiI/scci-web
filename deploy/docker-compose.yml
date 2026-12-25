@@ -1,0 +1,41 @@
+# Production stack on the EC2 host (ADR-0005 §6, SPEC-0002 §5).
+# The deploy workflow writes .env next to this file with IMAGE_TAG and TUNNEL_TOKEN.
+name: scci
+
+services:
+  web:
+    image: ghcr.io/scocii/scci-web:${IMAGE_TAG:?}
+    restart: unless-stopped
+    mem_limit: 512m
+    networks: [scci]
+
+  nginx:
+    image: ghcr.io/scocii/scci-nginx:${IMAGE_TAG:?}
+    restart: unless-stopped
+    mem_limit: 64m
+    depends_on:
+      web:
+        condition: service_healthy
+    networks: [scci]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    mem_limit: 128m
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?}
+    depends_on:
+      nginx:
+        condition: service_healthy
+    networks: [scci]
+
+# Each project on the host has its own network, so containers of different projects cannot reach each other.
+networks:
+  scci:
+    name: scci

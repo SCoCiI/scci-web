@@ -1,0 +1,14 @@
+# Keep the build context small and free of local secrets (SPEC-0002 §3).
+**/node_modules
+**/.next
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+.git
+.github
+.idea
+.env
+.env.*
+chat_history
+docs
+deploy
