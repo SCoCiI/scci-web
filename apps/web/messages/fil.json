@@ -89,5 +89,8 @@
     "newTab": "magbubukas sa bagong tab",
     "fontCredit": "Kredito ng font",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "Test site: hindi pa pinal ang nilalaman. Para lamang sa panloob na pagsusuri — pakiusap, huwag ibahagi."
   }
 }

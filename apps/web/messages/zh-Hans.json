@@ -89,5 +89,8 @@
     "photoBy": "照片：{author}",
     "newTab": "在新窗口打开",
     "fontCredit": "字体版权信息"
+  },
+  "staging": {
+    "banner": "测试网站：内容尚未定稿，仅供内部预览，请勿外传。"
   }
 }

@@ -13,6 +13,9 @@ export const ORG = {
   siteUrl: "https://scci.ie",
 } as const;
 
+/** True on the private preview site (ADR-0005 §11); set at image build time. */
+export const IS_STAGING = process.env.SCCI_SITE_ENV === "staging";
+
 /**
  * Temporary feature-flag stand-in until ADR-0008 is implemented.
  * Set FEATURE_SUBSCRIBE=on in apps/web/.env.local to preview the subscribe button.

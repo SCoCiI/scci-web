@@ -9,6 +9,7 @@ import { notoSans } from "@/lib/fonts";
 import { ORG } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { StagingBanner } from "@/components/staging-banner";
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           >
             {t("skipToContent")}
           </a>
+          <StagingBanner />
           <SiteHeader />
           <main id="main" className="flex-1">
             {children}

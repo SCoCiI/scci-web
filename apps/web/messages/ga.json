@@ -89,5 +89,8 @@
     "newTab": "osclaítear i gcluaisín nua é",
     "fontCredit": "Creidiúint an chló",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "Suíomh tástála: níl an t-ábhar críochnaithe. Le haghaidh réamhamhairc inmheánaigh amháin — ná roinn é, le do thoil."
   }
 }

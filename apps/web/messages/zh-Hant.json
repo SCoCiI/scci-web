@@ -89,5 +89,8 @@
     "newTab": "在新視窗開啟",
     "fontCredit": "字型版權資訊",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "測試網站：內容尚未定稿，僅供內部預覽，請勿外流。"
   }
 }

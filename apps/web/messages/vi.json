@@ -89,5 +89,8 @@
     "newTab": "mở trong thẻ mới",
     "fontCredit": "Bản quyền phông chữ",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "Trang thử nghiệm: nội dung chưa hoàn chỉnh. Chỉ dùng để xem trước nội bộ — vui lòng không chia sẻ."
   }
 }

@@ -3,6 +3,9 @@ FROM node:24.24.0-alpine3.25 AS build
 WORKDIR /repo
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable
+# "staging" shows the test-site banner (ADR-0005 §11). Read at build time: pages are prerendered.
+ARG SCCI_SITE_ENV=
+ENV SCCI_SITE_ENV=$SCCI_SITE_ENV
 COPY . .
 RUN pnpm install --frozen-lockfile && pnpm build
 

@@ -89,5 +89,8 @@
     "newTab": "새 탭에서 열림",
     "fontCredit": "글꼴 저작권 정보",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "테스트 사이트: 내용이 확정되지 않았습니다. 내부 검토용이니 외부에 공유하지 마세요."
   }
 }
