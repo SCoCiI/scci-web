@@ -164,7 +164,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 1. `POST /api/admin/users/invitations`：校验权限与邮箱唯一性 → 在一个事务中创建 `user`（`status=pending`，`role=volunteer`，无密码）、`invitation`、`audit_log` → 事务提交后发送邀请邮件。
 2. 邮件链接：`https://admin.scci.ie/activate?token=<令牌>`。令牌为 32 字节随机数（base64url）。
-3. `POST /api/auth/activate`（自定义接口，挂在 Better Auth 之外）：校验 Turnstile、令牌哈希、有效期、未使用未撤回 → 检查密码规则与泄露 → 在一个事务中写入 `account`（密码哈希，使用 Better Auth 的哈希函数）、把 `user` 更新为 `active` 与 `twoFactorEnabled=true`、标记 `invitation.usedAt`、写 `audit_log` → 跳转登录页。
+3. `POST /api/auth/activate`（自定义接口，挂在 Better Auth 之外）：校验 Turnstile、令牌哈希、有效期、未使用未撤回 → 检查密码规则与泄露 → 在一个事务中写入 `account`（密码哈希，使用 Better Auth 的哈希函数）、把 `user` 更新为 `active` 与 `twoFactorEnabled=true`、标记 `invitation.usedAt`、写 `audit_log` → 服务端以刚设置的密码调用 Better Auth 的密码登录（服务端内部调用，不再校验 Turnstile），取得「待两步验证」状态并把相应 cookie 返回给浏览器，随即发送验证码 → 前端直接进入验证码页（§6.2 第 3 步）。不在激活后直接建立会话：激活链接泄露时，验证码仍能挡住抢先设置密码的人。
 
 ### 6.2 登录
 
