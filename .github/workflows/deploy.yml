@@ -58,13 +58,14 @@ jobs:
       AWS_REGION: eu-west-1
       AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
       AWS_ROLE_SESSION_NAME: github-deploy-${{ github.run_id }}
-      AWS_WEB_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/oidc-token
       INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
     steps:
       - name: Get GitHub OIDC token for AWS
         run: |
+          token_file="$RUNNER_TEMP/oidc-token"
           curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value > "$AWS_WEB_IDENTITY_TOKEN_FILE"
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value > "$token_file"
+          echo "AWS_WEB_IDENTITY_TOKEN_FILE=$token_file" >> "$GITHUB_ENV"
 
       - name: Deploy on the instance through SSM
         run: |
