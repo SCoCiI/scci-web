@@ -145,6 +145,10 @@ packages/shared/src/
 
 超限返回 `429` 与 `Retry-After`。限流与人机验证拦下的请求只记入系统日志，不写入操作日志（PRD-0004 §11）。
 
+**计数方式**：后端只有一个进程，计数存于进程内存（ADR-0004 §8）：认证接口使用 Better Auth 内置限流器（内存存储），其余接口使用 `@fastify/rate-limit`，按邮箱、按登录会话等业务维度的计数同样存于内存。计数表最多保留 10,000 条，超出时淘汰最久未使用的条目，防止攻击者用大量不同的 IP 或邮箱耗尽内存。进程重启后计数清零。客户端 IP 一律取 `CF-Connecting-IP`（经 Nginx 的 `X-Real-IP` 传入，Fastify 只信任来自 Nginx 的该头）。
+
+**Cloudflare 边缘限流**（ADR-0005 §4，第一层）：在 Cloudflare 后台为 `scci.ie` 添加一条限流规则：同一 IP 对 `/api/*` 每 10 秒超过 50 次请求时拦截 10 秒。在请求到达源站前挡住洪水式请求；后端的分接口限流作为第二层。
+
 ### 5.4 已泄露密码检查
 
 Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒绝设置密码，与 PRD-0004 §8「不可用时不阻止」不符，因此自行实现（约 30 行）：
@@ -315,6 +319,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 3. **Tunnel**：为 `scci` Tunnel 添加路由 `admin.scci.ie` → `http://nginx:8080`。
 4. **SSM**：创建 §11.4 的参数（数值由脚本生成随机值）。
 5. **IAM**：`scci-ec2` 增加 SES 发信权限；部署角色无需变化。
+6. **Cloudflare 限流规则**：见 §5.3「Cloudflare 边缘限流」。
 
 ## 15. 实施顺序
 
