@@ -1,0 +1,22 @@
+# Production image for the public site (SPEC-0002 §3). Built in GitHub Actions, never on the server.
+FROM node:24.24.0-alpine3.25 AS build
+WORKDIR /repo
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN corepack enable
+COPY . .
+RUN pnpm install --frozen-lockfile && pnpm build
+
+FROM node:24.24.0-alpine3.25
+WORKDIR /app
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=3000
+COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
+COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next/static
+COPY --from=build --chown=node:node /repo/apps/web/public ./apps/web/public
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:3000/en || exit 1
+CMD ["node", "apps/web/server.js"]

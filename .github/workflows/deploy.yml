@@ -1,0 +1,80 @@
+# Build images and deploy to the EC2 host after CI passes on main (ADR-0005 §2, §6; SPEC-0002 §7).
+# Uses no third-party actions: images are built with the Docker CLI, and AWS access uses
+# GitHub OIDC through the AWS CLI's built-in web-identity support (no AWS keys stored in GitHub).
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+  build:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build and push images
+        run: |
+          src="org.opencontainers.image.source=https://github.com/${{ github.repository }}"
+          docker build -f deploy/web.Dockerfile --label "$src" -t "ghcr.io/scocii/scci-web:$SHA" .
+          docker build -f deploy/nginx.Dockerfile --label "$src" -t "ghcr.io/scocii/scci-nginx:$SHA" deploy
+          docker push "ghcr.io/scocii/scci-web:$SHA"
+          docker push "ghcr.io/scocii/scci-nginx:$SHA"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: staging
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: eu-west-1
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_ROLE_SESSION_NAME: github-deploy-${{ github.run_id }}
+      AWS_WEB_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/oidc-token
+      INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+    steps:
+      - name: Get GitHub OIDC token for AWS
+        run: |
+          curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value > "$AWS_WEB_IDENTITY_TOKEN_FILE"
+
+      - name: Deploy on the instance through SSM
+        run: |
+          script="https://raw.githubusercontent.com/${{ github.repository }}/$SHA/deploy/ec2/deploy.sh"
+          params=$(jq -nc --arg c "curl -fsSL $script -o /opt/scci/deploy.sh && bash /opt/scci/deploy.sh $SHA" \
+            '{commands: [$c], executionTimeout: ["900"]}')
+          id=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
+            --comment "deploy ${SHA:0:7}" --parameters "$params" --query Command.CommandId --output text)
+          aws ssm wait command-executed --command-id "$id" --instance-id "$INSTANCE_ID" || true
+          aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE_ID" \
+            --query '[Status, StandardOutputContent, StandardErrorContent]' --output text
+          status=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE_ID" --query Status --output text)
+          test "$status" = Success
