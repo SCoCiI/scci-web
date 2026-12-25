@@ -10,7 +10,7 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:SCoCiI/scci-web:environment:staging"
+          "token.actions.githubusercontent.com:sub": "repo:SCoCiI@370854831/scci-web@1502486298:environment:staging"
         }
       }
     }

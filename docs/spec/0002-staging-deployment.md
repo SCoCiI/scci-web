@@ -105,7 +105,7 @@
 5. **验证初始化**：实例运行几分钟后，在 Systems Manager → Session Manager 中连接实例，执行 `docker compose version` 与 `swapon --show`。
 6. **GitHub OIDC 身份提供商**：IAM → 身份提供商 → 添加 OpenID Connect，URL `https://token.actions.githubusercontent.com`，受众 `sts.amazonaws.com`。
 7. **部署角色**：IAM → 角色 → 创建 `scci-github-deploy`：
-   - 信任策略：`deploy/aws/github-oidc-trust.json`；
+   - 信任策略：`deploy/aws/github-oidc-trust.json`。仓库启用了 GitHub 的不可变 OIDC 主体（`use_immutable_subject`），`sub` 形如 `repo:SCoCiI@<组织 ID>/scci-web@<仓库 ID>:environment:staging`，可用 `gh api repos/SCoCiI/scci-web/actions/oidc/customization/sub` 查看前缀；
    - 内联策略：`deploy/aws/github-deploy-policy.json`（只允许对这台实例执行 `AWS-RunShellScript`）。
 
 ### 8.3 GitHub
