@@ -18,7 +18,7 @@
 | [0002](0002-frontend-architecture.md) | 前端架构 | Next.js、UI、内容、cookie、响应式、内部后台、主机名隔离 |
 | [0003](0003-internationalization.md) | 国际化 | 多语言、RTL、翻译流程、长篇内容、邮件语言、后台语言 |
 | [0004](0004-backend-and-data.md) | 后端与数据 | Fastify、MySQL、迁移、敏感数据、操作日志、任务队列、限流、主键 |
-| [0005](0005-infrastructure-and-delivery.md) | 基础设施与交付 | 本地环境、CI/CD、AWS（EC2、RDS、S3）、Nginx、Cloudflare Tunnel、静态资源、传输加密、邮件发送、预览站 |
+| [0005](0005-infrastructure-and-delivery.md) | 基础设施与交付 | 本地环境、CI/CD、AWS（EC2、RDS、S3）、Nginx、Cloudflare Tunnel、静态资源、传输加密、邮件发送、预览站、临时数据库 |
 | [0006](0006-observability.md) | 可观测性 | 访问统计、指标、日志、仪表盘浏览量 |
 | [0007](0007-authentication-and-authorization.md) | 认证与授权 | Better Auth、邀请制、两步验证、会话、权限点、账号自助修改 |
 | [0008](0008-feature-flags.md) | 功能开关 | 三态开关、服务端判断、预览链接 |
