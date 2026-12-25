@@ -112,7 +112,7 @@
 
 1. Settings → Environments → 新建 `staging`：
    - Deployment branches 限定为 `main`；
-   - Environment variables：`AWS_ROLE_ARN`（`scci-github-deploy` 的 ARN）、`EC2_INSTANCE_ID`。二者不是密钥，用变量即可。
+   - Environment secrets：`AWS_ROLE_ARN`（`scci-github-deploy` 的 ARN）、`EC2_INSTANCE_ID`。二者不是密钥，但仓库公开、工作流日志任何人可见，存为 secret 可在日志中自动遮蔽。
 2. 第一次部署后，在组织的 Packages 中把 `scci-web`、`scci-nginx` 的可见性设为 Public，实例才能免登录拉取镜像；之后重新运行一次 Deploy 工作流。
 
 ### 8.4 验证

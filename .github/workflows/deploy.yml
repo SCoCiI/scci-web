@@ -56,10 +56,10 @@ jobs:
       id-token: write
     env:
       AWS_REGION: eu-west-1
-      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
       AWS_ROLE_SESSION_NAME: github-deploy-${{ github.run_id }}
       AWS_WEB_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/oidc-token
-      INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+      INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
     steps:
       - name: Get GitHub OIDC token for AWS
         run: |
