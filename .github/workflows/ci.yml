@@ -45,6 +45,7 @@ jobs:
           docker run --rm --add-host web:127.0.0.1 \
             -v "$PWD/deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
             -v "$PWD/deploy/nginx/conf.d:/etc/nginx/conf.d:ro" \
+            -v "$PWD/deploy/nginx/snippets:/etc/nginx/snippets:ro" \
             nginx:1.30.9-alpine nginx -t
 
       - name: Install dependencies

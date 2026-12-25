@@ -89,5 +89,8 @@
     "newTab": "dibuka dalam tab baharu",
     "fontCredit": "Kredit fon",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "Laman ujian: kandungan belum muktamad. Untuk pratonton dalaman sahaja — sila jangan kongsi."
   }
 }

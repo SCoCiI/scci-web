@@ -89,5 +89,8 @@
     "newTab": "新しいタブで開きます",
     "fontCredit": "フォントの著作権情報",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "テストサイト：内容は確定していません。内部確認用のため、共有しないでください。"
   }
 }

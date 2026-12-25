@@ -89,5 +89,8 @@
     "photoBy": "Photo: {author}",
     "newTab": "opens in a new tab",
     "fontCredit": "Font credit"
+  },
+  "staging": {
+    "banner": "Test site: content is not final. For internal preview only — please do not share."
   }
 }

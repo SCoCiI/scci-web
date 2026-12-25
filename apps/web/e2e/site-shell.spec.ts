@@ -155,3 +155,8 @@ test.describe("Dublin vigil detail page (zh-Hans draft)", () => {
     expect(response?.status()).toBe(404);
   });
 });
+
+test("the test-site banner is absent unless built for staging", async ({ page }) => {
+  await page.goto("/zh-hans");
+  await expect(page.getByText("测试网站：")).toHaveCount(0);
+});

@@ -30,6 +30,7 @@
 - Next.js 使用 `output: "standalone"`，`outputFileTracingRoot` 指向仓库根目录，镜像只包含运行所需的文件。
 - 多阶段构建：第一阶段 `pnpm install --frozen-lockfile && pnpm build`；第二阶段只复制 `standalone`、`.next/static` 与 `public`，以 `node` 用户运行。
 - 健康检查：请求 `http://127.0.0.1:3000/en`。
+- 构建参数 `SCCI_SITE_ENV=staging` 使每个页面顶部显示「测试网站」横幅；页面在构建时预渲染，因此该值在构建时确定。正式公开时去掉该参数（§9）。
 - `.dockerignore` 排除 `node_modules`、构建产物、`.git`、`.env*`、`docs`、`deploy`。
 
 ## 4. Nginx（`deploy/nginx/`，打包为 `scci-nginx` 镜像）
@@ -38,6 +39,7 @@
 - 只信任 Docker 内网来源的 `CF-Connecting-IP` 作为真实客户端 IP（ADR-0005 §7）。
 - 访问日志只记录路径，不记录查询字符串；请求体上限 1 MB；连接、读取超时见配置文件。
 - 预览期间所有响应加 `X-Robots-Tag: noindex, nofollow`。
+- 缓存：`/_next/*` 保留 Next.js 自带的缓存头（构建产物为一年 `immutable`）；`public/` 中的图片与 PDF 统一改为 `Cache-Control: public, max-age=86400`，替换文件时须改用新文件名。Cloudflare 另设缓存规则，使无扩展名的 `/_next/image` 按源站缓存头缓存。HTML 暂不在边缘缓存。
 - `/healthz` 供容器健康检查。
 - CI 中用同版本 Nginx 镜像执行 `nginx -t`，配置错误时 PR 无法合并。
 
@@ -124,5 +126,5 @@
 ## 9. 正式公开时（CLG 注册后）
 
 1. Tunnel 的 Public hostname 改为 `scci.ie`（保留 `staging.scci.ie` 跳转到正式域名），删除 Access 应用。
-2. 删除 Nginx 中的 `X-Robots-Tag`。
+2. 删除 Nginx 中的 `X-Robots-Tag`，部署工作流去掉 `SCCI_SITE_ENV=staging` 构建参数（移除测试网站横幅）。
 3. 清空测试数据。

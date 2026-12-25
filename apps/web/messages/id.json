@@ -89,5 +89,8 @@
     "newTab": "terbuka di tab baru",
     "fontCredit": "Kredit fon",
     "slideStatus": "{current} / {total}"
+  },
+  "staging": {
+    "banner": "Situs uji coba: konten belum final. Hanya untuk pratinjau internal — mohon jangan dibagikan."
   }
 }
