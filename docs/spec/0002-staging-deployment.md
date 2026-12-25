@@ -66,7 +66,7 @@
 
 ## 7. 部署流水线（`.github/workflows/deploy.yml`）
 
-1. **触发**：`CI` 工作流在 `main` 上的 push 运行成功后；也可在 `main` 上手动触发。
+1. **触发**：`CI` 工作流在 `main` 上的 push 运行成功后；也可在 `main` 上手动触发。只改动文档（`docs/` 下的文件或 `.md` 文件）的提交在 `main` 上不运行 CI，因此也不触发部署；PR 上的 CI 不受影响，照常运行。
 2. **构建**（`ubuntu-24.04-arm` 运行器，原生 arm64）：用 Docker CLI 构建两个镜像并推送到 GHCR，标签为 commit SHA。
 3. **部署**（GitHub 环境 `staging`）：
    - 向 GitHub 申请 OIDC 令牌，由 AWS CLI 内置的 web identity 机制换取临时凭证，GitHub 中不保存任何 AWS 密钥。

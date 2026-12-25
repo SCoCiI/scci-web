@@ -2,9 +2,15 @@
 name: CI
 
 on:
+  # Always run on pull requests: `check` is a required status, so it must report on every PR.
   pull_request:
+  # On main, skip documentation-only changes. The Deploy workflow runs after CI succeeds on main,
+  # so this also keeps docs-only merges from redeploying (SPEC-0002 §7).
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
 
 permissions:
   contents: read
