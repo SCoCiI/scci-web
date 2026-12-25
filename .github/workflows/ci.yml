@@ -37,6 +37,13 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
+      - name: Nginx config check
+        run: |
+          docker run --rm --add-host web:127.0.0.1 \
+            -v "$PWD/deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
+            -v "$PWD/deploy/nginx/conf.d:/etc/nginx/conf.d:ro" \
+            nginx:1.30.9-alpine nginx -t
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
