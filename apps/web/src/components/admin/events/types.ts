@@ -21,7 +21,7 @@ export interface EventDetail {
   address: string | null;
   mapUrl: string | null;
   registrationUrl: string | null;
-  poster: { key: string; width: number; height: number } | null;
+  poster: { key: string; url: string; width: number; height: number } | null;
   showInPast: boolean;
   version: number;
   createdById: string;

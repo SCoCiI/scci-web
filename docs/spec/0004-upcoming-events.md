@@ -66,7 +66,7 @@ packages/shared/src/
 | `effectiveEndsAt` | `DATETIME(3)`，索引 | 应用在保存时计算：`endsAt`，或开始当天 23:59:59（Europe/Dublin）对应的 UTC |
 | `city` | `VARCHAR(20)` | 城市键（§4.5），应用层校验 |
 | `address`、`mapUrl`、`registrationUrl` | `VARCHAR(200)`、`VARCHAR(500)`、`VARCHAR(500)`，可空 | |
-| `posterKey` | `VARCHAR(80)`，可空 | R2 中的对象名，如 `events/<uuid>.webp` |
+| `posterKey` | `VARCHAR(80)`，可空 | R2 中的对象名，如 `events/posters/<uuid>.webp` |
 | `posterWidth`、`posterHeight` | `INT`，可空 | 处理后的尺寸，供 `next/image` 使用 |
 | `showInPast` | `BOOLEAN`，默认 `true` | 结束后是否在过往活动中展示 |
 | `version` | `INT`，默认 1 | 乐观锁（§6.3） |
@@ -224,7 +224,7 @@ packages/shared/src/
 ### 8.2 编辑页 `/events/new`、`/events/[id]`
 
 - `/events/new` 只显示开始时间与英文、简体中文标题，保存后创建草稿并跳转到 `/events/[id]`。
-- 共用信息：开始与结束（`<input type="datetime-local">`，按 Europe/Dublin 解释，页面注明「爱尔兰时间」）、城市（原生下拉）、地址、地图链接、报名链接、网址路径（显示完整网址预览，已发布后只读）、海报（§10.4）。
+- 共用信息：开始与结束（后台语言的日期时间选择器，按 Europe/Dublin 解释，页面注明「爱尔兰时间」）、城市（原生下拉）、地址、地图链接、报名链接、网址路径（显示完整网址预览，已发布后只读）、海报（§10.5）。
 - 语言标签：英文、简体中文固定；「添加语言」弹出其余 18 种语言的选择框；标签上显示 ✓ 或缺失项数量。
 - 正文使用 Tiptap 编辑器，工具栏按钮：小标题（H2/H3）、加粗、斜体、链接、项目列表、编号列表、引用、撤销、重做；手机端工具栏横向滚动，按钮 44 px。
 - 对照视图：桌面宽度（≥ 1024 px）下可在右侧打开另一种语言的只读内容，默认简体中文。
@@ -285,7 +285,7 @@ packages/shared/src/
 1. `@fastify/multipart` 限制单文件 10 MB；只接受 `image/jpeg`、`image/png`、`image/webp`，并以 `sharp().metadata()` 再次确认实际格式。
 2. `sharp(input, { limitInputPixels: 50_000_000 })` → `.rotate()`（按 EXIF 方向摆正）→ `.resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })` → `.webp({ quality: 82 })`。sharp 默认不保留 EXIF、ICC 以外的元数据，输出不含拍摄位置；测试用带 GPS 信息的样本验证。
 3. `sharp.concurrency(1)`，同一时间只处理一张，控制内存。
-4. 生成新对象名 `events/<UUID v7>.webp` 写入存储，事务中更新 `posterKey` 与尺寸，提交后删除旧对象；删除失败只记录日志。
+4. 生成新对象名 `events/posters/<UUID v7>.webp` 写入存储，事务中更新 `posterKey` 与尺寸，提交后删除旧对象；删除失败只记录日志。
 
 ### 10.2 存储（`media/store.ts`）
 
@@ -300,11 +300,26 @@ interface MediaStore {
 - `MEDIA_DRIVER=local`（本地开发、测试、CI）：写入 `apps/api/.media/`（已忽略提交），由 API 在 `/api/dev-media/*` 提供，只在该驱动下注册此路由。
 - 公开地址 = `MEDIA_PUBLIC_BASE_URL` + `/` + `posterKey`；生产为 `https://media.scci.ie`。
 
-### 10.3 Next.js 图片
+### 10.3 R2 的分区规划
 
-- `next.config.ts` 的 `images.remotePatterns` 加入 `MEDIA_PUBLIC_BASE_URL` 的主机（生产 `media.scci.ie`，本地 `localhost:4000`）。海报经 `next/image` 按设备尺寸输出。
+Cloudflare 账号下的 R2 将来还会存放其他网站的文件，因此按以下原则分区：
 
-### 10.4 后台上传
+- **每个网站一个存储桶，互不共用**。本站只用 `scci-media`；其他网站各自建桶，命名为 `<网站>-<用途>`（如 `example-assets`）。不采用「一个大桶 + 按网站分目录」，原因：
+  - R2 的 API 令牌只能限定到存储桶，不能限定到目录；共用一个桶时，任何一个网站的令牌泄露都能改动所有网站的文件。
+  - 自定义域名绑定的是整个存储桶；共用时，`media.scci.ie` 也能访问到其他网站的文件。
+  - 数据辖区、生命周期规则、删除与清空都以存储桶为单位，分开后互不影响。
+- **每个存储桶一个令牌**：本站令牌命名为 `scci-media-api`，权限 Object Read & Write，只适用于 `scci-media`；其他网站的令牌不授予本桶权限。
+- **桶内按用途分目录**：
+  - `events/posters/`：未来活动海报（本步）。
+  - `past-events/<路径>/`：预留，代码仓库中的过往活动照片日后迁移到 R2 时使用（ADR-0005 §8）。
+- **测试数据**：正式公开前只有测试数据；公开时清空数据库的同时删除 `events/posters/` 下的全部对象。
+- **免费额度**：R2 的免费额度（存储、读写次数）按整个账号计算，与其他网站共享；本站海报每张约数百 KB，用量很小。
+
+### 10.4 Next.js 图片
+
+- 海报在上传时已缩放并转为 WebP，且由 Cloudflare 缓存，因此 `next/image` 对海报使用 `unoptimized`，不再经过 Next.js 二次处理，也无需配置 `remotePatterns`（避免让网站服务器去抓取外部图片）。
+
+### 10.5 后台上传
 
 - 选择文件后立即上传，显示进度与缩略图；替换、删除需确认。
 - 新建尚未保存的活动不能上传（须先有活动 ID）。
@@ -320,13 +335,14 @@ interface MediaStore {
 
 - `api` 内存上限从 256 MB 提高到 384 MB（sharp 解码大图）。
 - `api` 新增：`MEDIA_DRIVER=r2`、`R2_ACCOUNT_ID`、`R2_BUCKET=scci-media`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`MEDIA_PUBLIC_BASE_URL=https://media.scci.ie`、`WEB_INTERNAL_URL=http://web:3000`、`REVALIDATE_SECRET`。
-- `web` 新增：`REVALIDATE_SECRET`；构建参数 `MEDIA_PUBLIC_BASE_URL`（供 `remotePatterns`）。
-- `R2_ACCOUNT_ID` 不是密钥，写在部署工作流中。
+- `web` 新增：`REVALIDATE_SECRET`。
+- `R2_ACCOUNT_ID` 不算密钥，但仓库公开，仍存于 SSM，不写进仓库。
 
 ### 11.3 密钥（SSM Parameter Store）
 
 | 参数 | 用途 |
 |---|---|
+| `/scci/r2-account-id` | Cloudflare 账号 ID（String） |
 | `/scci/r2-access-key-id`、`/scci/r2-secret-access-key` | 只能读写 `scci-media` 存储桶的 R2 API 令牌 |
 | `/scci/revalidate-secret` | 后端调用 Next.js 失效接口 |
 
@@ -363,8 +379,8 @@ interface MediaStore {
 
 1. **R2**：Cloudflare 后台 → R2 → 创建存储桶 `scci-media`，位置选 **Jurisdiction: European Union**。
 2. **自定义域名**：存储桶 → Settings → Custom Domains → 添加 `media.scci.ie`（自动创建 DNS 记录与证书）；保持 `r2.dev` 公开地址关闭。
-3. **API 令牌**：R2 → Manage API tokens → 创建令牌，权限 **Object Read & Write**，只适用于 `scci-media`。生成的 Access Key ID 与 Secret Access Key 只在 CloudShell 中写入 SSM（§11.3），不要粘贴到聊天中。
-4. 告诉我 Cloudflare 的 Account ID（公开值，写入部署工作流）。
+3. **API 令牌**：R2 → Manage API tokens → 创建令牌 `scci-media-api`，权限 **Object Read & Write**，只适用于 `scci-media`（§10.3）。生成的 Access Key ID 与 Secret Access Key 只在 CloudShell 中写入 SSM（§11.3），不要粘贴到聊天中。
+4. **账号 ID**：同样在 CloudShell 中写入 `/scci/r2-account-id`。
 
 ## 15. 实施顺序
 

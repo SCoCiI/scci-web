@@ -8,6 +8,7 @@ import type { Db } from "./lib/db.js";
 import type { Mailer } from "./mail/mailer.js";
 import { activateRoutes } from "./routes/activate.js";
 import { createRevalidator, type Revalidate } from "./events/revalidate.js";
+import { createLocalStore, createR2Store, type MediaStore } from "./media/store.js";
 import { auditRoutes } from "./routes/admin/audit-logs.js";
 import { eventsRoutes } from "./routes/admin/events.js";
 import { meRoutes } from "./routes/admin/me.js";
@@ -15,6 +16,7 @@ import { usersRoutes } from "./routes/admin/users.js";
 import { confirmEmailRoutes } from "./routes/confirm-email.js";
 import { authRoutes } from "./routes/auth.js";
 import { healthRoutes } from "./routes/health.js";
+import { devMediaRoutes } from "./routes/dev-media.js";
 import { publicEventsRoutes } from "./routes/public/events.js";
 
 export interface AppDeps {
@@ -25,6 +27,8 @@ export interface AppDeps {
   verifyTurnstile: TurnstileVerifier;
   /** Defaults to calling Next.js when WEB_INTERNAL_URL and REVALIDATE_SECRET are set. */
   revalidate?: Revalidate;
+  /** Defaults to R2 or the local directory, as configured. */
+  media?: MediaStore;
   logger?: boolean;
 }
 
@@ -70,8 +74,22 @@ export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; a
   const revalidate =
     deps.revalidate ??
     createRevalidator(config.WEB_INTERNAL_URL, config.REVALIDATE_SECRET, (m) => app.log.warn(m));
-  await app.register(eventsRoutes, { db, auth, revalidate });
-  await app.register(publicEventsRoutes, { db });
+  const mediaBaseUrl = (
+    config.MEDIA_PUBLIC_BASE_URL ?? `http://localhost:${config.API_PORT}/api/dev-media`
+  ).replace(/\/+$/, "");
+  const media =
+    deps.media ??
+    (config.MEDIA_DRIVER === "r2"
+      ? createR2Store({
+          accountId: config.R2_ACCOUNT_ID!,
+          bucket: config.R2_BUCKET,
+          accessKeyId: config.R2_ACCESS_KEY_ID!,
+          secretAccessKey: config.R2_SECRET_ACCESS_KEY!,
+        })
+      : createLocalStore(config.MEDIA_DIR));
+  await app.register(eventsRoutes, { db, auth, revalidate, media, mediaBaseUrl });
+  await app.register(publicEventsRoutes, { db, mediaBaseUrl });
+  if (config.MEDIA_DRIVER === "local") await app.register(devMediaRoutes, { root: config.MEDIA_DIR });
 
   return { app, auth };
 }

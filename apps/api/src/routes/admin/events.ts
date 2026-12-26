@@ -19,13 +19,16 @@ import {
   type Permission,
   type PublicLocale,
 } from "@scci/shared";
+import multipart from "@fastify/multipart";
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
 import { randomBytes } from "node:crypto";
 import type { Auth } from "../../auth/auth.js";
 import { requirePermission, requireUser, type CurrentUser } from "../../auth/session.js";
 import { writeAudit, type AuditAction } from "../../audit/audit.js";
 import { checkBody } from "../../events/markdown.js";
+import { POSTER_MAX_BYTES, PosterError, processPoster } from "../../events/poster.js";
 import type { Revalidate } from "../../events/revalidate.js";
+import type { MediaStore } from "../../media/store.js";
 import { Prisma, type Event, type EventTranslation } from "../../generated/prisma/client.js";
 import type { Db } from "../../lib/db.js";
 import { newId } from "../../lib/id.js";
@@ -37,7 +40,12 @@ interface Deps {
   db: Db;
   auth: Auth;
   revalidate: Revalidate;
+  media: MediaStore;
+  /** Public address of stored images, e.g. https://media.scci.ie */
+  mediaBaseUrl: string;
 }
+
+const POSTER_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 type EventWithTranslations = Event & { translations: EventTranslation[] };
 
@@ -138,7 +146,10 @@ const TRANSITIONS: Record<string, Transition> = {
 
 class ConflictError extends Error {}
 
-export const eventsRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, revalidate }) => {
+export const eventsRoutes: FastifyPluginAsync<Deps> = async (
+  app,
+  { db, auth, revalidate, media, mediaBaseUrl },
+) => {
   app.addHook("preHandler", requireUser(auth));
   app.addHook("preHandler", requirePermission("event:manage"));
 
@@ -327,7 +338,14 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, re
     address: e.address,
     mapUrl: e.mapUrl,
     registrationUrl: e.registrationUrl,
-    poster: e.posterKey ? { key: e.posterKey, width: e.posterWidth, height: e.posterHeight } : null,
+    poster: e.posterKey
+      ? {
+          key: e.posterKey,
+          url: `${mediaBaseUrl}/${e.posterKey}`,
+          width: e.posterWidth,
+          height: e.posterHeight,
+        }
+      : null,
     showInPast: e.showInPast,
     version: e.version,
     createdById: e.createdById,
@@ -506,6 +524,92 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, re
       await tx.event.delete({ where: { id: event.id } });
       await writeAudit(tx, { ...auditBase(request), action: "event.deleted", targetId: event.id });
     });
+    if (event.posterKey) await removeObject(request, event.posterKey);
     return { ok: true };
+  });
+
+  // ── Poster (SPEC-0004 §10) ───────────────────────────────────────────────────────
+
+  await app.register(multipart, { limits: { fileSize: POSTER_MAX_BYTES, files: 1, fields: 0, parts: 1 } });
+
+  /** Deleting an old file is best effort: a leftover object only costs a little storage. */
+  async function removeObject(request: FastifyRequest, key: string) {
+    try {
+      await media.delete(key);
+    } catch (error) {
+      request.log.warn({ key, err: (error as Error).message }, "could not delete media object");
+    }
+  }
+
+  /**
+   * Sets or clears the poster. Does not change `version`: the poster is saved on its own, so an
+   * editor with unsaved text can keep working without a conflict.
+   */
+  async function setPoster(
+    request: FastifyRequest,
+    event: Event,
+    poster: { key: string; width: number; height: number } | null,
+  ) {
+    await db.$transaction(async (tx) => {
+      await tx.event.update({
+        where: { id: event.id },
+        data: {
+          posterKey: poster?.key ?? null,
+          posterWidth: poster?.width ?? null,
+          posterHeight: poster?.height ?? null,
+          updatedById: actorOf(request).id,
+        },
+      });
+      await writeAudit(tx, {
+        ...auditBase(request),
+        action: poster ? "event.poster_changed" : "event.poster_removed",
+        targetId: event.id,
+      });
+    });
+    if (event.posterKey) await removeObject(request, event.posterKey);
+    if (event.status === "published") await revalidate();
+  }
+
+  app.put("/api/admin/events/:id/poster", async (request, reply) => {
+    const event = await found(request, reply);
+    if (!event) return;
+    if (!can(actorOf(request), editPermission(event.status))) return sendError(reply, 403, "FORBIDDEN");
+    const file = await request.file().catch(() => undefined);
+    if (!file) return sendError(reply, 400, "NO_FILE");
+    if (!POSTER_TYPES.has(file.mimetype)) return sendError(reply, 400, "UNSUPPORTED_IMAGE");
+    let input: Buffer;
+    try {
+      input = await file.toBuffer();
+    } catch (error) {
+      if ((error as { code?: string }).code === "FST_REQ_FILE_TOO_LARGE") {
+        return sendError(reply, 413, "IMAGE_TOO_LARGE");
+      }
+      throw error;
+    }
+    let processed;
+    try {
+      processed = await processPoster(input);
+    } catch (error) {
+      if (error instanceof PosterError) return sendError(reply, 400, "UNSUPPORTED_IMAGE");
+      throw error;
+    }
+    const key = `events/posters/${newId()}.webp`;
+    await media.put(key, processed.data, "image/webp");
+    try {
+      await setPoster(request, event, { key, width: processed.width, height: processed.height });
+    } catch (error) {
+      await removeObject(request, key);
+      throw error;
+    }
+    return detail((await load(event.id))!);
+  });
+
+  app.delete("/api/admin/events/:id/poster", async (request, reply) => {
+    const event = await found(request, reply);
+    if (!event) return;
+    if (!can(actorOf(request), editPermission(event.status))) return sendError(reply, 403, "FORBIDDEN");
+    if (!event.posterKey) return detail(event);
+    await setPoster(request, event, null);
+    return detail((await load(event.id))!);
   });
 };

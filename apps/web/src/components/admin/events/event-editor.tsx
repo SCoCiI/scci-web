@@ -24,6 +24,7 @@ import { Alert } from "../form";
 import { Badge, Card, ConfirmDialog, Modal, primaryButton, secondaryButton } from "../ui";
 import { EventPreview } from "./event-preview";
 import { useToast } from "../toast";
+import { PosterField } from "./poster-field";
 import { RichText } from "./rich-text";
 import { emptyTranslation, formFromDetail, payloadFromForm, type EventDetail, type EventForm } from "./types";
 
@@ -400,6 +401,21 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
               onChange={(v) => update({ registrationUrl: v })}
             />
             <div className="sm:col-span-2">
+              <PosterField
+                event={event}
+                editable={editable}
+                onChange={(next) => {
+                  // The poster is saved on its own; keep the text being edited.
+                  setEvent((e) =>
+                    e
+                      ? { ...e, poster: next.poster, missing: next.missing, updatedAt: next.updatedAt }
+                      : next,
+                  );
+                  toast(next.poster ? t("toast.posterChanged") : t("toast.posterRemoved"));
+                }}
+              />
+            </div>
+            <div className="sm:col-span-2">
               <TextInput
                 label={t("fields.slug")}
                 hint={
@@ -516,6 +532,16 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
                 onChange={(v) => updateText(locale, { summary: v })}
                 invalid={isMissing(`summary.${locale}`)}
               />
+              {event.poster && (
+                <TextInput
+                  label={t("fields.posterAlt")}
+                  hint={t("hints.posterAlt")}
+                  value={text.posterAlt}
+                  max={EVENT_LIMITS.posterAlt}
+                  onChange={(v) => updateText(locale, { posterAlt: v })}
+                  invalid={isMissing(`posterAlt.${locale}`)}
+                />
+              )}
               <BodyField
                 key={locale}
                 locale={locale}
@@ -612,6 +638,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
         open={previewOpen}
         onOpenChange={setPreviewOpen}
         form={form}
+        poster={event.poster}
         locales={locales}
         initial={locale}
       />
