@@ -1,15 +1,28 @@
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from "fastify";
 import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
+import { createAuth, type Auth } from "./auth/auth.js";
+import type { BreachChecker } from "./auth/password.js";
+import type { TurnstileVerifier } from "./auth/turnstile.js";
+import type { Config } from "./config.js";
 import type { Db } from "./lib/db.js";
+import type { Mailer } from "./mail/mailer.js";
+import { activateRoutes } from "./routes/activate.js";
+import { meRoutes } from "./routes/admin/me.js";
+import { authRoutes } from "./routes/auth.js";
 import { healthRoutes } from "./routes/health.js";
 
-export interface AppOptions {
+export interface AppDeps {
+  config: Config;
   db: Db;
+  mailer: Mailer;
+  isBreached: BreachChecker;
+  verifyTurnstile: TurnstileVerifier;
   logger?: boolean;
 }
 
 /** Builds the Fastify app. Shared by the server and the tests. */
-export async function buildApp({ db, logger = true }: AppOptions): Promise<FastifyInstance> {
+export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; auth: Auth }> {
+  const { config, db, logger = true } = deps;
   const options: FastifyServerOptions = {
     logger: logger
       ? {
@@ -31,6 +44,17 @@ export async function buildApp({ db, logger = true }: AppOptions): Promise<Fasti
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
+  const auth = createAuth({ db, config, mailer: deps.mailer, isBreached: deps.isBreached });
+
   await app.register(healthRoutes, { db });
-  return app;
+  await app.register(activateRoutes, {
+    db,
+    auth,
+    verifyTurnstile: deps.verifyTurnstile,
+    isBreached: deps.isBreached,
+  });
+  await app.register(authRoutes, { auth, origin: config.ADMIN_ORIGIN });
+  await app.register(meRoutes, { auth });
+
+  return { app, auth };
 }
