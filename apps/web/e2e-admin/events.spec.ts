@@ -76,6 +76,34 @@ test("a volunteer drafts and submits an event; a super admin publishes it", asyn
   await expect(publicPage.locator("strong", { hasText: "Bring a candle" })).toBeVisible();
   await expect(publicPage.getByRole("link", { name: "Add to calendar" })).toBeVisible();
 
+  // An event that has already ended goes straight to the past list, with a generated page
+  // (statically generated route, rendered on first request: PRD-0005 §7, SPEC-0004 §9.4).
+  const ended = await adminPage.request.post("/api/admin/events", {
+    data: {
+      startsAt: new Date(Date.now() - 3 * 864e5).toISOString(),
+      city: "cork",
+      translations: {
+        en: { title: `Past talk ${id}`, place: "City Library", summary: "A talk that took place." },
+        "zh-Hans": { title: `过往讲座 ${id}`, place: "市图书馆", summary: "已经举行的讲座。" },
+      },
+    },
+    headers: { origin: new URL(adminPage.url()).origin },
+  });
+  expect(ended.status()).toBe(201);
+  const endedEvent = (await ended.json()) as { id: string; slug: string; version: number };
+  const publishedEnded = await adminPage.request.post(`/api/admin/events/${endedEvent.id}/publish`, {
+    data: { version: endedEvent.version },
+    headers: { origin: new URL(adminPage.url()).origin },
+  });
+  expect(publishedEnded.status()).toBe(200);
+  await publicPage.goto(`${PUBLIC}/zh-hans/events/past`);
+  await expect(publicPage.getByRole("link", { name: `过往讲座 ${id}` })).toBeVisible();
+  await publicPage.goto(`${PUBLIC}/zh-hans/events/past/${endedEvent.slug}`);
+  await expect(publicPage.getByRole("heading", { name: `过往讲座 ${id}` })).toBeVisible();
+  // The old upcoming address forwards to the past page.
+  await publicPage.goto(`${PUBLIC}/zh-hans/events/upcoming/${endedEvent.slug}`);
+  await expect(publicPage).toHaveURL(new RegExp(`/zh-hans/events/past/${endedEvent.slug}$`));
+
   // The audit log shows the steps.
   await adminPage.goto("/audit-logs");
   await expect(adminPage.getByText("发布活动").first()).toBeVisible();
