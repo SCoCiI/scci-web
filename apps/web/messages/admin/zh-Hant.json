@@ -80,8 +80,7 @@
     "title": "儀表板",
     "welcome": "{name}，你好",
     "role": "你的角色：{role}",
-    "comingSoon": "各項功能上線後，統計資料和捷徑會顯示在這裡。",
-    "shortcuts": "捷徑"
+    "comingSoon": "各項功能上線後，統計資料會顯示在這裡。"
   },
   "forbidden": {
     "title": "沒有權限",
@@ -125,7 +124,7 @@
     "inviteTitle": "邀請志工",
     "inviteHint": "系統會寄送一封附啟用連結的郵件（72 小時內有效）。新帳號的角色為志工。",
     "email": "電子郵件",
-    "name": "顯示名稱",
+    "name": "使用者名稱",
     "language": "郵件與介面語言",
     "send": "寄送邀請",
     "invited": "邀請已寄至 {email}。",
@@ -196,7 +195,7 @@
   "settings": {
     "title": "使用者設定",
     "profile": "個人資料",
-    "name": "顯示名稱",
+    "name": "使用者名稱",
     "language": "介面語言",
     "password": "密碼",
     "currentPassword": "目前密碼",

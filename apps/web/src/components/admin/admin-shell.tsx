@@ -10,7 +10,7 @@ import { useState, type ReactNode } from "react";
 import type { Permission, Role } from "@scci/shared";
 import { visibleNav } from "@/lib/admin/nav";
 import { cn } from "@/lib/cn";
-import { SignOutButton } from "./sign-out-button";
+import { UserMenu } from "./user-menu";
 
 /** Signed-in layout: menu on the side (desktop) or in a drawer (mobile) (PRD-0004 §12). */
 export function AdminShell({
@@ -95,11 +95,8 @@ export function AdminShell({
             </Dialog.Portal>
           </Dialog.Root>
           <div className="lg:hidden">{brand}</div>
-          <div className="ms-auto flex items-center gap-2">
-            <span className="hidden text-sm text-neutral-600 sm:inline">
-              {user.name} · {t(`roles.${user.role}`)}
-            </span>
-            <SignOutButton />
+          <div className="ms-auto min-w-0">
+            <UserMenu name={user.name} role={user.role} />
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:py-8">

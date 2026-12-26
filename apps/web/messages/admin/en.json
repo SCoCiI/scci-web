@@ -80,8 +80,7 @@
     "title": "Dashboard",
     "welcome": "Welcome, {name}",
     "role": "Your role: {role}",
-    "comingSoon": "Statistics and shortcuts will appear here as features are added.",
-    "shortcuts": "Shortcuts"
+    "comingSoon": "Statistics will appear here as features go live."
   },
   "forbidden": {
     "title": "No access",
@@ -125,7 +124,7 @@
     "inviteTitle": "Invite a volunteer",
     "inviteHint": "An email with an activation link (valid for 72 hours) will be sent. New accounts are volunteers.",
     "email": "Email",
-    "name": "Display name",
+    "name": "Username",
     "language": "Email and interface language",
     "send": "Send invitation",
     "invited": "Invitation sent to {email}.",
@@ -196,7 +195,7 @@
   "settings": {
     "title": "Settings",
     "profile": "Profile",
-    "name": "Display name",
+    "name": "Username",
     "language": "Interface language",
     "password": "Password",
     "currentPassword": "Current password",

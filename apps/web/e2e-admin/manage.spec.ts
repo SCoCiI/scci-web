@@ -6,7 +6,9 @@ import { activatedVolunteer, script, signIn, uniqueEmail } from "./helpers";
 test("volunteers see neither user management nor the audit log", async ({ page }) => {
   await activatedVolunteer(page);
   const menu = page.getByRole("navigation", { name: "菜单" }).first();
-  await expect(page.getByRole("link", { name: "用户设置" }).first()).toBeAttached();
+  await page.getByRole("button", { name: "改名前" }).click();
+  await expect(page.getByRole("menuitem", { name: "用户设置" })).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(menu.getByRole("link", { name: "用户管理" })).toHaveCount(0);
   await page.goto("/users");
   await expect(page.getByRole("heading", { name: "没有权限" })).toBeVisible();
@@ -24,7 +26,7 @@ test("a super admin invites, withdraws and sees it in the audit log", async ({ p
   const invitee = uniqueEmail("invitee");
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("邮箱").fill(invitee);
-  await dialog.getByLabel("显示名称").fill("新志愿者");
+  await dialog.getByLabel("用户名").fill("新志愿者");
   await dialog.getByRole("button", { name: "发送邀请" }).click();
   await expect(page.getByText(`邀请已发送至 ${invitee}。`)).toBeVisible();
 
@@ -40,10 +42,10 @@ test("a super admin invites, withdraws and sees it in the audit log", async ({ p
   await expect(page.getByText("新志愿者").first()).toBeVisible();
 });
 
-test("settings: change display name and language", async ({ page }) => {
+test("settings: change username and language", async ({ page }) => {
   await activatedVolunteer(page, "改名前");
   await page.goto("/settings");
-  await page.getByLabel("显示名称").fill("改名后");
+  await page.getByLabel("用户名").fill("改名后");
   await page.getByLabel("界面语言").selectOption("en");
   await page.getByRole("button", { name: "保存" }).click();
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();

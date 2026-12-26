@@ -90,7 +90,7 @@ packages/shared/src/
 | `id` | UUID v7 |
 | `createdAt` | `DATETIME(3)` |
 | `actorId` | 操作人；未登录的事件（如登录失败）为空 |
-| `actorLabel` | 操作人显示名称快照；维护脚本记为 `maintenance-script:<执行人>` |
+| `actorLabel` | 操作人用户名快照；维护脚本记为 `maintenance-script:<执行人>` |
 | `action` | 如 `auth.login.succeeded`、`user.invited`、`user.disabled`（完整列表见代码常量） |
 | `targetType`、`targetId` | 操作对象 |
 | `changedFields` | JSON 字符串数组，只含字段名，不含值 |
@@ -194,7 +194,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 | 方法与路径 | 说明 |
 |---|---|
 | `GET /api/admin/me` | 当前用户、角色、权限点、界面语言 |
-| `PATCH /api/admin/me` | 修改显示名称、界面语言 |
+| `PATCH /api/admin/me` | 修改用户名、界面语言 |
 | `GET /api/admin/me/sessions`、`DELETE /api/admin/me/sessions/:id` | 本人的登录设备 |
 | `POST /api/admin/me/email` | 本人改绑邮箱（须当前密码；向新邮箱发确认链接） |
 | `POST /api/auth/confirm-email` | 打开确认链接后生效：改邮箱、退出所有设备、通知旧邮箱（无需登录） |

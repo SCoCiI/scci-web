@@ -80,8 +80,7 @@
     "title": "仪表盘",
     "welcome": "{name}，你好",
     "role": "你的角色：{role}",
-    "comingSoon": "各项功能上线后，统计数据和快捷入口会显示在这里。",
-    "shortcuts": "快捷入口"
+    "comingSoon": "各项功能上线后，统计数据会显示在这里。"
   },
   "forbidden": {
     "title": "没有权限",
@@ -125,7 +124,7 @@
     "inviteTitle": "邀请志愿者",
     "inviteHint": "系统会发送一封带激活链接的邮件（72 小时内有效）。新账号的角色为志愿者。",
     "email": "邮箱",
-    "name": "显示名称",
+    "name": "用户名",
     "language": "邮件与界面语言",
     "send": "发送邀请",
     "invited": "邀请已发送至 {email}。",
@@ -196,7 +195,7 @@
   "settings": {
     "title": "用户设置",
     "profile": "个人资料",
-    "name": "显示名称",
+    "name": "用户名",
     "language": "界面语言",
     "password": "密码",
     "currentPassword": "当前密码",
