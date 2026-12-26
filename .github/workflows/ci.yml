@@ -86,6 +86,11 @@ jobs:
       - name: i18n check
         run: pnpm check:i18n
 
+      - name: Reserved event paths are up to date
+        run: |
+          pnpm gen:event-slugs
+          git diff --exit-code packages/shared/src/generated
+
       - name: Unit tests
         run: pnpm test
 

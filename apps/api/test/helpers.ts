@@ -22,6 +22,7 @@ export const config = loadConfig({
 /** A test app whose outgoing mail is captured instead of sent. */
 export async function testApp() {
   const outbox: OutgoingMail[] = [];
+  const revalidations: number[] = [];
   const { app, auth } = await buildApp({
     config,
     db,
@@ -31,8 +32,11 @@ export async function testApp() {
     },
     isBreached: async (password) => BREACHED.has(password),
     verifyTurnstile: async () => true,
+    revalidate: async () => {
+      revalidations.push(Date.now());
+    },
   });
-  return { app, auth, outbox };
+  return { app, auth, outbox, revalidations };
 }
 
 let counter = 0;
@@ -113,7 +117,7 @@ export async function signedInUser(t: TestApp, role: "volunteer" | "admin" | "su
     headers: headers(),
   });
   jar.store(verified.headers["set-cookie"]);
-  const call = (method: "GET" | "POST" | "PATCH" | "DELETE", url: string, payload?: object) =>
+  const call = (method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE", url: string, payload?: object) =>
     t.app.inject({ method, url, payload, headers: headers() });
   return { email, userId, jar, call };
 }

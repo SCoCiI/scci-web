@@ -66,6 +66,9 @@ model User {
   twoFactors  TwoFactor[]
   invitations Invitation[] @relation("InvitedUser")
   invited     Invitation[] @relation("Inviter")
+  eventsCreated   Event[] @relation("EventCreatedBy")
+  eventsUpdated   Event[] @relation("EventUpdatedBy")
+  eventsPublished Event[] @relation("EventPublishedBy")
 
   @@map("user")
 }
@@ -150,4 +153,70 @@ model Invitation {
 
   @@index([userId])
   @@map("invitation")
+}
+
+// ── Upcoming events (SPEC-0004 §4) ───────────────────────────────────────────────────
+
+/// "Ended" is not stored: a published event whose effectiveEndsAt has passed (SPEC-0004 §4.3).
+enum EventStatus {
+  draft
+  pending
+  published
+  unpublished
+}
+
+model Event {
+  id              String      @id @db.Char(36)
+  /// URL path, e.g. 2027-01-15-dublin-vigil; locked once published (SPEC-0004 §4.4)
+  slug            String      @unique @db.VarChar(60)
+  status          EventStatus @default(draft)
+  startsAt        DateTime    @db.DateTime(3)
+  endsAt          DateTime?   @db.DateTime(3)
+  /// endsAt, or 23:59:59 Irish time on the start day; computed by the application
+  effectiveEndsAt DateTime    @db.DateTime(3)
+  /// City key (packages/shared/src/events.ts); null while a draft
+  city            String?     @db.VarChar(20)
+  address         String?     @db.VarChar(200)
+  mapUrl          String?     @db.VarChar(500)
+  registrationUrl String?     @db.VarChar(500)
+  /// Object name in the media store, e.g. events/<uuid>.webp
+  posterKey       String?     @db.VarChar(80)
+  posterWidth     Int?
+  posterHeight    Int?
+  showInPast      Boolean     @default(true)
+  /// Optimistic lock (SPEC-0004 §6.3)
+  version         Int         @default(1)
+  createdById     String      @db.Char(36)
+  updatedById     String      @db.Char(36)
+  publishedById   String?     @db.Char(36)
+  /// First publication; set once
+  publishedAt     DateTime?   @db.DateTime(3)
+  createdAt       DateTime    @default(now()) @db.DateTime(3)
+  updatedAt       DateTime    @updatedAt @db.DateTime(3)
+
+  createdBy    User               @relation("EventCreatedBy", fields: [createdById], references: [id])
+  updatedBy    User               @relation("EventUpdatedBy", fields: [updatedById], references: [id])
+  publishedBy  User?              @relation("EventPublishedBy", fields: [publishedById], references: [id])
+  translations EventTranslation[]
+
+  @@index([status, effectiveEndsAt])
+  @@index([status, startsAt])
+  @@map("event")
+}
+
+model EventTranslation {
+  id        String @id @db.Char(36)
+  eventId   String @db.Char(36)
+  /// One of the 20 public locales
+  locale    String @db.VarChar(10)
+  title     String @db.VarChar(80)
+  place     String @db.VarChar(80)
+  summary   String @db.VarChar(200)
+  /// Markdown subset (SPEC-0004 §5)
+  body      String @db.Text
+  posterAlt String @db.VarChar(200)
+  event     Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, locale])
+  @@map("event_translation")
 }

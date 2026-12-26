@@ -24,13 +24,25 @@ export type AuditAction =
   | "user.role_changed"
   | "user.settings_changed"
   | "user.anonymized"
-  | "audit.purged";
+  | "audit.purged"
+  | "event.created"
+  | "event.updated"
+  | "event.submitted"
+  | "event.withdrawn"
+  | "event.rejected"
+  | "event.published"
+  | "event.unpublished"
+  | "event.republished"
+  | "event.deleted"
+  | "event.poster_changed"
+  | "event.poster_removed"
+  | "event.visibility_changed";
 
 export interface AuditEntry {
   action: AuditAction;
   actorId?: string | null;
   actorLabel: string;
-  targetType?: "user" | "invitation" | "audit_log";
+  targetType?: "user" | "invitation" | "audit_log" | "event";
   targetId?: string | null;
   /** Field names only, never values (ADR-0004 §6). */
   changedFields?: string[];

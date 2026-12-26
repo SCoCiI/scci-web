@@ -22,6 +22,10 @@ const schema = z
     SES_REGION: z.string().default("eu-west-1"),
     /** Have I Been Pwned range API; "off" skips the check (tests only). */
     PASSWORD_BREACH_CHECK: z.enum(["on", "off"]).default("on"),
+    /** Next.js inside the Docker network, for revalidating public pages (SPEC-0004 §9.2). */
+    WEB_INTERNAL_URL: z.url().optional(),
+    /** Shared with the web container; without it, pages only refresh on their hourly expiry. */
+    REVALIDATE_SECRET: z.string().min(32).optional(),
   })
   .superRefine((c, ctx) => {
     if (c.NODE_ENV !== "production") return;

@@ -8,3 +8,4 @@ chat_history/
 *.md
 LICENSE
 apps/web/content/**/*.mdx
+packages/shared/src/generated/
