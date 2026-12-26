@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { ArrowLeft, CalendarDays, MapPin } from "lucide-react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { getLocaleInfo, type PublicLocale } from "@scci/shared";
@@ -38,10 +37,15 @@ function loadCustom(locale: string, slug: string) {
 
 const isRepositoryEvent = (slug: string) => slug in EVENT_DETAILS || PAST_EVENTS.some((e) => e.slug === slug);
 
-/** An ended back-office event that may be shown in the past list, or 404. */
+/**
+ * An ended back-office event that may be shown in the past list, or 404.
+ * No `connection()` here: this route is statically generated for the custom pages, and a dynamic
+ * API at request time would fail with DYNAMIC_SERVER_USAGE. Paths not generated at build time are
+ * rendered on first request and cached like the data they use (tag `events`, hourly), and the build
+ * never reaches this branch, so nothing is fetched without an API.
+ */
 async function loadGenerated(slug: string) {
   if (isRepositoryEvent(slug)) notFound();
-  await connection();
   const event = await getPublicEvent(slug);
   if (!event || !event.ended || !event.showInPast) notFound();
   return event;
