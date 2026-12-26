@@ -45,3 +45,52 @@ export async function fromMail(to: string, pattern: RegExp, after = 0): Promise<
 }
 
 export const PASSWORD = "a long and memorable sentence";
+
+/** Runs a maintenance script (apps/api/scripts) with the e2e operator. */
+export function script(name: string, ...args: string[]) {
+  execFileSync(
+    "pnpm",
+    [
+      "--filter",
+      "@scci/api",
+      "exec",
+      "tsx",
+      "--env-file-if-exists=../../.env",
+      `scripts/${name}.ts`,
+      ...args,
+      "--operator",
+      "e2e",
+    ],
+    { env: { ...process.env, ADMIN_ORIGIN: ADMIN_URL }, stdio: "pipe" },
+  );
+}
+
+type Page = import("@playwright/test").Page;
+
+/** Invites and activates a volunteer through the UI and leaves the page signed in. */
+export async function activatedVolunteer(page: Page, name = "端到端测试") {
+  const email = uniqueEmail("e2e");
+  inviteVolunteer(email, name);
+  const token = await fromMail(email, /token=(\S+)/);
+  await page.goto(`/activate?token=${token}`);
+  await page.getByLabel("新密码").fill(PASSWORD);
+  await page.getByLabel("再次输入密码").fill(PASSWORD);
+  const at = Date.now();
+  await page.getByRole("button", { name: "激活" }).click();
+  await page.getByLabel("验证码").fill(await fromMail(email, /验证码是：(\d{6})/, at));
+  await page.getByRole("button", { name: "登录" }).click();
+  await page.getByRole("heading", { name: "仪表盘" }).waitFor();
+  return email;
+}
+
+/** Signs in through the UI (password, then the emailed code). */
+export async function signIn(page: Page, email: string) {
+  await page.goto("/login");
+  await page.getByLabel("邮箱").fill(email);
+  await page.getByLabel("密码", { exact: true }).fill(PASSWORD);
+  const at = Date.now();
+  await page.getByRole("button", { name: "继续" }).click();
+  await page.getByLabel("验证码").fill(await fromMail(email, /验证码是：(\d{6})/, at));
+  await page.getByRole("button", { name: "登录" }).click();
+  await page.getByRole("heading", { name: "仪表盘" }).waitFor();
+}

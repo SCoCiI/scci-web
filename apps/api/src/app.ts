@@ -7,7 +7,10 @@ import type { Config } from "./config.js";
 import type { Db } from "./lib/db.js";
 import type { Mailer } from "./mail/mailer.js";
 import { activateRoutes } from "./routes/activate.js";
+import { auditRoutes } from "./routes/admin/audit-logs.js";
 import { meRoutes } from "./routes/admin/me.js";
+import { usersRoutes } from "./routes/admin/users.js";
+import { confirmEmailRoutes } from "./routes/confirm-email.js";
 import { authRoutes } from "./routes/auth.js";
 import { healthRoutes } from "./routes/health.js";
 
@@ -54,7 +57,11 @@ export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; a
     isBreached: deps.isBreached,
   });
   await app.register(authRoutes, { auth, origin: config.ADMIN_ORIGIN });
-  await app.register(meRoutes, { auth });
+  await app.register(confirmEmailRoutes, { db, mailer: deps.mailer });
+  const admin = { db, auth, mailer: deps.mailer, adminOrigin: config.ADMIN_ORIGIN };
+  await app.register(meRoutes, admin);
+  await app.register(usersRoutes, admin);
+  await app.register(auditRoutes, { db, auth });
 
   return { app, auth };
 }

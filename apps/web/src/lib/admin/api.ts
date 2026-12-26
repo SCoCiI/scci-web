@@ -35,6 +35,32 @@ export async function postJson<T = unknown>(
   };
 }
 
+/** PATCH / DELETE with the same error handling as postJson. */
+export async function sendJson<T = unknown>(
+  method: "PATCH" | "DELETE",
+  path: string,
+  body?: unknown,
+): Promise<ApiResult<T>> {
+  try {
+    const res = await fetch(path, {
+      method,
+      headers: body === undefined ? undefined : { "content-type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      credentials: "same-origin",
+    });
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (res.ok) return { ok: true, data: data as T };
+    const error = (data.error ?? data) as { code?: string };
+    return {
+      ok: false,
+      status: res.status,
+      code: res.status === 429 ? "RATE_LIMITED" : (error.code ?? "generic"),
+    };
+  } catch {
+    return { ok: false, status: 0, code: "generic" };
+  }
+}
+
 export async function getJson<T>(path: string): Promise<ApiResult<T>> {
   try {
     const res = await fetch(path, { credentials: "same-origin" });
@@ -61,6 +87,14 @@ export const KNOWN_ERRORS = new Set([
   "PASSWORD_COMPROMISED",
   "INVITATION_INVALID",
   "INVALID_TOKEN",
+  "EMAIL_IN_USE",
+  "INVALID_PASSWORD",
+  "CANNOT_MANAGE_SELF",
+  "CANNOT_MANAGE_SUPER_ADMIN",
+  "NOT_PENDING",
+  "NOT_ACTIVE",
+  "FORBIDDEN",
+  "VALIDATION_FAILED",
 ]);
 
 export const errorKey = (code: string) => (KNOWN_ERRORS.has(code) ? code : "generic");

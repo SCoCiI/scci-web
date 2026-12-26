@@ -13,8 +13,6 @@ export const ALLOWED_AUTH_PATHS = new Set([
   "/request-password-reset",
   "/reset-password",
   "/change-password",
-  "/list-sessions",
-  "/revoke-session",
 ]);
 
 /** Builds a Fetch Request from a Fastify request (Better Auth speaks the Fetch API). */
