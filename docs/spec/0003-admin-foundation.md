@@ -43,10 +43,11 @@ packages/shared/src/
 | 项目 | 选择 |
 |---|---|
 | 后端框架 | Fastify 5 + `fastify-type-provider-zod` |
-| 认证 | Better Auth 1.7（插件：`twoFactor`、`admin`、`captcha`） |
+| 认证 | Better Auth 1.7（插件：`twoFactor`、`captcha`；不使用 `admin` 插件，见 §5.1） |
 | ORM | Prisma 7（MySQL，经 MariaDB 驱动适配器连接），Better Auth 使用其 Prisma 适配器。不用 Prisma 8：发布不久，且 Better Auth 只支持到 Prisma 7 |
 | 数据库 | MySQL 8.4 LTS |
 | 主键 | UUID v7，`CHAR(36)`；Better Auth 通过 `advanced.database.generateId` 生成 |
+| 构建 | esbuild 打包（`apps/api/build.mjs`）：`@scci/shared` 以 TypeScript 源码发布，Node 无法从 `node_modules` 直接加载，因此打包进产物；第三方依赖保持外部引用 |
 | 邮件 | `@aws-sdk/client-sesv2`；本地发往 Mailpit（SMTP，`nodemailer`） |
 | 限流 | Better Auth 内置限流（认证接口）+ `@fastify/rate-limit`（其余接口），计数存于内存 |
 | 测试 | Vitest；API 测试连接真实 MySQL（本地 docker-compose，CI 用服务容器） |
@@ -61,10 +62,10 @@ packages/shared/src/
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `role` | `VARCHAR(20)` | `volunteer` / `admin` / `super_admin`（admin 插件） |
-| `banned`、`banReason`、`banExpires` | | admin 插件；`banned=true` 即「已停用」，不设过期时间 |
+| `role` | `VARCHAR(20)` | `volunteer` / `admin` / `super_admin` |
+| `banned`、`banReason`、`banExpires` | | `banned=true` 即「已停用」，不设过期时间 |
 | `status` | `ENUM('pending','active')` | 待激活 / 已激活；停用状态由 `banned` 表示 |
-| `locale` | `ENUM('zh-Hans','zh-Hant','en')` | 界面语言与邮件语言 |
+| `locale` | `VARCHAR(10)` | `zh-Hans` / `zh-Hant` / `en`，界面语言与邮件语言；在应用层校验 |
 | `twoFactorEnabled` | `BOOLEAN` | 激活时设为 `true`，所有账号强制启用 |
 | `lastLoginAt` | `DATETIME(3)` | 登录成功时更新 |
 | `anonymizedAt` | `DATETIME(3)` | 匿名化时间（§12） |
@@ -112,14 +113,15 @@ packages/shared/src/
   - 重发间隔 60 秒、每次登录最多发送 5 次：由路由层限流实现（§5.3）。
 - **会话**：`expiresIn` 7 天，`updateAge` 1 天（滑动续期）。Better Auth 没有会话最长寿命设置，**30 天上限**由后端鉴权中间件检查 `session.createdAt`，超过即吊销并要求重新登录。
 - **cookie**：只作用于后台主机（不设 `Domain`），`HttpOnly`、`Secure`、`SameSite=Lax`，使用 `__Secure-` 前缀；本地开发（HTTP）关闭 `Secure`。
-- **admin 插件**：使用 `createAccessControl` 定义角色（§5.2）；**关闭模拟登录（impersonation）**。
+- **不使用 admin 插件**：它自带的接口（创建用户、设置任意角色、模拟登录等）与本项目的规则不符，例如 Admin 可借其把他人设为 Super Admin。角色、停用状态作为 `user` 表字段由我们自己的接口维护（§7），权限校验见 §5.2。
+- **只开放白名单接口**：`/api/auth/*` 中只有登录、登出、发送与校验验证码、申请与完成重置密码、修改密码、查看与退出登录设备这几个接口可以访问，其余（注册、TOTP、受信任设备、绕过操作日志的资料修改等）一律返回 404。
 - **captcha 插件**：Cloudflare Turnstile，作用于 `/sign-in/email`、`/request-password-reset` 与激活接口。
 - **主键**：`generateId` 返回 UUID v7。
 - **可信来源**：`trustedOrigins` 只含后台主机（如 `https://admin.scci.ie`）。
 
 ### 5.2 权限
 
-`packages/shared/src/permissions.ts` 定义权限点与角色映射（PRD 总览 §2），后端用 `createAccessControl` 加载，前端用于显示或隐藏菜单与按钮。后端每个 `/api/admin/*` 路由声明所需权限点，由统一的 `preHandler` 校验：
+`packages/shared/src/permissions.ts` 定义权限点与角色映射（PRD 总览 §2），后端据此校验，前端用于显示或隐藏菜单与按钮。后端每个 `/api/admin/*` 路由声明所需权限点，由统一的 `preHandler` 校验：
 
 | 路由组 | 权限点 |
 |---|---|
@@ -284,13 +286,14 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 | `/scci/db-app-password`、`/scci/db-migrate-password` | 两个数据库账号 |
 | `/scci/better-auth-secret` | 会话与令牌签名 |
 | `/scci/turnstile-secret-key` | Turnstile 服务端校验 |
+| `/scci/ses-access-key-id`、`/scci/ses-secret-access-key` | 只能发信的 IAM 用户（§11.5） |
 
 部署脚本读取后写入 `/opt/scci/.env`（权限 600）。Turnstile 站点密钥不是密钥，作为构建参数传入 web 镜像。
 
 ### 11.5 SES
 
-- 实例角色 `scci-ec2` 增加权限：`ses:SendEmail`，资源限定为 `scci.ie` 身份。
-- `api` 容器通过实例元数据获取临时凭证。当前元数据跳数限制为 1，容器取不到凭证，因此：**把跳数改为 2，并只允许 `api` 容器访问元数据**（其余容器的 Docker 网络通过 `iptables` 规则屏蔽 `169.254.169.254`）。具体做法在实现时验证，若过于复杂，改为为 SES 单独创建只能发信的 IAM 用户，访问密钥存于 SSM。
+- **采用只能发信的 IAM 用户**（`deploy/aws/ses-sender-policy.json`：只允许以 `no-reply@scci.ie` 从 `scci.ie` 身份发信），访问密钥存于 SSM（`/scci/ses-access-key-id`、`/scci/ses-secret-access-key`），以环境变量传给 `api` 与 `migrate` 容器。
+- 不使用实例角色：容器要取得实例角色凭证，须把元数据跳数改为 2，届时网站等所有容器都能取得该角色，进而读取 `/scci/*` 下的全部密钥；按容器屏蔽元数据访问又过于复杂。只能发信的密钥即使泄露，影响也限于以 `scci.ie` 发信，且受 SES 发送配额与告警约束。
 
 ## 12. 维护脚本
 
@@ -318,7 +321,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 2. **Turnstile**：在 Cloudflare 创建站点组件，域名 `admin.scci.ie`；站点密钥告诉我，私钥存入 SSM。
 3. **Tunnel**：为 `scci` Tunnel 添加路由 `admin.scci.ie` → `http://nginx:8080`。
 4. **SSM**：创建 §11.4 的参数（数值由脚本生成随机值）。
-5. **IAM**：`scci-ec2` 增加 SES 发信权限；部署角色无需变化。
+5. **IAM**：创建只能发信的 IAM 用户 `scci-ses-sender`，附加内联策略 `deploy/aws/ses-sender-policy.json`，为其创建访问密钥并存入 SSM（§11.4）。部署角色与实例角色无需变化。
 6. **Cloudflare 限流规则**：见 §5.3「Cloudflare 边缘限流」。
 
 ## 15. 实施顺序

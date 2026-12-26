@@ -6,6 +6,14 @@ x-db-env: &db-env
   DB_HOST: mysql
   DB_PORT: "3306"
 
+# Back office and system mail (SPEC-0003 §5, §8, §11.5).
+x-auth-env: &auth-env
+  ADMIN_ORIGIN: https://admin.scci.ie
+  SES_REGION: eu-west-1
+  # IAM user that may only send mail as scci.ie
+  AWS_ACCESS_KEY_ID: ${SES_ACCESS_KEY_ID:?}
+  AWS_SECRET_ACCESS_KEY: ${SES_SECRET_ACCESS_KEY:?}
+
 services:
   web:
     image: ghcr.io/scocii/scci-web:${IMAGE_TAG:?}
@@ -18,8 +26,11 @@ services:
     restart: unless-stopped
     mem_limit: 256m
     environment:
+      <<: *auth-env
       # Application account: no UPDATE/DELETE on audit_log (SPEC-0003 §11.2).
       DATABASE_URL: mysql://scci_app:${DB_APP_PASSWORD:?}@mysql:3306/scci
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?}
     depends_on:
       mysql:
         condition: service_healthy
@@ -47,12 +58,13 @@ services:
       start_period: 30s
 
   # One-off: accounts, migrations, grants. Run by the deploy script before restarting the app.
+  # Also runs maintenance scripts: docker compose run --rm migrate node dist/scripts/<name>.js …
   migrate:
     image: ghcr.io/scocii/scci-api:${IMAGE_TAG:?}
     profiles: [tools]
     command: ["./migrate.sh"]
     environment:
-      <<: *db-env
+      <<: [*db-env, *auth-env]
       DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
       DB_MIGRATE_PASSWORD: ${DB_MIGRATE_PASSWORD:?}
       DB_APP_PASSWORD: ${DB_APP_PASSWORD:?}

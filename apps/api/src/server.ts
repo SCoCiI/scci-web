@@ -1,10 +1,24 @@
 import { buildApp } from "./app.js";
+import { createBreachChecker } from "./auth/password.js";
+import { createTurnstileVerifier } from "./auth/turnstile.js";
 import { loadConfig } from "./config.js";
 import { createDb } from "./lib/db.js";
+import { createMailer } from "./mail/mailer.js";
 
 const config = loadConfig();
 const db = createDb(config.DATABASE_URL);
-const app = await buildApp({ db });
+const mailer = createMailer({
+  from: config.MAIL_FROM,
+  smtpUrl: config.SMTP_URL,
+  sesRegion: config.SES_REGION,
+});
+const { app } = await buildApp({
+  config,
+  db,
+  mailer,
+  isBreached: createBreachChecker(config.PASSWORD_BREACH_CHECK === "on", (m) => console.warn(m)),
+  verifyTurnstile: createTurnstileVerifier(config.TURNSTILE_SECRET_KEY),
+});
 
 const shutdown = async () => {
   await app.close();

@@ -25,6 +25,10 @@ umask 077
   printf 'DB_ROOT_PASSWORD=%s\n' "$(param /scci/db-root-password)"
   printf 'DB_MIGRATE_PASSWORD=%s\n' "$(param /scci/db-migrate-password)"
   printf 'DB_APP_PASSWORD=%s\n' "$(param /scci/db-app-password)"
+  printf 'BETTER_AUTH_SECRET=%s\n' "$(param /scci/better-auth-secret)"
+  printf 'TURNSTILE_SECRET_KEY=%s\n' "$(param /scci/turnstile-secret-key)"
+  printf 'SES_ACCESS_KEY_ID=%s\n' "$(param /scci/ses-access-key-id)"
+  printf 'SES_SECRET_ACCESS_KEY=%s\n' "$(param /scci/ses-secret-access-key)"
 } > .env
 
 docker compose pull --quiet
