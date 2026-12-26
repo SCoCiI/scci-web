@@ -21,7 +21,15 @@ interface Entry {
 }
 
 /** Filter groups: prefix of the stored action identifiers. */
-const ACTION_FILTERS = ["auth.login", "auth.otp", "auth.logout", "auth.password", "user.", "event."] as const;
+const ACTION_FILTERS = [
+  "auth.login",
+  "auth.otp",
+  "auth.logout",
+  "auth.password",
+  "user.",
+  "event.",
+  "flag.",
+] as const;
 
 export function AuditPage() {
   const t = useTranslations();
@@ -75,6 +83,7 @@ export function AuditPage() {
     "auth.password": t("settings.password"),
     "user.": t("nav.users"),
     "event.": t("nav.events"),
+    "flag.": t("nav.flags"),
   };
 
   return (
@@ -133,6 +142,16 @@ export function AuditPage() {
                       <>
                         <span className="mx-1.5 text-neutral-400">→</span>
                         <span className="break-all">{e.target.name ?? e.target.email}</span>
+                      </>
+                    )}
+                    {e.target?.type === "flag" && e.target.id && (
+                      <>
+                        <span className="mx-1.5 text-neutral-400">→</span>
+                        <span>
+                          {t.has(`flags.items.${e.target.id}.name`)
+                            ? t(`flags.items.${e.target.id}.name`)
+                            : e.target.id}
+                        </span>
                       </>
                     )}
                     {e.target?.type === "event" && (

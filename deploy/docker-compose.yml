@@ -26,6 +26,8 @@ services:
       API_INTERNAL_URL: http://api:4000
       # The API calls /internal/revalidate after events change (SPEC-0004 §9.2).
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:?}
+      # Checks preview cookies for limited features (SPEC-0005 §4).
+      PREVIEW_SECRET: ${PREVIEW_SECRET:?}
     networks: [scci]
 
   api:
@@ -48,6 +50,9 @@ services:
       R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:?}
       R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:?}
       MEDIA_PUBLIC_BASE_URL: https://media.scci.ie
+      # Feature-flag preview links (SPEC-0005 §5.1); becomes https://scci.ie at public launch.
+      PREVIEW_SECRET: ${PREVIEW_SECRET:?}
+      PUBLIC_ORIGIN: https://staging.scci.ie
     depends_on:
       mysql:
         condition: service_healthy

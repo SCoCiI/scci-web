@@ -61,14 +61,15 @@ model User {
   lastLoginAt      DateTime?  @db.DateTime(3)
   anonymizedAt     DateTime?  @db.DateTime(3)
 
-  sessions    Session[]
-  accounts    Account[]
-  twoFactors  TwoFactor[]
-  invitations Invitation[] @relation("InvitedUser")
-  invited     Invitation[] @relation("Inviter")
-  eventsCreated   Event[] @relation("EventCreatedBy")
-  eventsUpdated   Event[] @relation("EventUpdatedBy")
-  eventsPublished Event[] @relation("EventPublishedBy")
+  sessions        Session[]
+  accounts        Account[]
+  twoFactors      TwoFactor[]
+  invitations     Invitation[]  @relation("InvitedUser")
+  invited         Invitation[]  @relation("Inviter")
+  eventsCreated   Event[]       @relation("EventCreatedBy")
+  eventsUpdated   Event[]       @relation("EventUpdatedBy")
+  eventsPublished Event[]       @relation("EventPublishedBy")
+  flagsUpdated    FeatureFlag[] @relation("FlagUpdatedBy")
 
   @@map("user")
 }
@@ -219,4 +220,33 @@ model EventTranslation {
 
   @@unique([eventId, locale])
   @@map("event_translation")
+}
+
+// ── Feature flags (SPEC-0005 §3) ─────────────────────────────────────────────────────
+
+enum FlagState {
+  off
+  limited
+  on
+}
+
+/// A record exists once a flag has been changed; a declared flag without one is off.
+model FeatureFlag {
+  /// Key declared in packages/shared/src/flags.ts
+  key         String    @id @db.VarChar(40)
+  state       FlagState @default(off)
+  updatedById String?   @db.Char(36)
+  updatedAt   DateTime  @updatedAt @db.DateTime(3)
+  updatedBy   User?     @relation("FlagUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("feature_flag")
+}
+
+/// One row (id = 1). Raising `generation` invalidates every preview link and cookie (ADR-0008 §5).
+model PreviewState {
+  id         Int      @id
+  generation Int      @default(1)
+  updatedAt  DateTime @updatedAt @db.DateTime(3)
+
+  @@map("preview_state")
 }

@@ -30,6 +30,7 @@ umask 077
   printf 'SES_ACCESS_KEY_ID=%s\n' "$(param /scci/ses-access-key-id)"
   printf 'SES_SECRET_ACCESS_KEY=%s\n' "$(param /scci/ses-secret-access-key)"
   printf 'REVALIDATE_SECRET=%s\n' "$(param /scci/revalidate-secret)"
+  printf 'PREVIEW_SECRET=%s\n' "$(param /scci/preview-secret)"
   printf 'R2_ACCOUNT_ID=%s\n' "$(param /scci/r2-account-id)"
   printf 'R2_ACCESS_KEY_ID=%s\n' "$(param /scci/r2-access-key-id)"
   printf 'R2_SECRET_ACCESS_KEY=%s\n' "$(param /scci/r2-secret-access-key)"
