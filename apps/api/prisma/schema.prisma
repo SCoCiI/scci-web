@@ -250,3 +250,34 @@ model PreviewState {
 
   @@map("preview_state")
 }
+
+// ── Email subscription (SPEC-0006 §3) ────────────────────────────────────────────────
+
+enum SubscriberStatus {
+  pending
+  confirmed
+}
+
+/// Deleted entirely on unsubscribe, hard bounce, complaint or after 7 days unconfirmed.
+model Subscriber {
+  id               String           @id @db.Char(36)
+  /// AES-256-GCM, "v1:" + base64 (ADR-0004 §10)
+  emailEncrypted   String           @db.VarChar(400)
+  /// HMAC-SHA256 blind index of the normalised email
+  emailLookup      String           @unique @db.Char(64)
+  /// zh-Hans | en
+  locale           String           @db.VarChar(10)
+  status           SubscriberStatus @default(pending)
+  /// SHA-256 of the confirmation token; cleared once confirmed
+  confirmTokenHash String?          @unique @db.Char(64)
+  confirmExpiresAt DateTime?        @db.DateTime(3)
+  confirmedAt      DateTime?        @db.DateTime(3)
+  /// Privacy policy version agreed to (PRIVACY_POLICY_VERSION)
+  policyVersion    String?          @db.VarChar(20)
+  softBounces      Int              @default(0)
+  createdAt        DateTime         @default(now()) @db.DateTime(3)
+  updatedAt        DateTime         @updatedAt @db.DateTime(3)
+
+  @@index([status, confirmExpiresAt])
+  @@map("subscriber")
+}

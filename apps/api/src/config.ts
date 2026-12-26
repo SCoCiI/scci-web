@@ -30,6 +30,11 @@ const schema = z
     PREVIEW_SECRET: z.string().min(32).optional(),
     /** The public site, for preview links, e.g. https://staging.scci.ie */
     PUBLIC_ORIGIN: z.url().default("http://localhost:3000"),
+    /** Master key for subscriber emails: 64 hex characters (ADR-0004 §10, SPEC-0006 §2). */
+    SUBSCRIBER_SECRET: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/i)
+      .optional(),
     /** Uploaded images (SPEC-0004 §10.2): a local directory in development, R2 in production. */
     MEDIA_DRIVER: z.enum(["local", "r2"]).default("local"),
     MEDIA_DIR: z.string().default(".media"),
@@ -55,6 +60,7 @@ const schema = z
     if (c.NODE_ENV !== "production") return;
     if (c.MEDIA_DRIVER !== "r2") issue("MEDIA_DRIVER", "production stores images in R2");
     if (!c.PREVIEW_SECRET) issue("PREVIEW_SECRET", "required in production");
+    if (!c.SUBSCRIBER_SECRET) issue("SUBSCRIBER_SECRET", "required in production");
     if (!c.ADMIN_ORIGIN.startsWith("https://")) issue("ADMIN_ORIGIN", "must be https in production");
     if (c.TURNSTILE_SECRET_KEY === "disabled" || c.TURNSTILE_SECRET_KEY === TURNSTILE_TEST_SECRET)
       issue("TURNSTILE_SECRET_KEY", "a real secret is required in production");

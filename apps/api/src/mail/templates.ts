@@ -16,6 +16,8 @@ export interface Copy {
   action?: { url: string; label: string };
   /** Lines after the code or button. */
   after?: string[];
+  /** Replaces the default "if this wasn't you, contact an administrator" note. */
+  notice?: string;
 }
 
 const ORG: Record<AdminLocale, string> = {
@@ -201,6 +203,38 @@ export const templates = {
     })[l],
 };
 
+/** Subscription emails (PRD-0007 §2.2): Simplified Chinese and English only. */
+export const subscriptionTemplates = {
+  confirmSubscription: (l: "zh-Hans" | "en", p: { url: string }): Copy =>
+    ({
+      "zh-Hans": {
+        subject: "请确认订阅爱尔兰华人安全委员会的邮件通知",
+        title: "确认订阅",
+        lines: [
+          "感谢你订阅爱尔兰华人安全委员会（SCCI）的邮件通知。我们会在有活动或重要消息时给你发邮件，频率不高。",
+          "请点击下面的按钮完成订阅：",
+        ],
+        action: { url: p.url, label: "确认订阅" },
+        after: ["链接 7 天内有效。确认之后才会订阅成功；你可以随时通过每封邮件底部的链接退订。"],
+        notice: "如果你没有申请订阅，忽略这封邮件即可，你不会收到任何推送。",
+      },
+      en: {
+        subject: "Please confirm your subscription to SCCI updates",
+        title: "Confirm your subscription",
+        lines: [
+          "Thank you for subscribing to email updates from the Safety Committee of Chinese in Ireland (SCCI). We write when there are events or important news — not often.",
+          "Please use the button below to confirm:",
+        ],
+        action: { url: p.url, label: "Confirm subscription" },
+        after: [
+          "The link is valid for 7 days. You are only subscribed once you confirm, and you can unsubscribe at any time from the link at the bottom of every email.",
+        ],
+        notice:
+          "If you did not ask to subscribe, just ignore this email; you will not receive anything from us.",
+      },
+    })[l],
+};
+
 export type TemplateName = keyof typeof templates;
 
 const escape = (s: string) =>
@@ -234,7 +268,7 @@ export function render(locale: AdminLocale, copy: Copy): { subject: string; text
     ...(copy.action ? ["", copy.action.url] : []),
     ...(after.length ? ["", ...after] : []),
     "",
-    ui.notYou,
+    copy.notice ?? ui.notYou,
     "",
     ORG[locale],
   ].join("\n");
@@ -278,7 +312,7 @@ ${code}
 ${action}
 ${after.map((line) => p(line, `font-size:14px;color:${C.muted}`)).join("")}
 <div style="margin-top:8px;padding-top:16px;border-top:1px solid ${C.line}">
-<p style="margin:0;font-size:13px;line-height:1.6;color:${C.muted}">${escape(ui.notYou)}</p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:${C.muted}">${escape(copy.notice ?? ui.notYou)}</p>
 </div>
 </td></tr>
 <tr><td style="padding:20px 4px 0;font-size:12px;line-height:1.6;color:${C.muted};text-align:center">

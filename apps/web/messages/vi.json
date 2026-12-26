@@ -129,5 +129,47 @@
     "title": "Liên kết xem trước không còn hiệu lực",
     "body": "Liên kết xem trước này đã hết hạn hoặc đã bị thu hồi. Vui lòng xin người gửi một liên kết mới.",
     "home": "Về trang chủ"
+  },
+  "subscribe": {
+    "title": "Bản tin email",
+    "intro": "Nhận email khi chúng tôi tổ chức sự kiện hoặc có tin quan trọng.",
+    "what": "Thông báo sự kiện và các tuyên bố quan trọng của ủy ban",
+    "frequency": "Không thường xuyên: chỉ khi có điều đáng biết",
+    "anytime": "Bạn có thể hủy đăng ký bất cứ lúc nào từ bất kỳ email nào",
+    "email": "Địa chỉ email",
+    "language": "Ngôn ngữ của email",
+    "languageHint": "Email của chúng tôi được viết bằng tiếng Trung giản thể và tiếng Anh.",
+    "consent": "Tôi đồng ý nhận email theo <link>chính sách quyền riêng tư</link>.",
+    "submit": "Đăng ký",
+    "submitting": "Đang gửi…",
+    "sent": "Chúng tôi đã gửi email xác nhận đến <b>{email}</b>. Vui lòng mở liên kết trong email để hoàn tất: bạn chỉ được đăng ký sau khi xác nhận. Nếu địa chỉ này đã đăng ký, chúng tôi sẽ không gửi lại.",
+    "spamHint": "Không nhận được email? Hãy kiểm tra thư mục spam. Liên kết có hiệu lực trong 7 ngày.",
+    "errorRateLimited": "Quá nhiều lần thử. Vui lòng thử lại sau.",
+    "errorCaptcha": "Vui lòng hoàn tất bước xác minh và thử lại.",
+    "errorGeneric": "Đã xảy ra lỗi. Vui lòng thử lại."
+  },
+  "confirmSubscription": {
+    "title": "Xác nhận đăng ký",
+    "intro": "Còn một bước: nhấn nút để bắt đầu nhận email của chúng tôi.",
+    "button": "Xác nhận đăng ký",
+    "busy": "Đang xác nhận…",
+    "error": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "success": "Bạn đã đăng ký thành công. Cảm ơn bạn!",
+    "howTo": "Cách hủy đăng ký",
+    "unsubLink": "Cuối mỗi email đều có liên kết \"Hủy đăng ký\".",
+    "unsubButton": "Gmail, Outlook và các dịch vụ tương tự hiển thị nút \"Hủy đăng ký\" ở đầu email của chúng tôi.",
+    "unsubSpam": "Nếu bạn đánh dấu email của chúng tôi là thư rác, chúng tôi sẽ tự động hủy đăng ký và ngừng gửi.",
+    "invalid": "Liên kết này đã hết hạn hoặc đã được sử dụng.",
+    "again": "Đăng ký lại"
+  },
+  "unsubscribe": {
+    "title": "Hủy đăng ký",
+    "intro": "Nhấn nút để ngừng nhận email của chúng tôi.",
+    "button": "Hủy đăng ký",
+    "busy": "Đang hủy…",
+    "error": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "done": "Bạn đã hủy đăng ký và sẽ không nhận thêm email nào từ chúng tôi.",
+    "resubscribe": "Đăng ký lại",
+    "invalid": "Liên kết hủy đăng ký này không hợp lệ."
   }
 }

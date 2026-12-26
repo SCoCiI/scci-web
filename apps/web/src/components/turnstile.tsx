@@ -3,7 +3,7 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 
 /**
- * Cloudflare Turnstile widget (ADR-0005 §4). Rendered only in the back office. Without a site
+ * Cloudflare Turnstile widget (ADR-0005 §4). Used on the back-office sign-in pages and the subscription form. Without a site
  * key (local tests) nothing is rendered and no token is sent; the API then has the check off.
  */
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";

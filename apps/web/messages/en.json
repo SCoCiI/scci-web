@@ -129,5 +129,47 @@
     "title": "Preview link no longer valid",
     "body": "This preview link has expired or has been withdrawn. Please ask the person who sent it for a new one.",
     "home": "Go to the home page"
+  },
+  "subscribe": {
+    "title": "Email updates",
+    "intro": "Get an email when we hold events or have important news.",
+    "what": "Event notices and important statements from the committee",
+    "frequency": "Not often: only when there is something worth knowing",
+    "anytime": "You can unsubscribe at any time from any email",
+    "email": "Email address",
+    "language": "Language of the emails",
+    "languageHint": "Our emails are written in Simplified Chinese and English.",
+    "consent": "I agree to receive emails as described in the <link>privacy policy</link>.",
+    "submit": "Subscribe",
+    "submitting": "Sending…",
+    "sent": "We have sent a confirmation email to <b>{email}</b>. Please open the link in it to finish: you are only subscribed once you confirm. If this address is already subscribed, nothing is sent again.",
+    "spamHint": "No email? Check your spam folder. The link is valid for 7 days.",
+    "errorRateLimited": "Too many attempts. Please try again later.",
+    "errorCaptcha": "Please complete the human check and try again.",
+    "errorGeneric": "Something went wrong. Please try again."
+  },
+  "confirmSubscription": {
+    "title": "Confirm your subscription",
+    "intro": "One more step: press the button to start receiving our emails.",
+    "button": "Confirm subscription",
+    "busy": "Confirming…",
+    "error": "Something went wrong. Please try again.",
+    "success": "You are subscribed. Thank you!",
+    "howTo": "How to unsubscribe",
+    "unsubLink": "Every email has an \"Unsubscribe\" link at the bottom.",
+    "unsubButton": "Gmail, Outlook and similar services show an \"Unsubscribe\" button at the top of our emails.",
+    "unsubSpam": "If you mark our email as spam, we unsubscribe you automatically and stop sending.",
+    "invalid": "This link has expired or has already been used.",
+    "again": "Subscribe again"
+  },
+  "unsubscribe": {
+    "title": "Unsubscribe",
+    "intro": "Press the button to stop receiving our emails.",
+    "button": "Unsubscribe",
+    "busy": "Unsubscribing…",
+    "error": "Something went wrong. Please try again.",
+    "done": "You have been unsubscribed and will not receive any more emails from us.",
+    "resubscribe": "Subscribe again",
+    "invalid": "This unsubscribe link is not valid."
   }
 }

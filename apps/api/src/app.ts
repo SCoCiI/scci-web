@@ -20,6 +20,8 @@ import { healthRoutes } from "./routes/health.js";
 import { devMediaRoutes } from "./routes/dev-media.js";
 import { publicEventsRoutes } from "./routes/public/events.js";
 import { publicFlagsRoutes } from "./routes/public/flags.js";
+import { subscriptionRoutes } from "./routes/public/subscription.js";
+import { deriveKeys } from "./subscribers/crypto.js";
 
 export interface AppDeps {
   config: Config;
@@ -99,6 +101,16 @@ export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; a
     publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),
   });
   await app.register(publicFlagsRoutes, { db });
+  if (config.SUBSCRIBER_SECRET) {
+    await app.register(subscriptionRoutes, {
+      db,
+      mailer: deps.mailer,
+      keys: deriveKeys(config.SUBSCRIBER_SECRET),
+      verifyTurnstile: deps.verifyTurnstile,
+      previewSecret: config.PREVIEW_SECRET,
+      publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),
+    });
+  }
   if (config.MEDIA_DRIVER === "local") await app.register(devMediaRoutes, { root: config.MEDIA_DIR });
 
   return { app, auth };
