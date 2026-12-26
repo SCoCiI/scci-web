@@ -49,7 +49,8 @@ test("invite → activate → code → dashboard → sign out → sign in again"
   await expect(page.getByRole("heading", { name: "仪表盘" })).toBeVisible();
   await expect(page.getByText("你的角色：志愿者")).toBeVisible();
 
-  await page.getByRole("button", { name: "退出登录" }).click();
+  await page.getByRole("banner").getByRole("button").last().click();
+  await page.getByRole("menuitem", { name: "退出登录" }).click();
   await expect(page).toHaveURL(/\/login$/);
 
   await page.getByLabel("邮箱").fill(email);

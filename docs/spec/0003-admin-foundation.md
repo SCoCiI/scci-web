@@ -90,7 +90,7 @@ packages/shared/src/
 | `id` | UUID v7 |
 | `createdAt` | `DATETIME(3)` |
 | `actorId` | 操作人；未登录的事件（如登录失败）为空 |
-| `actorLabel` | 操作人显示名称快照；维护脚本记为 `maintenance-script:<执行人>` |
+| `actorLabel` | 操作人用户名快照；维护脚本记为 `maintenance-script:<执行人>` |
 | `action` | 如 `auth.login.succeeded`、`user.invited`、`user.disabled`（完整列表见代码常量） |
 | `targetType`、`targetId` | 操作对象 |
 | `changedFields` | JSON 字符串数组，只含字段名，不含值 |
@@ -194,7 +194,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 | 方法与路径 | 说明 |
 |---|---|
 | `GET /api/admin/me` | 当前用户、角色、权限点、界面语言 |
-| `PATCH /api/admin/me` | 修改显示名称、界面语言 |
+| `PATCH /api/admin/me` | 修改用户名、界面语言 |
 | `GET /api/admin/me/sessions`、`DELETE /api/admin/me/sessions/:id` | 本人的登录设备 |
 | `POST /api/admin/me/email` | 本人改绑邮箱（须当前密码；向新邮箱发确认链接） |
 | `POST /api/auth/confirm-email` | 打开确认链接后生效：改邮箱、退出所有设备、通知旧邮箱（无需登录） |
@@ -216,8 +216,10 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 ## 8. 系统邮件
 
 - 发件人：`SCCI <no-reply@scci.ie>`；自定义 MAIL FROM 域 `mail.scci.ie`（ADR-0005 §10）。
-- 模板按语言存放在 `apps/api/src/mail/templates/<locale>/`，纯文字加简单 HTML，无图片、无追踪像素、不改写链接；每封邮件含「如果这不是你本人的操作，请立即联系管理员」。
-- 开发与测试环境通过 SMTP 发往 Mailpit；生产使用 SES（实例角色授权，无访问密钥）。
+- 模板集中在 `apps/api/src/mail/templates.ts`，每封邮件同时提供纯文字与 HTML 两个版本；无图片、无追踪像素、不改写链接；每封邮件含「如果这不是你本人的操作，请立即联系管理员」。
+- HTML 版本：表格布局、内联样式（兼容主流邮件客户端），最大宽度 560 px；顶部为 SCCI 与组织全称，白色卡片内依次为标题、正文、验证码大字框或操作按钮（按钮下附可复制的链接）、补充说明；页脚为组织名称与「请勿直接回复」。颜色取自网站品牌色。
+- 邮件中称呼系统为「SCCI 内部系统」，邀请邮件称「加入 SCCI 志愿者团队」（繁体为「志工團隊」）。
+- 开发与测试环境通过 SMTP 发往 Mailpit；生产使用 SES（仅能发信的 IAM 用户，访问密钥存于 Parameter Store）。
 - 发送在请求内同步完成（单封事务邮件，耗时可接受）。失败时接口返回错误，由用户重试；群发与重试队列属于 A5，不在本阶段。
 
 ## 9. 后台前端
