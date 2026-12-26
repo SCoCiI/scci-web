@@ -25,7 +25,8 @@ const nextConfig: NextConfig = {
   // Fixed at build time (SPEC-0002 §3): pages rendered later, at request time or when a cached
   // page is regenerated, must still show the test-site banner. The runtime container does not
   // have the build argument.
-  env: { SCCI_SITE_ENV: process.env.SCCI_SITE_ENV ?? "" },
+  // SCCI_BUILD_ID (the commit) tells a preview cookie from an earlier deploy (SPEC-0005 §6.3).
+  env: { SCCI_SITE_ENV: process.env.SCCI_SITE_ENV ?? "", SCCI_BUILD_ID: process.env.SCCI_BUILD_ID ?? "dev" },
 };
 
 export default withNextIntl(withMDX(nextConfig));

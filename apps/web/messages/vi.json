@@ -119,5 +119,15 @@
     "map": "Xem trên bản đồ",
     "timeWithZone": "{time} (giờ Ireland)",
     "fallback": "Sự kiện này chưa có bản tiếng Việt; đang hiển thị bản tiếng Anh."
+  },
+  "preview": {
+    "banner": "Chế độ xem trước: bạn có thể thấy các tính năng chưa công khai.",
+    "revoked": "Phiên xem trước này đã kết thúc.",
+    "exit": "Thoát xem trước"
+  },
+  "previewExpired": {
+    "title": "Liên kết xem trước không còn hiệu lực",
+    "body": "Liên kết xem trước này đã hết hạn hoặc đã bị thu hồi. Vui lòng xin người gửi một liên kết mới.",
+    "home": "Về trang chủ"
   }
 }

@@ -119,5 +119,15 @@
     "map": "Lihat di peta",
     "timeWithZone": "{time} (waktu Ireland)",
     "fallback": "Acara ini belum tersedia dalam bahasa anda; versi bahasa Inggeris dipaparkan."
+  },
+  "preview": {
+    "banner": "Mod pratonton: anda boleh melihat ciri yang belum diumumkan.",
+    "revoked": "Pratonton ini telah tamat.",
+    "exit": "Keluar pratonton"
+  },
+  "previewExpired": {
+    "title": "Pautan pratonton tidak sah lagi",
+    "body": "Pautan pratonton ini telah tamat tempoh atau ditarik balik. Sila minta pautan baharu daripada pengirimnya.",
+    "home": "Ke halaman utama"
   }
 }

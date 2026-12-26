@@ -119,5 +119,15 @@
     "map": "Féach ar an léarscáil",
     "timeWithZone": "{time} (am na hÉireann)",
     "fallback": "Níl an t-imeacht seo ar fáil i do theanga fós; tá an leagan Béarla á thaispeáint."
+  },
+  "preview": {
+    "banner": "Mód réamhamhairc: is féidir leat gnéithe nach bhfuil poiblí fós a fheiceáil.",
+    "revoked": "Tá deireadh leis an réamhamharc seo.",
+    "exit": "Fág an réamhamharc"
+  },
+  "previewExpired": {
+    "title": "Níl an nasc réamhamhairc bailí a thuilleadh",
+    "body": "Tá an nasc réamhamhairc seo imithe in éag nó aistarraingthe. Iarr nasc nua ar an duine a sheol é.",
+    "home": "Téigh go dtí an leathanach baile"
   }
 }

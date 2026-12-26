@@ -7,6 +7,9 @@ RUN corepack enable
 # so pages rendered at request time show it too.
 ARG SCCI_SITE_ENV=
 ENV SCCI_SITE_ENV=$SCCI_SITE_ENV
+# The commit: preview cookies from an earlier deploy renew Draft Mode (SPEC-0005 §6.3).
+ARG SCCI_BUILD_ID=
+ENV SCCI_BUILD_ID=$SCCI_BUILD_ID
 # Cloudflare Turnstile site key for the back office (public, inlined into the browser bundle).
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY

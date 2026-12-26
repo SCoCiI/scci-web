@@ -2,15 +2,14 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { MAIN_NAV, isGroup } from "@/lib/nav";
-import { isFeatureEnabled } from "@/lib/site";
 import { DesktopNavGroup } from "./desktop-nav-group";
 import { LanguageModal } from "./language-modal";
 import { MobileMenu } from "./mobile-menu";
 
-export function SiteHeader() {
+/** `showSubscribe` follows the "subscription" feature flag (PRD-0001 §3, SPEC-0005 §6.2). */
+export function SiteHeader({ showSubscribe }: { showSubscribe: boolean }) {
   const t = useTranslations("nav");
   const meta = useTranslations("meta");
-  const showSubscribe = isFeatureEnabled("subscribe");
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">

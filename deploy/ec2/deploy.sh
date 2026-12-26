@@ -43,6 +43,12 @@ docker compose run --rm migrate
 docker compose up -d --remove-orphans --wait --wait-timeout 180
 docker compose ps
 
+# Pages were generated at build time without the API, i.e. with every feature flag off.
+# Regenerate them with the real flag states (SPEC-0005 §6.4).
+docker compose exec -T web sh -c 'wget -q -O /dev/null --header "x-revalidate-secret: $REVALIDATE_SECRET" \
+  --header "content-type: application/json" --post-data "{\"scope\":\"all\"}" http://127.0.0.1:3000/internal/revalidate' \
+  || echo "warning: could not refresh pages after deploy"
+
 # Remove this site's older images.
 for repo in ghcr.io/scocii/scci-web ghcr.io/scocii/scci-api ghcr.io/scocii/scci-nginx; do
   docker images "$repo" --format '{{.Repository}}:{{.Tag}}' | grep -v ":${sha}\$" | xargs -r docker rmi || true
