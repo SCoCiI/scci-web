@@ -1,6 +1,10 @@
-# Production stack on the EC2 host (ADR-0005 §6, SPEC-0002 §5).
-# The deploy workflow writes .env next to this file with IMAGE_TAG and TUNNEL_TOKEN.
+# Production stack on the EC2 host (ADR-0005 §6, SPEC-0002 §5, SPEC-0003 §11).
+# The deploy script writes .env next to this file: IMAGE_TAG, TUNNEL_TOKEN and DB_* passwords.
 name: scci
+
+x-db-env: &db-env
+  DB_HOST: mysql
+  DB_PORT: "3306"
 
 services:
   web:
@@ -9,12 +13,63 @@ services:
     mem_limit: 512m
     networks: [scci]
 
+  api:
+    image: ghcr.io/scocii/scci-api:${IMAGE_TAG:?}
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      # Application account: no UPDATE/DELETE on audit_log (SPEC-0003 §11.2).
+      DATABASE_URL: mysql://scci_app:${DB_APP_PASSWORD:?}@mysql:3306/scci
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [scci]
+
+  # Until launch the database is a container on this host (ADR-0005 §12).
+  mysql:
+    image: mysql:8.4.13
+    restart: unless-stopped
+    mem_limit: 512m
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=128M
+      - --skip-name-resolve
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
+    volumes:
+      - mysql:/var/lib/mysql
+    networks: [scci]
+    healthcheck:
+      test: ["CMD-SHELL", 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # One-off: accounts, migrations, grants. Run by the deploy script before restarting the app.
+  migrate:
+    image: ghcr.io/scocii/scci-api:${IMAGE_TAG:?}
+    profiles: [tools]
+    command: ["./migrate.sh"]
+    environment:
+      <<: *db-env
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
+      DB_MIGRATE_PASSWORD: ${DB_MIGRATE_PASSWORD:?}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?}
+      DATABASE_MIGRATE_URL: mysql://scci_migrate:${DB_MIGRATE_PASSWORD:?}@mysql:3306/scci
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [scci]
+
   nginx:
     image: ghcr.io/scocii/scci-nginx:${IMAGE_TAG:?}
     restart: unless-stopped
     mem_limit: 64m
     depends_on:
       web:
+        condition: service_healthy
+      api:
         condition: service_healthy
     networks: [scci]
     healthcheck:
@@ -35,7 +90,11 @@ services:
         condition: service_healthy
     networks: [scci]
 
-# Dedicated network: only these three containers can reach each other.
+volumes:
+  mysql:
+    name: scci-mysql
+
+# Dedicated network: only this site's containers can reach each other.
 networks:
   scci:
     name: scci

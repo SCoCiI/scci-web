@@ -44,7 +44,7 @@ packages/shared/src/
 |---|---|
 | 后端框架 | Fastify 5 + `fastify-type-provider-zod` |
 | 认证 | Better Auth 1.7（插件：`twoFactor`、`admin`、`captcha`） |
-| ORM | Prisma（MySQL），Better Auth 使用其 Prisma 适配器 |
+| ORM | Prisma 7（MySQL，经 MariaDB 驱动适配器连接），Better Auth 使用其 Prisma 适配器。不用 Prisma 8：发布不久，且 Better Auth 只支持到 Prisma 7 |
 | 数据库 | MySQL 8.4 LTS |
 | 主键 | UUID v7，`CHAR(36)`；Better Auth 通过 `advanced.database.generateId` 生成 |
 | 邮件 | `@aws-sdk/client-sesv2`；本地发往 Mailpit（SMTP，`nodemailer`） |
@@ -244,7 +244,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 ## 10. 本地开发
 
-- 新增 `docker-compose.dev.yml`：MySQL 8.4（端口 3306，数据存于命名卷）、Mailpit（SMTP 1025，网页 8025）。
+- 新增 `docker-compose.dev.yml`：MySQL 8.4（本机端口 3307，避免与本机其他 MySQL 冲突；数据存于命名卷）、Mailpit（SMTP 1025，网页 8025）。
 - `.env.example` 列出所需变量：`DATABASE_URL`、`DATABASE_MIGRATE_URL`、`BETTER_AUTH_SECRET`、`ADMIN_HOST`（本地为 `admin.localhost:3000`）、`TURNSTILE_SECRET_KEY`、`NEXT_PUBLIC_TURNSTILE_SITE_KEY`、`SMTP_URL` 等。本地使用 Cloudflare 提供的 Turnstile 测试密钥（总是通过）。
 - 本地后台地址为 `http://admin.localhost:3000`（现代浏览器会把 `*.localhost` 解析到本机）；Next.js 开发服务器把 `/api/*` 代理到 Fastify（端口 4000），保持同源。
 - `pnpm dev` 同时启动 web 与 api；`pnpm db:migrate` 执行迁移；`pnpm --filter @scci/api seed` 创建本地测试账号。
@@ -257,7 +257,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 | 服务 | 说明 | 内存上限 |
 |---|---|---|
-| `mysql` | MySQL 8.4；数据存于命名卷 `scci-mysql`；关闭 `performance_schema`，`innodb_buffer_pool_size=128M`；不映射主机端口 | 384 MB |
+| `mysql` | MySQL 8.4；数据存于命名卷 `scci-mysql`；关闭 `performance_schema`，`innodb_buffer_pool_size=128M`；不映射主机端口。实测空闲约 210 MB | 512 MB |
 | `api` | `ghcr.io/scocii/scci-api:<SHA>`；健康检查 `/api/health` | 256 MB |
 | `migrate` | 与 api 同一镜像，执行 `prisma migrate deploy` 后退出；使用迁移账号 | — |
 
@@ -267,9 +267,9 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 ### 11.2 数据库账号
 
-`mysql` 首次启动时由初始化脚本创建：
-- `scci_migrate`：对 `scci` 库拥有全部权限，只供 `migrate` 容器与维护脚本使用。
-- `scci_app`：对 `scci` 库拥有 `SELECT, INSERT, UPDATE, DELETE`，但对 `audit_log` 只有 `SELECT, INSERT`。由于迁移可能新增表，授权脚本在每次迁移后重新执行一次。
+每次部署由 `migrate` 容器以 root 身份执行（`scripts/db-setup.ts` 与 `scripts/db-grant.ts`，幂等），创建账号并同步密码：
+- `scci_migrate`：对 `scci` 库拥有全部权限，用于执行迁移与维护脚本。
+- `scci_app`：对 `scci` 库拥有 `SELECT, INSERT, UPDATE, DELETE`，但对 `audit_log` 只有 `SELECT, INSERT`。MySQL 无法从库级授权中扣除单张表的权限，因此按表逐一授权；迁移可能新增表，授权脚本在每次迁移后重新执行。Prisma 自身的 `_prisma_migrations` 表不授权。
 
 ### 11.3 Nginx
 

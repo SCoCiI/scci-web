@@ -58,8 +58,12 @@ Requires Node.js 24 (see `.nvmrc`) and pnpm.
 
 ```sh
 pnpm install
-pnpm dev          # http://localhost:3000
+cp .env.example .env
+pnpm db:up        # local MySQL (port 3307) and Mailpit (http://localhost:8025), needs Docker
+pnpm db:migrate   # create database accounts and apply migrations
+pnpm dev          # web http://localhost:3000, API http://localhost:4000
 pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm test
+pnpm test:api     # API tests against the local MySQL
 pnpm build && pnpm e2e
 ```
 

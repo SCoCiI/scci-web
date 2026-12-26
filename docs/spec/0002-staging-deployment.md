@@ -55,6 +55,8 @@
 - 不映射任何主机端口；三个容器只在 `scci` 网络内互通。
 - 主机上的 `.env` 由部署脚本生成（权限 600），只含 `IMAGE_TAG` 与 `TUNNEL_TOKEN`。
 
+后台上线后新增 `api`、`mysql` 与一次性的 `migrate` 服务，见 SPEC-0003 §11。
+
 ## 6. 主机初始化（`deploy/ec2/user-data.sh`）
 
 在启动实例时作为 User data 执行：
