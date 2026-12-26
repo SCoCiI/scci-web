@@ -29,7 +29,8 @@
     "auditLogs": "操作日志",
     "settings": "用户设置",
     "events": "未来活动",
-    "pendingCount": "{count} 个活动待审核"
+    "pendingCount": "{count} 个活动待审核",
+    "flags": "功能开关"
   },
   "roles": {
     "volunteer": "志愿者",
@@ -123,7 +124,8 @@
     "NOT_FOUND": "找不到该内容。",
     "UNSUPPORTED_IMAGE": "请选择 JPG、PNG 或 WebP 格式的图片。",
     "IMAGE_TOO_LARGE": "图片不能超过 10 MB。",
-    "NO_FILE": "请选择一张图片。"
+    "NO_FILE": "请选择一张图片。",
+    "PREVIEW_UNAVAILABLE": "预览链接暂不可用：服务器缺少预览密钥。"
   },
   "status": {
     "pending": "待激活",
@@ -213,7 +215,10 @@
       "event_deleted": "删除草稿",
       "event_poster_changed": "更换海报",
       "event_poster_removed": "删除海报",
-      "event_visibility_changed": "修改过往活动展示"
+      "event_visibility_changed": "修改过往活动展示",
+      "flag_changed": "切换功能开关",
+      "flag_preview_link_created": "生成预览链接",
+      "flag_preview_revoked": "作废全部预览"
     },
     "deletedEvent": "已删除的活动"
   },
@@ -422,5 +427,47 @@
     "minute": "分钟",
     "done": "完成",
     "clear": "清除"
+  },
+  "flags": {
+    "title": "功能开关",
+    "intro": "决定公开站点上的功能是关闭、只给测试者看，还是对所有人开放。切换后一分钟内生效。",
+    "states": {
+      "off": "关闭",
+      "limited": "有限开启",
+      "on": "开启"
+    },
+    "stateHelp": {
+      "off": "所有人都看不到这个功能。",
+      "limited": "只有打开过预览链接的测试者能看到。",
+      "on": "所有访客都能看到这个功能。"
+    },
+    "lastChanged": "{name} 修改于 {time}",
+    "neverChanged": "尚未修改过（默认关闭）",
+    "items": {
+      "subscription": {
+        "name": "邮件订阅",
+        "description": "订阅页、页头的「订阅」按钮和订阅接口。退订不受此开关影响。"
+      }
+    },
+    "confirm": {
+      "on": "开启后，所有访客都将看到这个功能。确定开启？",
+      "offFromOn": "这个功能目前对所有访客开放，切换后普通访客将看不到它。确定切换？",
+      "revoke": "所有已发出的预览链接将失效，测试者会立即退出预览模式。确定继续？"
+    },
+    "preview": {
+      "title": "预览链接",
+      "intro": "把链接发给测试者。打开后，他们在 30 天内可以看到所有「有限开启」的功能，不需要登录。",
+      "create": "生成预览链接",
+      "revoke": "让所有预览失效",
+      "link": "预览链接",
+      "copy": "复制",
+      "copied": "已复制",
+      "expires": "链接在 {time} 前可以打开。",
+      "unavailable": "服务器尚未配置预览密钥，暂时无法生成预览链接。"
+    },
+    "toast": {
+      "changed": "「{name}」已设为{state}",
+      "revoked": "所有预览已失效"
+    }
   }
 }

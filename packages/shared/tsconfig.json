@@ -1,4 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
+  // DOM: Web Crypto, TextEncoder, btoa/atob — available in browsers, Node and the Next.js proxy.
+  "compilerOptions": { "lib": ["ES2022", "DOM"] },
   "include": ["src"]
 }

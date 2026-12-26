@@ -1,5 +1,5 @@
 import type { Permission } from "@scci/shared";
-import { CalendarDays, LayoutDashboard, ScrollText, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, LayoutDashboard, ScrollText, ToggleRight, Users, type LucideIcon } from "lucide-react";
 
 /**
  * Back-office menu (PRD-0004 §12). Entries without a permission are shown to every signed-in
@@ -9,7 +9,7 @@ import { CalendarDays, LayoutDashboard, ScrollText, Users, type LucideIcon } fro
 export interface AdminNavItem {
   href: string;
   /** Key under "nav" in messages/admin/*.json */
-  label: "dashboard" | "events" | "users" | "auditLogs";
+  label: "dashboard" | "events" | "users" | "auditLogs" | "flags";
   icon: LucideIcon;
   permission?: Permission;
 }
@@ -19,6 +19,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/events", label: "events", icon: CalendarDays, permission: "event:manage" },
   { href: "/users", label: "users", icon: Users, permission: "user:invite" },
   { href: "/audit-logs", label: "auditLogs", icon: ScrollText, permission: "audit:read" },
+  { href: "/flags", label: "flags", icon: ToggleRight, permission: "flag:manage" },
 ];
 
 export const visibleNav = (permissions: readonly Permission[]) =>

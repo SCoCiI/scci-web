@@ -29,7 +29,8 @@
     "auditLogs": "Audit log",
     "settings": "Settings",
     "events": "Upcoming events",
-    "pendingCount": "{count} events waiting for review"
+    "pendingCount": "{count} events waiting for review",
+    "flags": "Feature flags"
   },
   "roles": {
     "volunteer": "Volunteer",
@@ -123,7 +124,8 @@
     "NOT_FOUND": "Not found.",
     "UNSUPPORTED_IMAGE": "Please choose a JPG, PNG or WebP image.",
     "IMAGE_TOO_LARGE": "Images can be at most 10 MB.",
-    "NO_FILE": "Please choose an image."
+    "NO_FILE": "Please choose an image.",
+    "PREVIEW_UNAVAILABLE": "Preview links are unavailable: the server has no preview secret."
   },
   "status": {
     "pending": "Pending",
@@ -213,7 +215,10 @@
       "event_deleted": "Deleted draft",
       "event_poster_changed": "Changed poster",
       "event_poster_removed": "Removed poster",
-      "event_visibility_changed": "Changed past-events visibility"
+      "event_visibility_changed": "Changed past-events visibility",
+      "flag_changed": "Changed feature flag",
+      "flag_preview_link_created": "Created preview link",
+      "flag_preview_revoked": "Revoked all previews"
     },
     "deletedEvent": "deleted event"
   },
@@ -422,5 +427,47 @@
     "minute": "Minute",
     "done": "Done",
     "clear": "Clear"
+  },
+  "flags": {
+    "title": "Feature flags",
+    "intro": "Decide whether a feature of the public site is off, shown to testers only, or open to everyone. Changes apply within a minute.",
+    "states": {
+      "off": "Off",
+      "limited": "Limited",
+      "on": "On"
+    },
+    "stateHelp": {
+      "off": "Nobody can see this feature.",
+      "limited": "Only testers who opened a preview link can see it.",
+      "on": "Every visitor can see this feature."
+    },
+    "lastChanged": "Changed by {name}, {time}",
+    "neverChanged": "Never changed (off by default)",
+    "items": {
+      "subscription": {
+        "name": "Email subscription",
+        "description": "The subscribe page, the Subscribe button in the header and the subscription API. Unsubscribing is never affected."
+      }
+    },
+    "confirm": {
+      "on": "Every visitor will see this feature. Turn it on?",
+      "offFromOn": "This feature is open to every visitor; after the change ordinary visitors will no longer see it. Continue?",
+      "revoke": "Every preview link sent so far stops working and testers leave preview mode at once. Continue?"
+    },
+    "preview": {
+      "title": "Preview link",
+      "intro": "Send the link to testers. Once opened, they can see every Limited feature for 30 days, without signing in.",
+      "create": "Create preview link",
+      "revoke": "Revoke all previews",
+      "link": "Preview link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "expires": "The link can be opened until {time}.",
+      "unavailable": "The server has no preview secret yet, so preview links cannot be created."
+    },
+    "toast": {
+      "changed": "{name} set to {state}",
+      "revoked": "All previews revoked"
+    }
   }
 }

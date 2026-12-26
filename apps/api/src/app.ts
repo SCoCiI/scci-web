@@ -11,6 +11,7 @@ import { createRevalidator, type Revalidate } from "./events/revalidate.js";
 import { createLocalStore, createR2Store, type MediaStore } from "./media/store.js";
 import { auditRoutes } from "./routes/admin/audit-logs.js";
 import { eventsRoutes } from "./routes/admin/events.js";
+import { flagsRoutes } from "./routes/admin/flags.js";
 import { meRoutes } from "./routes/admin/me.js";
 import { usersRoutes } from "./routes/admin/users.js";
 import { confirmEmailRoutes } from "./routes/confirm-email.js";
@@ -18,6 +19,7 @@ import { authRoutes } from "./routes/auth.js";
 import { healthRoutes } from "./routes/health.js";
 import { devMediaRoutes } from "./routes/dev-media.js";
 import { publicEventsRoutes } from "./routes/public/events.js";
+import { publicFlagsRoutes } from "./routes/public/flags.js";
 
 export interface AppDeps {
   config: Config;
@@ -89,6 +91,14 @@ export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; a
       : createLocalStore(config.MEDIA_DIR));
   await app.register(eventsRoutes, { db, auth, revalidate, media, mediaBaseUrl });
   await app.register(publicEventsRoutes, { db, mediaBaseUrl });
+  await app.register(flagsRoutes, {
+    db,
+    auth,
+    revalidate,
+    previewSecret: config.PREVIEW_SECRET,
+    publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),
+  });
+  await app.register(publicFlagsRoutes, { db });
   if (config.MEDIA_DRIVER === "local") await app.register(devMediaRoutes, { root: config.MEDIA_DIR });
 
   return { app, auth };

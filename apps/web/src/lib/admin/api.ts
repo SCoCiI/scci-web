@@ -115,6 +115,7 @@ export const KNOWN_ERRORS = new Set([
   "UNSUPPORTED_IMAGE",
   "IMAGE_TOO_LARGE",
   "NO_FILE",
+  "PREVIEW_UNAVAILABLE",
 ]);
 
 export const errorKey = (code: string) => (KNOWN_ERRORS.has(code) ? code : "generic");

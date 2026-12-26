@@ -15,6 +15,8 @@ const shared = {
   API_PORT: String(API_PORT),
   WEB_INTERNAL_URL: `http://127.0.0.1:${WEB_PORT}`,
   REVALIDATE_SECRET: "e2e-revalidate-secret-not-for-production",
+  PREVIEW_SECRET: "e2e-preview-secret-not-for-production-1234",
+  PUBLIC_ORIGIN: `http://localhost:${WEB_PORT}`,
 };
 
 export default defineConfig({
