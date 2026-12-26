@@ -31,7 +31,8 @@ services:
   api:
     image: ghcr.io/scocii/scci-api:${IMAGE_TAG:?}
     restart: unless-stopped
-    mem_limit: 256m
+    # Room for decoding large photos when posters are uploaded (SPEC-0004 §11.2).
+    mem_limit: 384m
     environment:
       <<: *auth-env
       # Application account: no UPDATE/DELETE on audit_log (SPEC-0003 §11.2).
@@ -40,6 +41,13 @@ services:
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?}
       WEB_INTERNAL_URL: http://web:3000
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:?}
+      # Posters in this site's own R2 bucket, with a token limited to it (SPEC-0004 §10.2).
+      MEDIA_DRIVER: r2
+      R2_BUCKET: scci-media
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:?}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:?}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:?}
+      MEDIA_PUBLIC_BASE_URL: https://media.scci.ie
     depends_on:
       mysql:
         condition: service_healthy

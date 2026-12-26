@@ -154,6 +154,7 @@ function EventCard({ event }: { event: PastEventListItem }) {
         <Image
           src={event.cover.src}
           alt={event.cover.alt}
+          unoptimized={/^https?:/.test(event.cover.src)}
           width={event.cover.width}
           height={event.cover.height}
           sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"

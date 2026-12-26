@@ -26,10 +26,30 @@ const schema = z
     WEB_INTERNAL_URL: z.url().optional(),
     /** Shared with the web container; without it, pages only refresh on their hourly expiry. */
     REVALIDATE_SECRET: z.string().min(32).optional(),
+    /** Uploaded images (SPEC-0004 §10.2): a local directory in development, R2 in production. */
+    MEDIA_DRIVER: z.enum(["local", "r2"]).default("local"),
+    MEDIA_DIR: z.string().default(".media"),
+    /** Public address of the stored images, without a trailing slash. */
+    MEDIA_PUBLIC_BASE_URL: z.url().optional(),
+    R2_ACCOUNT_ID: z.string().optional(),
+    R2_BUCKET: z.string().default("scci-media"),
+    R2_ACCESS_KEY_ID: z.string().optional(),
+    R2_SECRET_ACCESS_KEY: z.string().optional(),
   })
   .superRefine((c, ctx) => {
-    if (c.NODE_ENV !== "production") return;
     const issue = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
+    if (c.MEDIA_DRIVER === "r2") {
+      for (const key of [
+        "R2_ACCOUNT_ID",
+        "R2_ACCESS_KEY_ID",
+        "R2_SECRET_ACCESS_KEY",
+        "MEDIA_PUBLIC_BASE_URL",
+      ] as const) {
+        if (!c[key]) issue(key, "required when MEDIA_DRIVER is r2");
+      }
+    }
+    if (c.NODE_ENV !== "production") return;
+    if (c.MEDIA_DRIVER !== "r2") issue("MEDIA_DRIVER", "production stores images in R2");
     if (!c.ADMIN_ORIGIN.startsWith("https://")) issue("ADMIN_ORIGIN", "must be https in production");
     if (c.TURNSTILE_SECRET_KEY === "disabled" || c.TURNSTILE_SECRET_KEY === TURNSTILE_TEST_SECRET)
       issue("TURNSTILE_SECRET_KEY", "a real secret is required in production");

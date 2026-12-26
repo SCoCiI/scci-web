@@ -30,6 +30,7 @@ export async function GeneratedPastEvent({ locale, event }: { locale: string; ev
             alt={text.posterAlt}
             fill
             priority
+            unoptimized
             sizes="100vw"
             className="-z-10 object-cover opacity-80"
           />

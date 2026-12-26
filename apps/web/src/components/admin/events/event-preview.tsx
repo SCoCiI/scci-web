@@ -18,12 +18,14 @@ export function EventPreview({
   open,
   onOpenChange,
   form,
+  poster,
   locales,
   initial,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   form: EventForm;
+  poster: { url: string; width: number; height: number } | null;
   locales: PublicLocale[];
   initial: PublicLocale;
 }) {
@@ -120,7 +122,7 @@ export function EventPreview({
                   address: form.address || null,
                   mapUrl: form.mapUrl || null,
                   registrationUrl: form.registrationUrl || null,
-                  poster: null,
+                  poster: poster ? { ...poster, alt: text?.posterAlt ?? "" } : null,
                   lang: locale,
                   dir: info.dir,
                 }}

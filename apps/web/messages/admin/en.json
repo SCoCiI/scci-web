@@ -120,7 +120,10 @@
     "INCOMPLETE": "Some required fields are empty.",
     "EVENT_CONFLICT": "Someone else has changed this event.",
     "INVALID_STATE": "The event's status has changed. Refresh and try again.",
-    "NOT_FOUND": "Not found."
+    "NOT_FOUND": "Not found.",
+    "UNSUPPORTED_IMAGE": "Please choose a JPG, PNG or WebP image.",
+    "IMAGE_TOO_LARGE": "Images can be at most 10 MB.",
+    "NO_FILE": "Please choose an image."
   },
   "status": {
     "pending": "Pending",
@@ -304,7 +307,8 @@
       "summary": "Summary",
       "body": "Body (optional)",
       "titleEn": "English title",
-      "titleZh": "Simplified Chinese title"
+      "titleZh": "Simplified Chinese title",
+      "posterAlt": "Poster description"
     },
     "hints": {
       "address": "Not translated. You can leave it empty for safety and add it later.",
@@ -315,7 +319,8 @@
       "summary": "Shown on the card in the events list.",
       "body": "You can use subheadings, bold, italics, links, lists and quotes.",
       "showInPast": "When off, the event is not listed in past events and its page is not available.",
-      "titleEn": "Used for the URL path; you can change it later."
+      "titleEn": "Used for the URL path; you can change it later.",
+      "posterAlt": "Describe the poster in a sentence or two for visitors who cannot see it."
     },
     "actions": {
       "saveDraft": "Save draft",
@@ -395,7 +400,19 @@
       "republish": "Republished",
       "shown": "Shown in past events",
       "hidden": "Hidden from past events",
-      "deleted": "Draft deleted"
+      "deleted": "Draft deleted",
+      "posterChanged": "Poster updated",
+      "posterRemoved": "Poster removed"
+    },
+    "poster": {
+      "label": "Poster (optional)",
+      "none": "No poster",
+      "upload": "Upload poster",
+      "replace": "Replace poster",
+      "remove": "Remove poster",
+      "uploading": "Uploading {progress}%",
+      "hint": "JPG, PNG or WebP, up to 10 MB. Location data is removed and the image is resized. If people can be recognised, they must have agreed.",
+      "confirmRemove": "Remove this poster?"
     }
   },
   "dateTime": {

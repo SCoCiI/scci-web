@@ -23,3 +23,4 @@ test-results/
 
 # Generated Prisma client (pnpm --filter @scci/api build / typecheck regenerate it)
 apps/api/src/generated/
+.media/

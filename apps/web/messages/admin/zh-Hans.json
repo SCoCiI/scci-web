@@ -120,7 +120,10 @@
     "INCOMPLETE": "还有必填项没有填写。",
     "EVENT_CONFLICT": "该活动已被他人修改。",
     "INVALID_STATE": "活动状态已变化，请刷新后重试。",
-    "NOT_FOUND": "找不到该内容。"
+    "NOT_FOUND": "找不到该内容。",
+    "UNSUPPORTED_IMAGE": "请选择 JPG、PNG 或 WebP 格式的图片。",
+    "IMAGE_TOO_LARGE": "图片不能超过 10 MB。",
+    "NO_FILE": "请选择一张图片。"
   },
   "status": {
     "pending": "待激活",
@@ -304,7 +307,8 @@
       "summary": "简介",
       "body": "正文（可选）",
       "titleEn": "英文标题",
-      "titleZh": "简体中文标题"
+      "titleZh": "简体中文标题",
+      "posterAlt": "海报说明"
     },
     "hints": {
       "address": "不翻译。为安全起见可以留空，稍后再公开。",
@@ -315,7 +319,8 @@
       "summary": "显示在活动列表的卡片上。",
       "body": "可使用小标题、加粗、斜体、链接、列表和引用。",
       "showInPast": "关闭后，该活动不出现在过往活动列表中，详情页也无法访问。",
-      "titleEn": "用于生成网址路径，之后可以修改。"
+      "titleEn": "用于生成网址路径，之后可以修改。",
+      "posterAlt": "用一两句话描述海报内容，供看不到图片的访客使用。"
     },
     "actions": {
       "saveDraft": "保存草稿",
@@ -395,7 +400,19 @@
       "republish": "已重新发布",
       "shown": "已在过往活动中展示",
       "hidden": "已从过往活动中隐藏",
-      "deleted": "草稿已删除"
+      "deleted": "草稿已删除",
+      "posterChanged": "海报已更新",
+      "posterRemoved": "海报已删除"
+    },
+    "poster": {
+      "label": "海报（可选）",
+      "none": "没有海报",
+      "upload": "上传海报",
+      "replace": "更换海报",
+      "remove": "删除海报",
+      "uploading": "上传中 {progress}%",
+      "hint": "JPG、PNG 或 WebP，不超过 10 MB。系统会删除照片中的拍摄位置等信息，并缩放到合适大小。照片中有可辨认的人脸时，须征得本人同意。",
+      "confirmRemove": "删除这张海报？"
     }
   },
   "dateTime": {

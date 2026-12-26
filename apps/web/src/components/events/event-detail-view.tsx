@@ -61,6 +61,7 @@ export function EventDetailView({
             width={event.poster.width}
             height={event.poster.height}
             alt={event.poster.alt}
+            unoptimized
             sizes="(min-width: 768px) 720px, 100vw"
             className="mx-auto max-h-[70vh] w-auto"
           />
