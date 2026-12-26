@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "SCCI back office"
+    "title": "SCCI internal system"
   },
   "common": {
     "orgName": "Safety Committee of Chinese in Ireland",
-    "backOffice": "Back office",
+    "backOffice": "Internal system",
     "signOut": "Sign out",
     "language": "Language",
     "showPassword": "Show password",

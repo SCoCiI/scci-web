@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "SCCI 后台"
+    "title": "SCCI 内部系统"
   },
   "common": {
     "orgName": "爱尔兰华人安全委员会",
-    "backOffice": "内部后台",
+    "backOffice": "内部系统",
     "signOut": "退出登录",
     "language": "语言",
     "showPassword": "显示密码",

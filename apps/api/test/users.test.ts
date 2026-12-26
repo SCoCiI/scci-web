@@ -88,7 +88,7 @@ describe("invitations from the back office (PRD-0004 §5)", () => {
     expect(invited.statusCode).toBe(201);
     const id = invited.json().id as string;
     expect(t.outbox.at(-1)!.to).toBe(email);
-    expect(t.outbox.at(-1)!.subject).toBe("邀請你加入 SCCI 後台");
+    expect(t.outbox.at(-1)!.subject).toBe("邀請你加入 SCCI 志工團隊");
 
     const list = await admin.call("GET", "/api/admin/users?status=pending");
     expect(list.json().items.find((u: { id: string }) => u.id === id)).toMatchObject({
