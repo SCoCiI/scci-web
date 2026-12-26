@@ -22,6 +22,8 @@ import { validateNewPassword, type BreachChecker } from "./password.js";
 export const SESSION_MAX_AGE_DAYS = 30;
 const OTP_RESEND_SECONDS = 60;
 const OTP_MAX_PER_LOGIN = 5;
+/** Failed sign-ins per email in 15 minutes before a temporary block (PRD-0004 §6). */
+const LOGIN_FAILURES_PER_EMAIL = 5;
 
 export interface AuthDeps {
   db: Db;
@@ -122,10 +124,14 @@ export function createAuth({ db, config, mailer, isBreached }: AuthDeps) {
       window: 60,
       max: 120,
       customRules: {
-        "/sign-in/email": { window: 900, max: 10 },
+        // Per IP, successes included. Generous because offices and schools share one address;
+        // guessing is stopped by the per-email failure limit and Turnstile.
+        "/sign-in/email": { window: 900, max: 30 },
         "/two-factor/verify-otp": { window: 900, max: 20 },
         "/request-password-reset": { window: 3600, max: 5 },
-        "/reset-password": { window: 900, max: 10 },
+        // Flood cap only: a new password rejected by the rules or the breach check is a person
+        // choosing a password; reset tokens cannot be guessed.
+        "/reset-password": { window: 900, max: 100 },
       },
     },
     plugins: [
@@ -160,7 +166,8 @@ export function createAuth({ db, config, mailer, isBreached }: AuthDeps) {
           const email = String(ctx.body?.email ?? "")
             .trim()
             .toLowerCase();
-          const wait = limiter.hit(`login:email:${email}`, 5, 900);
+          // Only failed attempts count (PRD-0004 §6): see the after hook.
+          const wait = limiter.check(`login:fail:${email}`, LOGIN_FAILURES_PER_EMAIL);
           if (wait) throw tooMany(wait);
           const user = await db.user.findUnique({ where: { email }, select: { banned: true } });
           // Disabled accounts get the same answer as a wrong password (PRD-0004 §6).
@@ -223,6 +230,7 @@ export function createAuth({ db, config, mailer, isBreached }: AuthDeps) {
           const email = String(ctx.body?.email ?? "")
             .trim()
             .toLowerCase();
+          limiter.hit(`login:fail:${email}`, LOGIN_FAILURES_PER_EMAIL, 900);
           const user = await db.user.findUnique({ where: { email }, select: { id: true } });
           await writeAudit(db, {
             action: "auth.login.failed",

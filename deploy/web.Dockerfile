@@ -6,6 +6,9 @@ RUN corepack enable
 # "staging" shows the test-site banner (ADR-0005 §11). Read at build time: pages are prerendered.
 ARG SCCI_SITE_ENV=
 ENV SCCI_SITE_ENV=$SCCI_SITE_ENV
+# Cloudflare Turnstile site key for the back office (public, inlined into the browser bundle).
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 COPY . .
 RUN pnpm install --frozen-lockfile && pnpm build
 

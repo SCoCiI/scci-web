@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "SCCI 后台"
+  },
+  "common": {
+    "orgName": "爱尔兰华人安全委员会",
+    "backOffice": "内部后台",
+    "signOut": "退出登录",
+    "language": "语言",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "loading": "加载中…",
+    "backToLogin": "返回登录",
+    "emergency": "紧急情况请拨打 999 或 112。",
+    "close": "关闭"
+  },
+  "nav": {
+    "menu": "菜单",
+    "dashboard": "仪表盘",
+    "users": "用户管理",
+    "auditLogs": "操作日志",
+    "settings": "用户设置"
+  },
+  "roles": {
+    "volunteer": "志愿者",
+    "admin": "管理员",
+    "super_admin": "超级管理员"
+  },
+  "login": {
+    "title": "登录",
+    "email": "邮箱",
+    "password": "密码",
+    "submit": "继续",
+    "forgot": "忘记密码？",
+    "codeTitle": "请查收邮件",
+    "codeHint": "我们已向你的邮箱发送了 6 位验证码，10 分钟内有效。",
+    "code": "验证码",
+    "verify": "登录",
+    "resend": "重新发送验证码",
+    "resendIn": "{seconds} 秒后可重新发送",
+    "codeSent": "新的验证码已发送。",
+    "restart": "重新开始"
+  },
+  "activate": {
+    "title": "激活账号",
+    "intro": "{name}，欢迎加入。请为 {email} 设置密码。",
+    "password": "新密码",
+    "confirm": "再次输入密码",
+    "submit": "激活",
+    "invalid": "邀请链接无效或已过期，请联系管理员重新邀请。"
+  },
+  "forgot": {
+    "title": "重置密码",
+    "intro": "输入账号邮箱，我们会发送一个设置新密码的链接。",
+    "email": "邮箱",
+    "submit": "发送链接",
+    "sent": "如果该邮箱已注册，你将收到重置邮件，链接 1 小时内有效。"
+  },
+  "reset": {
+    "title": "设置新密码",
+    "password": "新密码",
+    "confirm": "再次输入密码",
+    "submit": "保存密码",
+    "done": "密码已修改，请重新登录。",
+    "invalid": "重置链接无效或已过期，请重新申请。"
+  },
+  "password": {
+    "rules": "至少 12 个字符。用一句话作为密码，好记又难猜。",
+    "mismatch": "两次输入的密码不一致。"
+  },
+  "dashboard": {
+    "title": "仪表盘",
+    "welcome": "{name}，你好",
+    "role": "你的角色：{role}",
+    "comingSoon": "各项功能上线后，统计数据和快捷入口会显示在这里。"
+  },
+  "forbidden": {
+    "title": "没有权限",
+    "body": "你的账号没有权限打开这个页面。"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "back": "返回仪表盘"
+  },
+  "errors": {
+    "INVALID_EMAIL_OR_PASSWORD": "邮箱或密码错误。",
+    "INVALID_CODE": "验证码错误或已过期。",
+    "OTP_HAS_EXPIRED": "验证码已过期，请重新发送。",
+    "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "验证码输错次数过多，请重新发送。",
+    "RATE_LIMITED": "尝试次数过多，请稍后再试。",
+    "CAPTCHA_FAILED": "请完成人机验证后重试。",
+    "PASSWORD_TOO_SHORT": "密码至少需要 12 个字符。",
+    "PASSWORD_TOO_LONG": "密码最多 128 个字符。",
+    "PASSWORD_SAME_AS_EMAIL": "密码不能与邮箱相同。",
+    "PASSWORD_COMPROMISED": "这个密码曾在数据泄露中出现，请换一个。",
+    "INVITATION_INVALID": "邀请链接无效或已过期。",
+    "INVALID_TOKEN": "链接无效或已过期。",
+    "generic": "出错了，请重试。"
+  }
+}

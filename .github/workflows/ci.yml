@@ -37,6 +37,12 @@ jobs:
         options: >-
           --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pscci-dev-root --silent"
           --health-interval 5s --health-timeout 5s --health-retries 20
+      # Captures mail for the back-office end-to-end tests (SPEC-0003 §13).
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports:
+          - 1025:1025
+          - 8025:8025
     steps:
       - uses: actions/checkout@v7
         with:
@@ -100,10 +106,15 @@ jobs:
       - name: End-to-end tests
         run: pnpm e2e
 
+      - name: Back-office end-to-end tests
+        run: pnpm e2e:admin
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
-          path: apps/web/playwright-report/
+          path: |
+            apps/web/playwright-report/
+            apps/web/playwright-report-admin/
           retention-days: 7

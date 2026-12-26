@@ -1,4 +1,4 @@
-import type { FastifyPluginAsync } from "fastify";
+import type { FastifyPluginAsync, FastifyReply } from "fastify";
 import { z } from "zod";
 import type { Auth } from "../auth/auth.js";
 import { validateNewPassword, type BreachChecker } from "../auth/password.js";
@@ -53,14 +53,26 @@ export const activateRoutes: FastifyPluginAsync<Deps> = async (
     return usable ? invitation : null;
   };
 
+  const tooMany = (reply: FastifyReply, wait: number) =>
+    reply
+      .code(429)
+      .header("retry-after", wait)
+      .send({ error: { code: "RATE_LIMITED", message: "Too many requests" } });
+
+  // Rate limits (SPEC-0003 §5.3):
+  // - checking a link is cheap and tokens cannot be guessed (32 random bytes): generous limit;
+  // - submitting: a generous flood cap, plus a tighter limit that counts only suspicious failures
+  //   (invalid link, failed human check, malformed request). A password rejected by the rules
+  //   or the breach check is a person choosing a password and is not counted.
   app.addHook("onRequest", async (request, reply) => {
-    const wait = limiter.hit(`activate:ip:${request.ip}`, 10, 900);
-    if (wait)
-      return reply
-        .code(429)
-        .header("retry-after", wait)
-        .send({ error: { code: "RATE_LIMITED", message: "Too many requests" } });
+    const ip = request.ip;
+    const wait =
+      request.method === "POST"
+        ? limiter.check(`activate:fail:${ip}`, 10) || limiter.hit(`activate:submit:${ip}`, 100, 900)
+        : limiter.hit(`activate:check:${ip}`, 60, 900);
+    if (wait) return tooMany(reply, wait);
   });
+  const countFailure = (ip: string) => limiter.hit(`activate:fail:${ip}`, 10, 900);
 
   app.get("/api/auth/activate/:token", async (request, reply) => {
     const token = tokenSchema.safeParse((request.params as { token: string }).token);
@@ -71,16 +83,22 @@ export const activateRoutes: FastifyPluginAsync<Deps> = async (
 
   app.post("/api/auth/activate", async (request, reply) => {
     const body = activateBody.safeParse(request.body);
-    if (!body.success)
+    if (!body.success) {
+      countFailure(request.ip);
       return reply.code(400).send({ error: { code: "VALIDATION_FAILED", message: "invalid request" } });
+    }
     if (!(await verifyTurnstile(body.data.turnstileToken, request.ip))) {
+      countFailure(request.ip);
       return reply
         .code(400)
         .send({ error: { code: "CAPTCHA_FAILED", message: "captcha verification failed" } });
     }
 
     const invitation = await findInvitation(body.data.token);
-    if (!invitation) return reply.code(404).send(invalid);
+    if (!invitation) {
+      countFailure(request.ip);
+      return reply.code(404).send(invalid);
+    }
     const { user } = invitation;
 
     const problem = await validateNewPassword(body.data.password, user.email, isBreached);

@@ -26,8 +26,13 @@ export class Limiter {
     return entry.count > max ? Math.ceil((entry.resetAt - now) / 1000) : 0;
   }
 
-  /** Seconds since the last hit for `key` within its window, or Infinity. */
-  peek(key: string): { count: number; resetAt: number } | undefined {
-    return this.entries.get(key);
+  /**
+   * Without counting: returns the seconds to wait if `key` already reached `max` in its current
+   * window, otherwise 0. Pair with `hit` after the fact to count only failures.
+   */
+  check(key: string, max: number, now = Date.now()): number {
+    const entry = this.entries.get(key);
+    if (!entry || entry.resetAt <= now || entry.count < max) return 0;
+    return Math.ceil((entry.resetAt - now) / 1000);
   }
 }

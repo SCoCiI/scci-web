@@ -137,11 +137,14 @@ packages/shared/src/
 
 | 接口 | 限额 | 计数维度 |
 |---|---|---|
-| 登录（密码） | 每 15 分钟 10 次 | IP；以及同一邮箱每 15 分钟 5 次 |
+| 登录（密码） | 每 15 分钟 30 次（成功也计入） | IP |
+| 登录失败 | 每 15 分钟 5 次（只计失败） | 邮箱 |
 | 发送验证码 | 60 秒 1 次；每次登录最多 5 次 | 登录会话 |
 | 校验验证码 | 由 Better Auth `allowedAttempts` 限制 | 验证码 |
 | 申请重置密码 | 每小时 5 次 | IP；以及同一邮箱每小时 3 次 |
-| 激活、重置提交 | 每 15 分钟 10 次 | IP |
+| 激活提交 | 总上限每 15 分钟 100 次；可疑失败（链接无效、人机验证失败、请求格式错误）每 15 分钟 10 次。密码不符合规则或已泄露**不计入** | IP |
+| 重置提交 | 总上限每 15 分钟 100 次（密码被拒不计入单独限额） | IP |
+| 打开激活链接（校验令牌） | 每 15 分钟 60 次 | IP |
 | 其他 `/api/admin/*` | 每分钟 120 次 | 用户 |
 | 系统邮件全局上限 | 每小时 200 封 | 全局 |
 
@@ -220,6 +223,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 - `apps/web/src/proxy.ts` 读取 `Host` 头：
   - 后台主机（环境变量 `ADMIN_HOST`，如 `admin.scci.ie`）：把 `/xxx` 内部改写到 `/admin/xxx`；不经过语言前缀处理；访问公开页面路径返回 404。
   - 其他主机：访问 `/admin/*` 一律返回 404。
+  - 后台主机上不存在的路径由 `app/admin/[...rest]` 交给后台自己的 404 页面，使用后台的语言与样式。
 - 后台页面按请求动态渲染（ADR-0002 §1），所有响应带 `X-Robots-Tag: noindex, nofollow` 与 `Cache-Control: no-store`。
 
 ### 9.2 页面
@@ -248,7 +252,8 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 - 新增 `docker-compose.dev.yml`：MySQL 8.4（本机端口 3307，避免与本机其他 MySQL 冲突；数据存于命名卷）、Mailpit（SMTP 1025，网页 8025）。
 - `.env.example` 列出所需变量：`DATABASE_URL`、`DATABASE_MIGRATE_URL`、`BETTER_AUTH_SECRET`、`ADMIN_HOST`（本地为 `admin.localhost:3000`）、`TURNSTILE_SECRET_KEY`、`NEXT_PUBLIC_TURNSTILE_SITE_KEY`、`SMTP_URL` 等。本地使用 Cloudflare 提供的 Turnstile 测试密钥（总是通过）。
-- 本地后台地址为 `http://admin.localhost:3000`（现代浏览器会把 `*.localhost` 解析到本机）；Next.js 开发服务器把 `/api/*` 代理到 Fastify（端口 4000），保持同源。
+- 本地后台地址为 `http://admin.localhost:3000`（现代浏览器会把 `*.localhost` 解析到本机）。设置了 `API_PROXY_TARGET` 时，Next.js 的 proxy 在运行时把 `/api/*` 转发到 Fastify（端口 4000），保持同源；生产环境不设置该变量，`/api/*` 在到达 Next.js 之前已由 Nginx 转发。
+- 本地与端到端测试不设置 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` 时不加载 Turnstile；生产镜像通过构建参数写入站点密钥（公开值，写在部署工作流中）。
 - `pnpm dev` 同时启动 web 与 api；`pnpm db:migrate` 执行迁移；`pnpm --filter @scci/api seed` 创建本地测试账号。
 
 ## 11. 部署变化
@@ -275,7 +280,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 ### 11.3 Nginx
 
-- 新增 `admin.scci.ie` 的 `server` 块；两个主机下的 `/api/*` 均转发到 `api:4000`，其余转发到 `web:3000`。
+- `admin.scci.ie` 与公开站点共用同一个 `server` 块（按主机名区分由 Next.js 完成，§9.1）；所有主机下的 `/api/*` 均转发到 `api:4000`，其余转发到 `web:3000`。
 - `/api/*` 请求体上限 1 MB，读取超时 30 秒；后台主机全部响应加 `X-Robots-Tag: noindex, nofollow`。
 
 ### 11.4 密钥（SSM Parameter Store）
@@ -302,6 +307,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 | 脚本 | 作用 |
 |---|---|
 | `bootstrap-super-admin <邮箱> <名称>` | 系统中没有任何 Super Admin 时，创建第一个并发送邀请 |
+| `invite-user <邮箱> <名称>` | 邀请志愿者（端到端测试使用；后台无人可用时的应急手段） |
 | `grant-super-admin <邮箱>`、`revoke-super-admin <邮箱>` | 授予、撤销 Super Admin |
 | `anonymize-user <邮箱>` | 匿名化账号：姓名、邮箱替换为占位值，吊销会话，保留 ID 供日志追溯 |
 | `purge-audit-logs` | 删除 3 年前的操作日志 |
@@ -312,7 +318,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 - **单元测试**（Vitest）：权限映射、密码规则、泄露检查（模拟查询失败时放行）、邮件模板渲染。
 - **API 测试**（Vitest + 真实 MySQL）：邀请与激活全流程、令牌过期与重复使用、登录两步、错误信息不泄露账号是否存在、停用后会话失效、30 天会话上限、权限矩阵（每个角色对每个路由）、操作日志随业务回滚、`scci_app` 无法修改或删除 `audit_log`。
-- **端到端测试**（Playwright）：后台主机隔离（公开主机访问后台路径返回 404，反之亦然）、邀请 → 激活 → 登录（从 Mailpit 接口读取验证码）→ 修改设置。
+- **端到端测试**（Playwright，`pnpm e2e:admin`，配置 `apps/web/playwright.admin.config.ts`）：同时启动 API 与网站，连接本地 MySQL 与 Mailpit。覆盖后台主机隔离（公开主机访问后台路径返回 404，反之亦然）、未登录跳转、`noindex`、语言切换、邀请（`scripts/invite-user.ts`）→ 激活 → 验证码（从 Mailpit 接口读取）→ 仪表盘 → 退出 → 再次登录、错误提示。
 - **CI**：新增 MySQL 服务容器与 Mailpit；执行迁移验证；构建 api 镜像。
 
 ## 14. 人工配置清单

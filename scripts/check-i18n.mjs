@@ -3,7 +3,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const dirs = ["apps/web/messages"];
+// Public pages (20 locales) and the back office (zh-Hans, zh-Hant, en) are checked separately.
+const dirs = ["apps/web/messages", "apps/web/messages/admin"];
 let errors = 0;
 
 function flatten(obj, prefix = "") {

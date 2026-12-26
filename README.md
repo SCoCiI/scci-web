@@ -65,6 +65,7 @@ pnpm dev          # web http://localhost:3000, API http://localhost:4000
 pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm test
 pnpm test:api     # API tests against the local MySQL
 pnpm build && pnpm e2e
+pnpm e2e:admin    # back office: http://admin.localhost:3000 in development
 ```
 
 Every pull request runs the same checks, plus a secret scan, in GitHub Actions.

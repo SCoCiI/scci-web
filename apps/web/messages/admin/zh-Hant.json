@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "SCCI 後台"
+  },
+  "common": {
+    "orgName": "愛爾蘭華人安全委員會",
+    "backOffice": "內部後台",
+    "signOut": "登出",
+    "language": "語言",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
+    "loading": "載入中…",
+    "backToLogin": "返回登入",
+    "emergency": "緊急情況請撥打 999 或 112。",
+    "close": "關閉"
+  },
+  "nav": {
+    "menu": "選單",
+    "dashboard": "儀表板",
+    "users": "使用者管理",
+    "auditLogs": "操作紀錄",
+    "settings": "使用者設定"
+  },
+  "roles": {
+    "volunteer": "志工",
+    "admin": "管理員",
+    "super_admin": "超級管理員"
+  },
+  "login": {
+    "title": "登入",
+    "email": "電子郵件",
+    "password": "密碼",
+    "submit": "繼續",
+    "forgot": "忘記密碼？",
+    "codeTitle": "請查收郵件",
+    "codeHint": "我們已寄送 6 位數驗證碼到你的信箱，10 分鐘內有效。",
+    "code": "驗證碼",
+    "verify": "登入",
+    "resend": "重新寄送驗證碼",
+    "resendIn": "{seconds} 秒後可重新寄送",
+    "codeSent": "新的驗證碼已寄出。",
+    "restart": "重新開始"
+  },
+  "activate": {
+    "title": "啟用帳號",
+    "intro": "{name}，歡迎加入。請為 {email} 設定密碼。",
+    "password": "新密碼",
+    "confirm": "再次輸入密碼",
+    "submit": "啟用",
+    "invalid": "邀請連結無效或已過期，請聯絡管理員重新邀請。"
+  },
+  "forgot": {
+    "title": "重設密碼",
+    "intro": "輸入帳號的電子郵件，我們會寄送設定新密碼的連結。",
+    "email": "電子郵件",
+    "submit": "寄送連結",
+    "sent": "如果該電子郵件已註冊，你將收到重設郵件，連結 1 小時內有效。"
+  },
+  "reset": {
+    "title": "設定新密碼",
+    "password": "新密碼",
+    "confirm": "再次輸入密碼",
+    "submit": "儲存密碼",
+    "done": "密碼已修改，請重新登入。",
+    "invalid": "重設連結無效或已過期，請重新申請。"
+  },
+  "password": {
+    "rules": "至少 12 個字元。用一句話當密碼，好記又難猜。",
+    "mismatch": "兩次輸入的密碼不一致。"
+  },
+  "dashboard": {
+    "title": "儀表板",
+    "welcome": "{name}，你好",
+    "role": "你的角色：{role}",
+    "comingSoon": "各項功能上線後，統計資料和捷徑會顯示在這裡。"
+  },
+  "forbidden": {
+    "title": "沒有權限",
+    "body": "你的帳號沒有權限開啟這個頁面。"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "back": "返回儀表板"
+  },
+  "errors": {
+    "INVALID_EMAIL_OR_PASSWORD": "電子郵件或密碼錯誤。",
+    "INVALID_CODE": "驗證碼錯誤或已過期。",
+    "OTP_HAS_EXPIRED": "驗證碼已過期，請重新寄送。",
+    "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "驗證碼輸入錯誤次數過多，請重新寄送。",
+    "RATE_LIMITED": "嘗試次數過多，請稍後再試。",
+    "CAPTCHA_FAILED": "請完成人機驗證後重試。",
+    "PASSWORD_TOO_SHORT": "密碼至少需要 12 個字元。",
+    "PASSWORD_TOO_LONG": "密碼最多 128 個字元。",
+    "PASSWORD_SAME_AS_EMAIL": "密碼不能與電子郵件相同。",
+    "PASSWORD_COMPROMISED": "這個密碼曾在資料外洩中出現，請換一個。",
+    "INVITATION_INVALID": "邀請連結無效或已過期。",
+    "INVALID_TOKEN": "連結無效或已過期。",
+    "generic": "發生錯誤，請重試。"
+  }
+}

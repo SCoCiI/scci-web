@@ -19,6 +19,11 @@ services:
     image: ghcr.io/scocii/scci-web:${IMAGE_TAG:?}
     restart: unless-stopped
     mem_limit: 512m
+    environment:
+      # Host isolation: the back office is served only on this host (SPEC-0003 §9.1).
+      ADMIN_HOST: admin.scci.ie
+      # Server-side calls to the API over the Docker network.
+      API_INTERNAL_URL: http://api:4000
     networks: [scci]
 
   api:
