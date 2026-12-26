@@ -1,0 +1,33 @@
+{
+  "name": "@scci/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "start": "node dist/src/server.js",
+    "typecheck": "prisma generate >/dev/null && tsc --noEmit",
+    "db:setup": "tsx --env-file-if-exists=../../.env scripts/db-setup.ts",
+    "db:migrate": "tsx --env-file-if-exists=../../.env scripts/db-setup.ts && prisma migrate deploy && tsx --env-file-if-exists=../../.env scripts/db-grant.ts",
+    "db:migrate:dev": "prisma migrate dev",
+    "test": "node --env-file-if-exists=../../.env node_modules/vitest/vitest.mjs run"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "fastify": "5.12.10",
+    "fastify-type-provider-zod": "7.0.0",
+    "mariadb": "3.5.4",
+    "uuid": "14.0.3",
+    "zod": "4.6.7",
+    "prisma": "7.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

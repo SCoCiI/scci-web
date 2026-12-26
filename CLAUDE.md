@@ -28,11 +28,13 @@ Requires Node 24 (`.nvmrc`) and pnpm.
 
 | Command | Purpose |
 |---|---|
-| `pnpm dev` | Start the web app |
+| `pnpm db:up` / `pnpm db:migrate` | Start local MySQL and Mailpit (Docker); create accounts and apply migrations |
+| `pnpm dev` | Start the web app (3000) and the API (4000); `/api/*` is proxied to the API |
 | `pnpm lint` / `pnpm format` | ESLint / Prettier |
 | `pnpm typecheck` | TypeScript |
 | `pnpm check:i18n` | Locale file consistency |
 | `pnpm test` | Unit tests (Vitest) |
+| `pnpm test:api` | API tests against the local MySQL |
 | `pnpm build && pnpm e2e` | End-to-end tests (Playwright, phone/tablet/desktop) |
 
 ## Commits

@@ -14,17 +14,28 @@ cd "$dir"
 curl -fsSL "$raw/deploy/docker-compose.yml" -o docker-compose.yml
 
 # Secrets come from SSM Parameter Store, never from the repository (ADR-0005 §5).
-token=$(aws ssm get-parameter --region "$region" --name /scci/tunnel-token \
-  --with-decryption --query Parameter.Value --output text)
+param() {
+  aws ssm get-parameter --region "$region" --name "$1" --with-decryption \
+    --query Parameter.Value --output text
+}
 umask 077
-printf 'IMAGE_TAG=%s\nTUNNEL_TOKEN=%s\n' "$sha" "$token" > .env
+{
+  printf 'IMAGE_TAG=%s\n' "$sha"
+  printf 'TUNNEL_TOKEN=%s\n' "$(param /scci/tunnel-token)"
+  printf 'DB_ROOT_PASSWORD=%s\n' "$(param /scci/db-root-password)"
+  printf 'DB_MIGRATE_PASSWORD=%s\n' "$(param /scci/db-migrate-password)"
+  printf 'DB_APP_PASSWORD=%s\n' "$(param /scci/db-app-password)"
+} > .env
 
 docker compose pull --quiet
+# Database first, then migrations, then the rest (SPEC-0003 §11.1).
+docker compose up -d --wait --wait-timeout 180 mysql
+docker compose run --rm migrate
 docker compose up -d --remove-orphans --wait --wait-timeout 180
 docker compose ps
 
 # Remove this site's older images.
-for repo in ghcr.io/scocii/scci-web ghcr.io/scocii/scci-nginx; do
+for repo in ghcr.io/scocii/scci-web ghcr.io/scocii/scci-api ghcr.io/scocii/scci-nginx; do
   docker images "$repo" --format '{{.Repository}}:{{.Tag}}' | grep -v ":${sha}\$" | xargs -r docker rmi || true
 done
 echo "deployed ${sha}"

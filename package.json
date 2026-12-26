@@ -8,7 +8,7 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "pnpm --filter @scci/web dev",
+    "dev": "pnpm --parallel --filter @scci/web --filter @scci/api dev",
     "build": "pnpm --filter @scci/web build",
     "start": "pnpm --filter @scci/web start",
     "lint": "eslint .",
@@ -17,7 +17,11 @@
     "typecheck": "pnpm -r typecheck",
     "check:i18n": "node scripts/check-i18n.mjs",
     "test": "vitest run",
-    "e2e": "pnpm --filter @scci/web e2e"
+    "e2e": "pnpm --filter @scci/web e2e",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d --wait",
+    "db:down": "docker compose -f docker-compose.dev.yml down",
+    "db:migrate": "pnpm --filter @scci/api db:migrate",
+    "test:api": "pnpm --filter @scci/api test"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -1,0 +1,31 @@
+# Local third-party services (ADR-0005 §1, SPEC-0003 §10). Start with `pnpm db:up`.
+name: scci-dev
+
+services:
+  mysql:
+    image: mysql:8.4.13
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=128M
+      - --skip-name-resolve
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-scci-dev-root}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Captures outgoing mail; web UI at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  mysql:

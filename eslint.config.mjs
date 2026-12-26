@@ -17,6 +17,7 @@ export default defineConfig([
     "**/playwright-report/",
     "**/test-results/",
     "**/next-env.d.ts",
+    "apps/api/src/generated/",
   ]),
 
   // Repository scripts and tooling (plain Node ESM).
@@ -30,6 +31,13 @@ export default defineConfig([
   {
     files: ["packages/**/*.ts"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
+  },
+
+  // Backend (Node).
+  {
+    files: ["apps/api/**/*.ts"],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    languageOptions: { globals: globals.node },
   },
 
   // Next.js app.

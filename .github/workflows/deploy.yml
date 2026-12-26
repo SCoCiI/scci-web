@@ -42,8 +42,10 @@ jobs:
         run: |
           src="org.opencontainers.image.source=https://github.com/${{ github.repository }}"
           docker build -f deploy/web.Dockerfile --label "$src" --build-arg SCCI_SITE_ENV=staging -t "ghcr.io/scocii/scci-web:$SHA" .
+          docker build -f deploy/api.Dockerfile --label "$src" -t "ghcr.io/scocii/scci-api:$SHA" .
           docker build -f deploy/nginx.Dockerfile --label "$src" -t "ghcr.io/scocii/scci-nginx:$SHA" deploy
           docker push "ghcr.io/scocii/scci-web:$SHA"
+          docker push "ghcr.io/scocii/scci-api:$SHA"
           docker push "ghcr.io/scocii/scci-nginx:$SHA"
 
   deploy:
