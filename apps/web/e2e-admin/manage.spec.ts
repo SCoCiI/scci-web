@@ -6,7 +6,7 @@ import { activatedVolunteer, script, signIn, uniqueEmail } from "./helpers";
 test("volunteers see neither user management nor the audit log", async ({ page }) => {
   await activatedVolunteer(page);
   const menu = page.getByRole("navigation", { name: "菜单" }).first();
-  await page.getByRole("button", { name: "改名前" }).click();
+  await page.getByRole("banner").getByRole("button").last().click();
   await expect(page.getByRole("menuitem", { name: "用户设置" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu.getByRole("link", { name: "用户管理" })).toHaveCount(0);
