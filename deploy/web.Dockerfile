@@ -3,7 +3,8 @@ FROM node:24.24.0-alpine3.25 AS build
 WORKDIR /repo
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable
-# "staging" shows the test-site banner (ADR-0005 §11). Read at build time: pages are prerendered.
+# "staging" shows the test-site banner (ADR-0005 §11). Inlined at build time by next.config.ts,
+# so pages rendered at request time show it too.
 ARG SCCI_SITE_ENV=
 ENV SCCI_SITE_ENV=$SCCI_SITE_ENV
 # Cloudflare Turnstile site key for the back office (public, inlined into the browser bundle).
