@@ -1,0 +1,66 @@
+/** Browser-side calls to the back-office API (same origin, cookies included). */
+
+export type ApiResult<T> =
+  { ok: true; data: T } | { ok: false; status: number; code: string; retryAfter?: number };
+
+export async function postJson<T = unknown>(
+  path: string,
+  body: unknown,
+  options: { captchaToken?: string } = {},
+): Promise<ApiResult<T>> {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  // Better Auth's captcha plugin reads the Turnstile token from this header.
+  if (options.captchaToken) headers["x-captcha-response"] = options.captchaToken;
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body ?? {}),
+      credentials: "same-origin",
+    });
+  } catch {
+    return { ok: false, status: 0, code: "generic" };
+  }
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (res.ok) return { ok: true, data: data as T };
+  // Better Auth answers { code, message }; our routes answer { error: { code, message } }.
+  const error = (data.error ?? data) as { code?: string };
+  const retryAfter = Number(res.headers.get("retry-after")) || undefined;
+  return {
+    ok: false,
+    status: res.status,
+    code: res.status === 429 ? "RATE_LIMITED" : (error.code ?? "generic"),
+    retryAfter,
+  };
+}
+
+export async function getJson<T>(path: string): Promise<ApiResult<T>> {
+  try {
+    const res = await fetch(path, { credentials: "same-origin" });
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (res.ok) return { ok: true, data: data as T };
+    const error = (data.error ?? data) as { code?: string };
+    return { ok: false, status: res.status, code: error.code ?? "generic" };
+  } catch {
+    return { ok: false, status: 0, code: "generic" };
+  }
+}
+
+/** Error codes that have a translated message; anything else shows the generic one. */
+export const KNOWN_ERRORS = new Set([
+  "INVALID_EMAIL_OR_PASSWORD",
+  "INVALID_CODE",
+  "OTP_HAS_EXPIRED",
+  "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE",
+  "RATE_LIMITED",
+  "CAPTCHA_FAILED",
+  "PASSWORD_TOO_SHORT",
+  "PASSWORD_TOO_LONG",
+  "PASSWORD_SAME_AS_EMAIL",
+  "PASSWORD_COMPROMISED",
+  "INVITATION_INVALID",
+  "INVALID_TOKEN",
+]);
+
+export const errorKey = (code: string) => (KNOWN_ERRORS.has(code) ? code : "generic");

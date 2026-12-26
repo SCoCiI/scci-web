@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "SCCI back office"
+  },
+  "common": {
+    "orgName": "Safety Committee of Chinese in Ireland",
+    "backOffice": "Back office",
+    "signOut": "Sign out",
+    "language": "Language",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "loading": "Loading…",
+    "backToLogin": "Back to sign-in",
+    "emergency": "In an emergency, call 999 or 112.",
+    "close": "Close"
+  },
+  "nav": {
+    "menu": "Menu",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "auditLogs": "Audit log",
+    "settings": "Settings"
+  },
+  "roles": {
+    "volunteer": "Volunteer",
+    "admin": "Admin",
+    "super_admin": "Super Admin"
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Continue",
+    "forgot": "Forgot password?",
+    "codeTitle": "Check your email",
+    "codeHint": "We sent a 6-digit code to your email. It is valid for 10 minutes.",
+    "code": "Sign-in code",
+    "verify": "Sign in",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code in {seconds} s",
+    "codeSent": "A new code has been sent.",
+    "restart": "Start again"
+  },
+  "activate": {
+    "title": "Activate your account",
+    "intro": "Welcome, {name}. Set a password for {email}.",
+    "password": "New password",
+    "confirm": "Repeat the password",
+    "submit": "Activate",
+    "invalid": "This invitation link is invalid or has expired. Ask an administrator to invite you again."
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "intro": "Enter your account email and we'll send you a link to set a new password.",
+    "email": "Email",
+    "submit": "Send link",
+    "sent": "If that email belongs to an account, a reset link is on its way. It is valid for 1 hour."
+  },
+  "reset": {
+    "title": "Set a new password",
+    "password": "New password",
+    "confirm": "Repeat the password",
+    "submit": "Save password",
+    "done": "Your password has been changed. Please sign in again.",
+    "invalid": "This reset link is invalid or has expired. Request a new one."
+  },
+  "password": {
+    "rules": "At least 12 characters. A short sentence is easy to remember and hard to guess.",
+    "mismatch": "The two passwords don't match."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}",
+    "role": "Your role: {role}",
+    "comingSoon": "Statistics and shortcuts will appear here as features are added."
+  },
+  "forbidden": {
+    "title": "No access",
+    "body": "Your account doesn't have permission to open this page."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to the dashboard"
+  },
+  "errors": {
+    "INVALID_EMAIL_OR_PASSWORD": "Email or password is incorrect.",
+    "INVALID_CODE": "The code is incorrect or has expired.",
+    "OTP_HAS_EXPIRED": "The code has expired. Request a new one.",
+    "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE": "Too many wrong codes. Request a new one.",
+    "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
+    "CAPTCHA_FAILED": "Please complete the human check and try again.",
+    "PASSWORD_TOO_SHORT": "The password must be at least 12 characters.",
+    "PASSWORD_TOO_LONG": "The password must be at most 128 characters.",
+    "PASSWORD_SAME_AS_EMAIL": "The password can't be your email address.",
+    "PASSWORD_COMPROMISED": "This password has appeared in a data breach. Please choose another.",
+    "INVITATION_INVALID": "This invitation link is invalid or has expired.",
+    "INVALID_TOKEN": "This link is invalid or has expired.",
+    "generic": "Something went wrong. Please try again."
+  }
+}

@@ -36,6 +36,7 @@ Requires Node 24 (`.nvmrc`) and pnpm.
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm test:api` | API tests against the local MySQL |
 | `pnpm build && pnpm e2e` | End-to-end tests (Playwright, phone/tablet/desktop) |
+| `pnpm build && pnpm e2e:admin` | Back-office end-to-end tests (needs `pnpm db:up` and `pnpm db:migrate`) |
 
 ## Commits
 
