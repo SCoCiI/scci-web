@@ -19,9 +19,11 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { errorKey, getJson, postJson, sendJson, type ApiResult } from "@/lib/admin/api";
 import { cn } from "@/lib/cn";
 import { EventBody } from "@/components/events/event-body";
+import { DateTimeField } from "../date-time-field";
 import { Alert } from "../form";
 import { Badge, Card, ConfirmDialog, Modal, primaryButton, secondaryButton } from "../ui";
 import { EventPreview } from "./event-preview";
+import { useToast } from "../toast";
 import { RichText } from "./rich-text";
 import { emptyTranslation, formFromDetail, payloadFromForm, type EventDetail, type EventForm } from "./types";
 
@@ -46,6 +48,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
   const tc = useTranslations();
   const router = useRouter();
   const canPublish = me.permissions.includes("event:publish");
+  const toast = useToast();
 
   const [event, setEvent] = useState<EventDetail | null>(null);
   const [form, setForm] = useState<EventForm | null>(null);
@@ -154,6 +157,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
       setDirty(false);
       setSavedAt(new Date());
       setServerMissing([]);
+      if (!quiet) toast(t("toast.saved"));
       return res.data;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -203,7 +207,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
     setError(null);
     let current = event;
     if (dirty && editable) {
-      const saved = await save();
+      const saved = await save(true);
       if (!saved) return;
       current = saved;
     }
@@ -217,6 +221,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
     setEvent(res.data);
     setForm(formFromDetail(res.data));
     setDirty(false);
+    toast(t(`toast.${name}`));
   }
 
   async function setVisibility(showInPast: boolean) {
@@ -227,6 +232,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
     });
     if (!res.ok) return handleError(res);
     setEvent(res.data);
+    toast(t(showInPast ? "toast.shown" : "toast.hidden"));
   }
 
   async function remove() {
@@ -234,6 +240,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
     const res = await sendJson("DELETE", `/api/admin/events/${event.id}`);
     if (!res.ok) return handleError(res);
     setDirty(false);
+    toast(t("toast.deleted"));
     router.push("/events?tab=draft");
   }
 
@@ -336,23 +343,27 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
         <Card>
           <h2 className="mb-4 text-lg font-semibold text-neutral-900">{t("sections.shared")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <TextInput
+            <DateTimeField
               label={t("fields.startsAt")}
               hint={t("irishTime")}
-              type="datetime-local"
               value={form.startsAt}
               onChange={(v) => update({ startsAt: v })}
               invalid={isMissing("startsAt")}
-              required
+              disabled={!editable}
             />
-            <TextInput
+            <DateTimeField
               label={t("fields.endsAt")}
               hint={t("irishTime")}
-              type="datetime-local"
               value={form.endsAt}
-              min={form.startsAt}
               onChange={(v) => update({ endsAt: v })}
               invalid={isMissing("endsAt") || missing.includes("endsAt")}
+              disabled={!editable}
+              clearable
+              defaultHour={
+                form.startsAt
+                  ? String(Math.min(23, Number(form.startsAt.slice(11, 13)) + 2)).padStart(2, "0")
+                  : "16"
+              }
             />
             <SelectInput
               label={t("fields.city")}

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { errorKey, postJson } from "@/lib/admin/api";
+import { DateTimeField } from "../date-time-field";
 import { Alert, Field, SubmitButton } from "../form";
 import { Card, PageHeader } from "../ui";
 import { emptyTranslation, payloadFromForm } from "./types";
@@ -53,13 +54,11 @@ export function NewEvent() {
             router.push(`/events/${res.data.id}`);
           }}
         >
-          <Field
+          <DateTimeField
             label={t("fields.startsAt")}
             hint={t("irishTime")}
-            type="datetime-local"
             value={startsAt}
-            onChange={(e) => setStartsAt(e.target.value)}
-            required
+            onChange={setStartsAt}
           />
           <Field
             label={t("fields.titleEn")}
@@ -79,7 +78,9 @@ export function NewEvent() {
             required
           />
           {error && <Alert>{error}</Alert>}
-          <SubmitButton busy={busy}>{t("create")}</SubmitButton>
+          <SubmitButton busy={busy} disabled={!startsAt}>
+            {t("create")}
+          </SubmitButton>
         </form>
       </Card>
     </div>

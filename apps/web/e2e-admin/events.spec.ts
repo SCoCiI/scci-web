@@ -4,10 +4,13 @@ import { activatedVolunteer, script, signIn } from "./helpers";
 // docs/prd/0005-upcoming-events.md §2, §4, §5; SPEC-0004 §8
 
 const API = `http://127.0.0.1:${process.env.E2E_API_PORT ?? 4200}`;
-const future = (days: number) => {
-  const d = new Date(Date.now() + days * 24 * 3600 * 1000);
-  return `${d.toISOString().slice(0, 10)}T14:00`;
-};
+/** Picks the 15th of next month, 14:00, in the date picker (always in the future). */
+async function pickStart(page: Page) {
+  await page.getByLabel("开始时间").click();
+  await page.locator(".rdp-button_next").click();
+  await page.locator(".rdp-day:not(.rdp-outside) button", { hasText: /^15$/ }).click();
+  await page.getByRole("button", { name: "完成" }).click();
+}
 
 async function fillLanguage(page: Page, place: string, summary: string) {
   await page.getByLabel("地点", { exact: true }).fill(place);
@@ -20,7 +23,7 @@ test("a volunteer drafts and submits an event; a super admin publishes it", asyn
 
   await page.goto("/events");
   await page.getByRole("link", { name: "新建活动" }).click();
-  await page.getByLabel("开始时间").fill(future(20));
+  await pickStart(page);
   await page.getByLabel("英文标题").fill(`Candlelight vigil ${id}`);
   await page.getByLabel("简体中文标题").fill(`烛光悼念 ${id}`);
   await page.getByRole("button", { name: "创建草稿" }).click();
@@ -67,7 +70,7 @@ test("a volunteer drafts and submits an event; a super admin publishes it", asyn
 test("missing fields are marked when submitting an incomplete draft", async ({ page }) => {
   await activatedVolunteer(page, "活动撰写者");
   await page.goto("/events/new");
-  await page.getByLabel("开始时间").fill(future(25));
+  await pickStart(page);
   await page.getByLabel("英文标题").fill(`Incomplete ${Date.now().toString(36)}`);
   await page.getByLabel("简体中文标题").fill("未填完");
   await page.getByRole("button", { name: "创建草稿" }).click();

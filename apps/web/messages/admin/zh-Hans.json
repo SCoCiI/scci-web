@@ -384,6 +384,26 @@
       "register": "报名或了解详情",
       "addToCalendar": "加入日历",
       "map": "在地图中查看"
+    },
+    "toast": {
+      "saved": "已保存",
+      "submit": "已提交审核，管理员审核后即可发布",
+      "withdraw": "已撤回为草稿",
+      "reject": "已退回为草稿",
+      "publish": "已发布，公众现在可以看到这个活动",
+      "unpublish": "已下线，公众不再能看到这个活动",
+      "republish": "已重新发布",
+      "shown": "已在过往活动中展示",
+      "hidden": "已从过往活动中隐藏",
+      "deleted": "草稿已删除"
     }
+  },
+  "dateTime": {
+    "choose": "选择日期和时间",
+    "time": "时间",
+    "hour": "小时",
+    "minute": "分钟",
+    "done": "完成",
+    "clear": "清除"
   }
 }

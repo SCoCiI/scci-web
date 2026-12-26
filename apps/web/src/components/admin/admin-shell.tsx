@@ -10,6 +10,7 @@ import { useState, type ReactNode } from "react";
 import type { Permission, Role } from "@scci/shared";
 import { visibleNav } from "@/lib/admin/nav";
 import { cn } from "@/lib/cn";
+import { ToastProvider } from "./toast";
 import { UserMenu } from "./user-menu";
 
 /** Signed-in layout: menu on the side (desktop) or in a drawer (mobile) (PRD-0004 §12). */
@@ -71,47 +72,49 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-dvh lg:flex">
-      <aside className="hidden w-64 shrink-0 border-e border-neutral-200 bg-white p-4 lg:block">
-        <div className="mb-6 px-2">{brand}</div>
-        {nav}
-      </aside>
+    <ToastProvider>
+      <div className="min-h-dvh lg:flex">
+        <aside className="hidden w-64 shrink-0 border-e border-neutral-200 bg-white p-4 lg:block">
+          <div className="mb-6 px-2">{brand}</div>
+          {nav}
+        </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-neutral-200 bg-white/95 px-4 backdrop-blur">
-          <Dialog.Root open={open} onOpenChange={setOpen}>
-            <Dialog.Trigger
-              aria-label={t("nav.menu")}
-              className="inline-flex size-10 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100 lg:hidden"
-            >
-              <Menu className="size-5" aria-hidden />
-            </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-40 bg-black/30" />
-              <Dialog.Content className="fixed inset-y-0 start-0 z-50 w-72 bg-white p-4 shadow-xl">
-                <div className="mb-6 flex items-center justify-between px-2">
-                  {brand}
-                  <Dialog.Close
-                    aria-label={t("common.close")}
-                    className="inline-flex size-10 items-center justify-center rounded-lg hover:bg-neutral-100"
-                  >
-                    <X className="size-5" aria-hidden />
-                  </Dialog.Close>
-                </div>
-                <Dialog.Title className="sr-only">{t("nav.menu")}</Dialog.Title>
-                {nav}
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
-          <div className="lg:hidden">{brand}</div>
-          <div className="ms-auto min-w-0">
-            <UserMenu name={user.name} role={user.role} />
-          </div>
-        </header>
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
-          {children}
-        </main>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-neutral-200 bg-white/95 px-4 backdrop-blur">
+            <Dialog.Root open={open} onOpenChange={setOpen}>
+              <Dialog.Trigger
+                aria-label={t("nav.menu")}
+                className="inline-flex size-10 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100 lg:hidden"
+              >
+                <Menu className="size-5" aria-hidden />
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="fixed inset-0 z-40 bg-black/30" />
+                <Dialog.Content className="fixed inset-y-0 start-0 z-50 w-72 bg-white p-4 shadow-xl">
+                  <div className="mb-6 flex items-center justify-between px-2">
+                    {brand}
+                    <Dialog.Close
+                      aria-label={t("common.close")}
+                      className="inline-flex size-10 items-center justify-center rounded-lg hover:bg-neutral-100"
+                    >
+                      <X className="size-5" aria-hidden />
+                    </Dialog.Close>
+                  </div>
+                  <Dialog.Title className="sr-only">{t("nav.menu")}</Dialog.Title>
+                  {nav}
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
+            <div className="lg:hidden">{brand}</div>
+            <div className="ms-auto min-w-0">
+              <UserMenu name={user.name} role={user.role} />
+            </div>
+          </header>
+          <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
+            {children}
+          </main>
+        </div>
       </div>
-    </div>
+    </ToastProvider>
   );
 }

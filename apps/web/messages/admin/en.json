@@ -384,6 +384,26 @@
       "register": "Register or find out more",
       "addToCalendar": "Add to calendar",
       "map": "View on map"
+    },
+    "toast": {
+      "saved": "Saved",
+      "submit": "Submitted for review. An admin can now publish it.",
+      "withdraw": "Withdrawn to draft",
+      "reject": "Sent back to draft",
+      "publish": "Published. The public can now see this event.",
+      "unpublish": "Unpublished. The public can no longer see this event.",
+      "republish": "Republished",
+      "shown": "Shown in past events",
+      "hidden": "Hidden from past events",
+      "deleted": "Draft deleted"
     }
+  },
+  "dateTime": {
+    "choose": "Choose date and time",
+    "time": "Time",
+    "hour": "Hour",
+    "minute": "Minute",
+    "done": "Done",
+    "clear": "Clear"
   }
 }

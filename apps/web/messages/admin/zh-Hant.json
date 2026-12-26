@@ -384,6 +384,26 @@
       "register": "報名或了解詳情",
       "addToCalendar": "加入行事曆",
       "map": "在地圖中查看"
+    },
+    "toast": {
+      "saved": "已儲存",
+      "submit": "已送出審核，管理員審核後即可發布",
+      "withdraw": "已撤回為草稿",
+      "reject": "已退回為草稿",
+      "publish": "已發布，大眾現在可以看到此活動",
+      "unpublish": "已下架，大眾不再能看到此活動",
+      "republish": "已重新發布",
+      "shown": "已在過往活動中顯示",
+      "hidden": "已從過往活動中隱藏",
+      "deleted": "草稿已刪除"
     }
+  },
+  "dateTime": {
+    "choose": "選擇日期和時間",
+    "time": "時間",
+    "hour": "小時",
+    "minute": "分鐘",
+    "done": "完成",
+    "clear": "清除"
   }
 }
