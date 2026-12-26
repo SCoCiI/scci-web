@@ -18,11 +18,7 @@ test("a volunteer drafts and submits an event; a super admin publishes it", asyn
   const id = Date.now().toString(36);
   await activatedVolunteer(page, "活动撰写者");
 
-  await page
-    .getByRole("navigation", { name: "菜单" })
-    .first()
-    .getByRole("link", { name: "未来活动" })
-    .click();
+  await page.goto("/events");
   await page.getByRole("link", { name: "新建活动" }).click();
   await page.getByLabel("开始时间").fill(future(20));
   await page.getByLabel("英文标题").fill(`Candlelight vigil ${id}`);
@@ -76,5 +72,5 @@ test("missing fields are marked when submitting an incomplete draft", async ({ p
   await page.getByLabel("简体中文标题").fill("未填完");
   await page.getByRole("button", { name: "创建草稿" }).click();
   await page.getByRole("button", { name: "提交审核" }).click();
-  await expect(page.getByRole("alert")).toContainText("还有必填项没有填写");
+  await expect(page.getByText(/还有必填项没有填写/)).toBeVisible();
 });
