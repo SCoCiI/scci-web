@@ -22,6 +22,10 @@ export default function proxy(request: NextRequest) {
     return NextResponse.rewrite(new URL(path + request.nextUrl.search, target));
   }
 
+  // Revalidation called by the API over the Docker network (SPEC-0004 §9.2); Nginx blocks it
+  // from outside. Not a page, so neither host isolation nor locale prefixes apply.
+  if (path.startsWith("/internal/")) return NextResponse.next();
+
   const adminHost = process.env.ADMIN_HOST;
   const host = request.headers.get("host");
   const { pathname, searchParams } = request.nextUrl;

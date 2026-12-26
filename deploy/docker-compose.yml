@@ -24,6 +24,8 @@ services:
       ADMIN_HOST: admin.scci.ie
       # Server-side calls to the API over the Docker network.
       API_INTERNAL_URL: http://api:4000
+      # The API calls /internal/revalidate after events change (SPEC-0004 §9.2).
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:?}
     networks: [scci]
 
   api:
@@ -36,6 +38,8 @@ services:
       DATABASE_URL: mysql://scci_app:${DB_APP_PASSWORD:?}@mysql:3306/scci
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?}
+      WEB_INTERNAL_URL: http://web:3000
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:?}
     depends_on:
       mysql:
         condition: service_healthy

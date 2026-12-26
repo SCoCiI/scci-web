@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PUBLIC_LOCALE_CODES } from "@scci/shared";
 import { PAST_EVENTS } from "../../content/events";
-import { applyListQuery, PAGE_SIZE, parseListQuery, type PastEventListItem } from "./events";
+import { applyListQuery, mergePastEvents, PAGE_SIZE, parseListQuery, type PastEventListItem } from "./events";
 
 const item = (slug: string, date: string, place: string): PastEventListItem => ({
   slug,
@@ -73,5 +73,19 @@ describe("past event content", () => {
   it("slugs are unique and start with the event date", () => {
     expect(new Set(PAST_EVENTS.map((e) => e.slug)).size).toBe(PAST_EVENTS.length);
     for (const e of PAST_EVENTS) expect(e.slug.startsWith(e.date)).toBe(true);
+  });
+});
+
+describe("past events from two sources (ADR-0002 §11)", () => {
+  it("keeps the repository's custom page when both have the same path", () => {
+    const repo = [{ ...item("2027-01-15-vigil", "2027-01-15", "dublin"), title: "custom" }];
+    const db = [
+      item("2027-01-15-vigil", "2027-01-15", "dublin"),
+      item("2027-02-01-talk", "2027-02-01", "cork"),
+    ];
+    expect(mergePastEvents(repo, db).map((e) => [e.slug, e.title])).toEqual([
+      ["2027-01-15-vigil", "custom"],
+      ["2027-02-01-talk", "2027-02-01-talk"],
+    ]);
   });
 });

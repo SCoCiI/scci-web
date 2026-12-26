@@ -72,7 +72,21 @@
     "date": "Tarikh"
   },
   "places": {
-    "dublin": "Dublin"
+    "dublin": "Dublin",
+    "cork": "Cork",
+    "limerick": "Limerick",
+    "galway": "Galway",
+    "waterford": "Waterford",
+    "kilkenny": "Kilkenny",
+    "drogheda": "Drogheda",
+    "dundalk": "Dundalk",
+    "athlone": "Athlone",
+    "sligo": "Sligo",
+    "swords": "Swords",
+    "bray": "Bray",
+    "maynooth": "Maynooth",
+    "other": "Lain-lain",
+    "online": "Dalam talian"
   },
   "eventDetail": {
     "backToList": "Semua acara lepas",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "Laman ujian: kandungan belum muktamad. Untuk pratonton dalaman sahaja — sila jangan kongsi."
+  },
+  "upcoming": {
+    "title": "Acara akan datang",
+    "intro": "Perhimpunan dan mesyuarat akan datang. Semua dialu-alukan.",
+    "empty": "Tiada acara akan datang buat masa ini.",
+    "seePast": "Lihat acara lepas",
+    "loadError": "Acara tidak dapat dimuatkan. Sila cuba lagi kemudian.",
+    "backToList": "Semua acara akan datang",
+    "register": "Daftar atau ketahui lebih lanjut",
+    "addToCalendar": "Tambah ke kalendar",
+    "map": "Lihat di peta",
+    "timeWithZone": "{time} (waktu Ireland)",
+    "fallback": "Acara ini belum tersedia dalam bahasa anda; versi bahasa Inggeris dipaparkan."
   }
 }

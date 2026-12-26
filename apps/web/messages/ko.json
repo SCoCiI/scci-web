@@ -72,7 +72,21 @@
     "date": "날짜"
   },
   "places": {
-    "dublin": "더블린"
+    "dublin": "더블린",
+    "cork": "코크",
+    "limerick": "리머릭",
+    "galway": "골웨이",
+    "waterford": "워터퍼드",
+    "kilkenny": "킬케니",
+    "drogheda": "드로이다",
+    "dundalk": "던독",
+    "athlone": "애슬론",
+    "sligo": "슬라이고",
+    "swords": "소즈",
+    "bray": "브레이",
+    "maynooth": "메이누스",
+    "other": "기타",
+    "online": "온라인"
   },
   "eventDetail": {
     "backToList": "모든 지난 행사",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "테스트 사이트: 내용이 확정되지 않았습니다. 내부 검토용이니 외부에 공유하지 마세요."
+  },
+  "upcoming": {
+    "title": "예정된 행사",
+    "intro": "예정된 모임과 회의입니다. 누구나 환영합니다.",
+    "empty": "현재 예정된 행사가 없습니다.",
+    "seePast": "지난 행사 보기",
+    "loadError": "행사를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "backToList": "모든 예정된 행사",
+    "register": "신청 또는 자세히 보기",
+    "addToCalendar": "캘린더에 추가",
+    "map": "지도에서 보기",
+    "timeWithZone": "{time} (아일랜드 시간)",
+    "fallback": "이 행사는 아직 한국어로 제공되지 않아 영어 버전을 표시합니다."
   }
 }

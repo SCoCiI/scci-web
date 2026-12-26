@@ -72,7 +72,21 @@
     "date": "日期"
   },
   "places": {
-    "dublin": "都柏林"
+    "dublin": "都柏林",
+    "cork": "科克",
+    "limerick": "利默里克",
+    "galway": "高威",
+    "waterford": "沃特福德",
+    "kilkenny": "基爾肯尼",
+    "drogheda": "德羅赫達",
+    "dundalk": "鄧多克",
+    "athlone": "阿斯隆",
+    "sligo": "斯萊戈",
+    "swords": "索茲",
+    "bray": "布瑞",
+    "maynooth": "梅努斯",
+    "other": "其他",
+    "online": "線上"
   },
   "eventDetail": {
     "backToList": "所有過往活動",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "測試網站：內容尚未定稿，僅供內部預覽，請勿外流。"
+  },
+  "upcoming": {
+    "title": "近期活動",
+    "intro": "即將舉行的集會與會議，歡迎所有人參加。",
+    "empty": "目前沒有即將舉行的活動。",
+    "seePast": "查看過往活動",
+    "loadError": "暫時無法載入活動，請稍後再試。",
+    "backToList": "所有近期活動",
+    "register": "報名或了解詳情",
+    "addToCalendar": "加入行事曆",
+    "map": "在地圖中查看",
+    "timeWithZone": "{time}（愛爾蘭時間）",
+    "fallback": "本活動暫無繁體中文版本，以下為英文版本。"
   }
 }

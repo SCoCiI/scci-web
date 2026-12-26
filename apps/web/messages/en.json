@@ -72,7 +72,21 @@
     "date": "Date"
   },
   "places": {
-    "dublin": "Dublin"
+    "dublin": "Dublin",
+    "cork": "Cork",
+    "limerick": "Limerick",
+    "galway": "Galway",
+    "waterford": "Waterford",
+    "kilkenny": "Kilkenny",
+    "drogheda": "Drogheda",
+    "dundalk": "Dundalk",
+    "athlone": "Athlone",
+    "sligo": "Sligo",
+    "swords": "Swords",
+    "bray": "Bray",
+    "maynooth": "Maynooth",
+    "other": "Other",
+    "online": "Online"
   },
   "eventDetail": {
     "backToList": "All past events",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "Test site: content is not final. For internal preview only — please do not share."
+  },
+  "upcoming": {
+    "title": "Upcoming events",
+    "intro": "Gatherings and meetings coming up. Everyone is welcome.",
+    "empty": "No upcoming events at the moment.",
+    "seePast": "See past events",
+    "loadError": "Events could not be loaded. Please try again later.",
+    "backToList": "All upcoming events",
+    "register": "Register or find out more",
+    "addToCalendar": "Add to calendar",
+    "map": "View on map",
+    "timeWithZone": "{time} (Irish time)",
+    "fallback": "This event is not available in your language yet; the English version is shown."
   }
 }

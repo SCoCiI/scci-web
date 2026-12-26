@@ -36,7 +36,10 @@ export interface PastEventListItem {
   title: string;
   venue: string;
   summary: string;
-  cover: { src: string; width: number; height: number; alt: string; credit?: ImageCredit };
+  /** Null for events from the back office without a poster: the default artwork is shown. */
+  cover: { src: string; width: number; height: number; alt: string; credit?: ImageCredit } | null;
+  /** Language of the text when it differs from the page (English fallback, PRD-0005 §7.2). */
+  lang?: string;
 }
 
 export type SortOrder = "newest" | "oldest";
@@ -69,4 +72,13 @@ export function applyListQuery(items: PastEventListItem[], query: ListQuery) {
     totalPages,
     total: sorted.length,
   };
+}
+
+/**
+ * Past events from the repository and from the back office in one list (ADR-0002 §11): when both
+ * have the same path, the repository's custom page wins.
+ */
+export function mergePastEvents(repository: PastEventListItem[], database: PastEventListItem[]) {
+  const custom = new Set(repository.map((e) => e.slug));
+  return [...repository, ...database.filter((e) => !custom.has(e.slug))];
 }

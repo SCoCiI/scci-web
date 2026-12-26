@@ -72,7 +72,21 @@
     "date": "日付"
   },
   "places": {
-    "dublin": "ダブリン"
+    "dublin": "ダブリン",
+    "cork": "コーク",
+    "limerick": "リムリック",
+    "galway": "ゴールウェイ",
+    "waterford": "ウォーターフォード",
+    "kilkenny": "キルケニー",
+    "drogheda": "ドロヘダ",
+    "dundalk": "ダンドーク",
+    "athlone": "アスローン",
+    "sligo": "スライゴ",
+    "swords": "ソーズ",
+    "bray": "ブレイ",
+    "maynooth": "メイヌース",
+    "other": "その他",
+    "online": "オンライン"
   },
   "eventDetail": {
     "backToList": "すべての過去のイベント",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "テストサイト：内容は確定していません。内部確認用のため、共有しないでください。"
+  },
+  "upcoming": {
+    "title": "今後のイベント",
+    "intro": "今後予定されている集会やミーティングです。どなたでも参加できます。",
+    "empty": "現在予定されているイベントはありません。",
+    "seePast": "過去のイベントを見る",
+    "loadError": "イベントを読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "backToList": "すべての今後のイベント",
+    "register": "申し込み・詳細",
+    "addToCalendar": "カレンダーに追加",
+    "map": "地図で見る",
+    "timeWithZone": "{time}（アイルランド時間）",
+    "fallback": "このイベントは日本語版がまだないため、英語版を表示しています。"
   }
 }

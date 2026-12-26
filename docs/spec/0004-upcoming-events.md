@@ -355,13 +355,16 @@ interface MediaStore {
 - **端到端测试**：Volunteer 新建草稿 → 填写两种语言 → 提交审核；Admin 发布 → 公开列表与详情可见；Admin 下线 → 详情 404；发布一个开始时间在过去的活动 → 出现在过往活动；编辑器工具栏（加粗、链接）保存后在公开页面正确渲染。
 - **CI**：新增 `pnpm gen:event-slugs` 后的 `git diff --exit-code` 检查。
 
-## 14. 人工配置清单（第 4 步之前完成）
+## 14. 人工配置清单
+
+**第 3 步合并之前**：在 Parameter Store 创建 `/scci/revalidate-secret`（SecureString，64 位随机十六进制），部署脚本会读取它；缺少时部署失败。
+
+**第 4 步之前**：
 
 1. **R2**：Cloudflare 后台 → R2 → 创建存储桶 `scci-media`，位置选 **Jurisdiction: European Union**。
 2. **自定义域名**：存储桶 → Settings → Custom Domains → 添加 `media.scci.ie`（自动创建 DNS 记录与证书）；保持 `r2.dev` 公开地址关闭。
 3. **API 令牌**：R2 → Manage API tokens → 创建令牌，权限 **Object Read & Write**，只适用于 `scci-media`。生成的 Access Key ID 与 Secret Access Key 只在 CloudShell 中写入 SSM（§11.3），不要粘贴到聊天中。
-4. **SSM**：创建 `/scci/revalidate-secret`（随机值，命令会在实施时提供）。
-5. 告诉我 Cloudflare 的 Account ID（公开值，写入部署工作流）。
+4. 告诉我 Cloudflare 的 Account ID（公开值，写入部署工作流）。
 
 ## 15. 实施顺序
 
