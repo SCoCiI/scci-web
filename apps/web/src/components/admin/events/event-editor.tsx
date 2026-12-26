@@ -330,7 +330,9 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
       {error && <Alert>{error}</Alert>}
       {!editable && <Alert tone="info">{t("readOnly")}</Alert>}
 
-      <fieldset disabled={!editable} className="space-y-6">
+      {/* min-w-0: a fieldset is as wide as its content by default, which would let the scrolling
+          tab bar and toolbar widen the page on phones. */}
+      <fieldset disabled={!editable} className="min-w-0 space-y-6">
         <Card>
           <h2 className="mb-4 text-lg font-semibold text-neutral-900">{t("sections.shared")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -477,7 +479,7 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
           </div>
 
           <div className={cn("grid gap-6 p-5", compare && "lg:grid-cols-2")}>
-            <div className="space-y-4" lang={locale} dir={info.dir}>
+            <div className="min-w-0 space-y-4" lang={locale} dir={info.dir}>
               <TextInput
                 label={t("fields.title")}
                 value={text.title}

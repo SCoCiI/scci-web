@@ -77,6 +77,13 @@ describe("creating drafts", () => {
     expect(chosen.slug).toBe(`2031-08-02-my-own-path-${id}`);
   });
 
+  it("adds a number when a generated path is already taken", async () => {
+    const input = { ...eventInput(30, `Same title ${uniq()}`), startsAt: "2031-10-01T10:00:00Z" };
+    const first = await create(volunteer, input);
+    const second = await create(volunteer, input);
+    expect(second.slug).toBe(`${first.slug}-2`);
+  });
+
   it("rejects duplicate, reserved and malformed paths", async () => {
     const input = {
       ...eventInput(),
