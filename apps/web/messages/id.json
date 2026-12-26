@@ -129,5 +129,47 @@
     "title": "Tautan pratinjau tidak berlaku lagi",
     "body": "Tautan pratinjau ini sudah kedaluwarsa atau ditarik. Silakan minta tautan baru kepada pengirimnya.",
     "home": "Ke halaman beranda"
+  },
+  "subscribe": {
+    "title": "Kabar lewat email",
+    "intro": "Dapatkan email saat kami mengadakan acara atau ada kabar penting.",
+    "what": "Pemberitahuan acara dan pernyataan penting dari komite",
+    "frequency": "Tidak sering: hanya saat ada hal yang perlu diketahui",
+    "anytime": "Anda dapat berhenti berlangganan kapan saja dari email mana pun",
+    "email": "Alamat email",
+    "language": "Bahasa email",
+    "languageHint": "Email kami ditulis dalam bahasa Tionghoa Sederhana dan bahasa Inggris.",
+    "consent": "Saya setuju menerima email sesuai <link>kebijakan privasi</link>.",
+    "submit": "Berlangganan",
+    "submitting": "Mengirim…",
+    "sent": "Kami telah mengirim email konfirmasi ke <b>{email}</b>. Buka tautan di dalamnya untuk menyelesaikan: Anda baru berlangganan setelah mengonfirmasi. Jika alamat ini sudah berlangganan, email tidak dikirim lagi.",
+    "spamHint": "Tidak menerima email? Periksa folder spam. Tautan berlaku 7 hari.",
+    "errorRateLimited": "Terlalu banyak percobaan. Silakan coba lagi nanti.",
+    "errorCaptcha": "Selesaikan pemeriksaan manusia lalu coba lagi.",
+    "errorGeneric": "Terjadi kesalahan. Silakan coba lagi."
+  },
+  "confirmSubscription": {
+    "title": "Konfirmasi langganan",
+    "intro": "Satu langkah lagi: tekan tombol untuk mulai menerima email kami.",
+    "button": "Konfirmasi langganan",
+    "busy": "Mengonfirmasi…",
+    "error": "Terjadi kesalahan. Silakan coba lagi.",
+    "success": "Anda sudah berlangganan. Terima kasih!",
+    "howTo": "Cara berhenti berlangganan",
+    "unsubLink": "Setiap email memiliki tautan \"Berhenti berlangganan\" di bagian bawah.",
+    "unsubButton": "Gmail, Outlook, dan layanan serupa menampilkan tombol \"Berhenti berlangganan\" di bagian atas email kami.",
+    "unsubSpam": "Jika Anda menandai email kami sebagai spam, kami otomatis menghentikan langganan Anda.",
+    "invalid": "Tautan ini sudah kedaluwarsa atau sudah digunakan.",
+    "again": "Berlangganan lagi"
+  },
+  "unsubscribe": {
+    "title": "Berhenti berlangganan",
+    "intro": "Tekan tombol untuk berhenti menerima email kami.",
+    "button": "Berhenti berlangganan",
+    "busy": "Memproses…",
+    "error": "Terjadi kesalahan. Silakan coba lagi.",
+    "done": "Langganan Anda telah dihentikan dan Anda tidak akan menerima email dari kami lagi.",
+    "resubscribe": "Berlangganan lagi",
+    "invalid": "Tautan berhenti berlangganan ini tidak valid."
   }
 }

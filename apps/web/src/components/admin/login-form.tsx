@@ -6,7 +6,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { errorKey, postJson } from "@/lib/admin/api";
 import { CodeStep } from "./code-step";
 import { Alert, Field, FormTitle, PasswordField, SubmitButton } from "./form";
-import { Turnstile, turnstileEnabled, type TurnstileHandle } from "./turnstile";
+import { Turnstile, turnstileEnabled, type TurnstileHandle } from "@/components/turnstile";
 
 /** Sign-in: email + password (+ Turnstile), then the emailed code (PRD-0004 §6). */
 export function LoginForm() {

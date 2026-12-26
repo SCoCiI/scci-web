@@ -129,5 +129,47 @@
     "title": "Pautan pratonton tidak sah lagi",
     "body": "Pautan pratonton ini telah tamat tempoh atau ditarik balik. Sila minta pautan baharu daripada pengirimnya.",
     "home": "Ke halaman utama"
+  },
+  "subscribe": {
+    "title": "Berita melalui e-mel",
+    "intro": "Terima e-mel apabila kami mengadakan acara atau ada berita penting.",
+    "what": "Notis acara dan kenyataan penting jawatankuasa",
+    "frequency": "Tidak kerap: hanya apabila ada perkara yang patut diketahui",
+    "anytime": "Anda boleh berhenti melanggan bila-bila masa dari mana-mana e-mel",
+    "email": "Alamat e-mel",
+    "language": "Bahasa e-mel",
+    "languageHint": "E-mel kami ditulis dalam bahasa Cina Ringkas dan bahasa Inggeris.",
+    "consent": "Saya bersetuju menerima e-mel seperti yang dinyatakan dalam <link>dasar privasi</link>.",
+    "submit": "Langgan",
+    "submitting": "Menghantar…",
+    "sent": "Kami telah menghantar e-mel pengesahan ke <b>{email}</b>. Sila buka pautan di dalamnya untuk melengkapkan: anda hanya dilanggan selepas mengesahkan. Jika alamat ini sudah dilanggan, tiada apa dihantar semula.",
+    "spamHint": "Tiada e-mel? Semak folder spam. Pautan sah selama 7 hari.",
+    "errorRateLimited": "Terlalu banyak cubaan. Sila cuba lagi kemudian.",
+    "errorCaptcha": "Sila lengkapkan semakan manusia dan cuba lagi.",
+    "errorGeneric": "Sesuatu tidak kena. Sila cuba lagi."
+  },
+  "confirmSubscription": {
+    "title": "Sahkan langganan",
+    "intro": "Satu langkah lagi: tekan butang untuk mula menerima e-mel kami.",
+    "button": "Sahkan langganan",
+    "busy": "Mengesahkan…",
+    "error": "Sesuatu tidak kena. Sila cuba lagi.",
+    "success": "Anda telah melanggan. Terima kasih!",
+    "howTo": "Cara berhenti melanggan",
+    "unsubLink": "Setiap e-mel mempunyai pautan \"Berhenti melanggan\" di bahagian bawah.",
+    "unsubButton": "Gmail, Outlook dan perkhidmatan seumpamanya memaparkan butang \"Berhenti melanggan\" di bahagian atas e-mel kami.",
+    "unsubSpam": "Jika anda menandakan e-mel kami sebagai spam, kami akan memberhentikan langganan anda secara automatik.",
+    "invalid": "Pautan ini telah tamat tempoh atau telah digunakan.",
+    "again": "Langgan semula"
+  },
+  "unsubscribe": {
+    "title": "Berhenti melanggan",
+    "intro": "Tekan butang untuk berhenti menerima e-mel kami.",
+    "button": "Berhenti melanggan",
+    "busy": "Memproses…",
+    "error": "Sesuatu tidak kena. Sila cuba lagi.",
+    "done": "Langganan anda telah dihentikan dan anda tidak akan menerima e-mel daripada kami lagi.",
+    "resubscribe": "Langgan semula",
+    "invalid": "Pautan berhenti melanggan ini tidak sah."
   }
 }

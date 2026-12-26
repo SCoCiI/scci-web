@@ -129,5 +129,47 @@
     "title": "Níl an nasc réamhamhairc bailí a thuilleadh",
     "body": "Tá an nasc réamhamhairc seo imithe in éag nó aistarraingthe. Iarr nasc nua ar an duine a sheol é.",
     "home": "Téigh go dtí an leathanach baile"
+  },
+  "subscribe": {
+    "title": "Nuashonruithe ríomhphoist",
+    "intro": "Faigh ríomhphost nuair a bhíonn imeachtaí nó nuacht thábhachtach againn.",
+    "what": "Fógraí imeachtaí agus ráitis thábhachtacha ón gcoiste",
+    "frequency": "Ní minic: nuair atá rud fiúntach le rá amháin",
+    "anytime": "Is féidir leat díliostáil am ar bith ó aon ríomhphost",
+    "email": "Seoladh ríomhphoist",
+    "language": "Teanga na ríomhphost",
+    "languageHint": "Scríobhtar ár ríomhphoist i Sínis Shimplithe agus i mBéarla.",
+    "consent": "Aontaím ríomhphoist a fháil mar a mhínítear sa <link>bheartas príobháideachais</link>.",
+    "submit": "Liostáil",
+    "submitting": "Á sheoladh…",
+    "sent": "Sheolamar ríomhphost deimhnithe chuig <b>{email}</b>. Oscail an nasc ann chun críochnú: ní bheidh tú liostáilte go dtí go ndeimhníonn tú. Má tá an seoladh seo liostáilte cheana, ní sheoltar aon rud arís.",
+    "spamHint": "Gan ríomhphost? Seiceáil d'fhillteán turscair. Tá an nasc bailí ar feadh 7 lá.",
+    "errorRateLimited": "An iomarca iarrachtaí. Bain triail eile as ar ball.",
+    "errorCaptcha": "Críochnaigh an seiceáil daonna agus bain triail eile as.",
+    "errorGeneric": "Tharla earráid. Bain triail eile as."
+  },
+  "confirmSubscription": {
+    "title": "Deimhnigh do shíntiús",
+    "intro": "Céim amháin eile: brúigh an cnaipe chun ár ríomhphoist a fháil.",
+    "button": "Deimhnigh an síntiús",
+    "busy": "Á dheimhniú…",
+    "error": "Tharla earráid. Bain triail eile as.",
+    "success": "Tá tú liostáilte. Go raibh maith agat!",
+    "howTo": "Conas díliostáil",
+    "unsubLink": "Tá nasc \"Díliostáil\" ag bun gach ríomhphoist.",
+    "unsubButton": "Taispeánann Gmail, Outlook agus seirbhísí eile cnaipe \"Díliostáil\" ag barr ár ríomhphost.",
+    "unsubSpam": "Má mharcálann tú ár ríomhphost mar thurscar, díliostálaimid thú go huathoibríoch agus stopaimid ag seoladh.",
+    "invalid": "Tá an nasc seo imithe in éag nó úsáidte cheana.",
+    "again": "Liostáil arís"
+  },
+  "unsubscribe": {
+    "title": "Díliostáil",
+    "intro": "Brúigh an cnaipe chun stop a chur le ár ríomhphoist.",
+    "button": "Díliostáil",
+    "busy": "Á dhíliostáil…",
+    "error": "Tharla earráid. Bain triail eile as.",
+    "done": "Tá tú díliostáilte agus ní bhfaighidh tú a thuilleadh ríomhphoist uainn.",
+    "resubscribe": "Liostáil arís",
+    "invalid": "Níl an nasc díliostála seo bailí."
   }
 }

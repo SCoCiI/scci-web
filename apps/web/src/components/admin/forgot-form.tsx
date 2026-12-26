@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, type FormEvent } from "react";
 import { errorKey, postJson } from "@/lib/admin/api";
 import { Alert, Field, FormTitle, SubmitButton } from "./form";
-import { Turnstile, turnstileEnabled, type TurnstileHandle } from "./turnstile";
+import { Turnstile, turnstileEnabled, type TurnstileHandle } from "@/components/turnstile";
 
 /** Request a reset link. The answer never reveals whether the email has an account (PRD-0004 §7). */
 export function ForgotForm() {

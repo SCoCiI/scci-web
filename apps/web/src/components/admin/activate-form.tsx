@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { errorKey, getJson, postJson } from "@/lib/admin/api";
 import { CodeStep } from "./code-step";
 import { Alert, FormTitle, PasswordField, SubmitButton } from "./form";
-import { Turnstile, turnstileEnabled, type TurnstileHandle } from "./turnstile";
+import { Turnstile, turnstileEnabled, type TurnstileHandle } from "@/components/turnstile";
 
 /**
  * Activation (PRD-0004 §5): set a password, then go straight to the emailed code.

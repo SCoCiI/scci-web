@@ -129,5 +129,47 @@
     "title": "Hindi na valid ang preview link",
     "body": "Nag-expire na o binawi ang preview link na ito. Humingi ng bagong link sa nagpadala nito.",
     "home": "Pumunta sa home page"
+  },
+  "subscribe": {
+    "title": "Mga balita sa email",
+    "intro": "Makatanggap ng email kapag may kaganapan o mahalagang balita.",
+    "what": "Mga abiso ng kaganapan at mahahalagang pahayag ng komite",
+    "frequency": "Hindi madalas: kapag may dapat malaman lamang",
+    "anytime": "Maaari kang mag-unsubscribe anumang oras mula sa anumang email",
+    "email": "Email address",
+    "language": "Wika ng mga email",
+    "languageHint": "Ang aming mga email ay nakasulat sa Simplified Chinese at Ingles.",
+    "consent": "Sumasang-ayon akong makatanggap ng mga email ayon sa <link>patakaran sa privacy</link>.",
+    "submit": "Mag-subscribe",
+    "submitting": "Ipinapadala…",
+    "sent": "Nagpadala kami ng email ng kumpirmasyon sa <b>{email}</b>. Buksan ang link dito para matapos: naka-subscribe ka lamang kapag nakumpirma mo na. Kung naka-subscribe na ang address na ito, walang ipapadala ulit.",
+    "spamHint": "Walang email? Tingnan ang spam folder. Valid ang link sa loob ng 7 araw.",
+    "errorRateLimited": "Masyadong maraming pagsubok. Pakisubukang muli mamaya.",
+    "errorCaptcha": "Kumpletuhin ang human check at subukang muli.",
+    "errorGeneric": "Nagkaroon ng problema. Pakisubukang muli."
+  },
+  "confirmSubscription": {
+    "title": "Kumpirmahin ang subscription",
+    "intro": "Isang hakbang na lang: pindutin ang button para magsimulang makatanggap ng aming mga email.",
+    "button": "Kumpirmahin",
+    "busy": "Kinukumpirma…",
+    "error": "Nagkaroon ng problema. Pakisubukang muli.",
+    "success": "Naka-subscribe ka na. Salamat!",
+    "howTo": "Paano mag-unsubscribe",
+    "unsubLink": "May \"Unsubscribe\" na link sa ibaba ng bawat email.",
+    "unsubButton": "Nagpapakita ang Gmail, Outlook at iba pa ng \"Unsubscribe\" na button sa itaas ng aming mga email.",
+    "unsubSpam": "Kung markahan mo bilang spam ang aming email, awtomatiko ka naming ia-unsubscribe.",
+    "invalid": "Nag-expire na o nagamit na ang link na ito.",
+    "again": "Mag-subscribe muli"
+  },
+  "unsubscribe": {
+    "title": "Mag-unsubscribe",
+    "intro": "Pindutin ang button para huminto sa pagtanggap ng aming mga email.",
+    "button": "Mag-unsubscribe",
+    "busy": "Pinoproseso…",
+    "error": "Nagkaroon ng problema. Pakisubukang muli.",
+    "done": "Na-unsubscribe ka na at hindi ka na makakatanggap ng email mula sa amin.",
+    "resubscribe": "Mag-subscribe muli",
+    "invalid": "Hindi valid ang unsubscribe link na ito."
   }
 }
