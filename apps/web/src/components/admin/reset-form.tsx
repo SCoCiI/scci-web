@@ -17,6 +17,8 @@ export function ResetForm({ token }: { token: string }) {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    // Obvious problems are caught here, so they do not use up the server-side attempt limit.
+    if ([...password].length < 12) return setError(t("errors.PASSWORD_TOO_SHORT"));
     if (password !== confirm) return setError(t("password.mismatch"));
     setBusy(true);
     setError(null);

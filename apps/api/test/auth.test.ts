@@ -247,3 +247,36 @@ describe("exposed endpoints (SPEC-0003 §7)", () => {
     expect((await t.app.inject({ method: "GET", url: "/api/admin/me" })).statusCode).toBe(401);
   });
 });
+
+describe("rate limits count the right things (SPEC-0003 §5.3)", () => {
+  it("does not count successful sign-ins against the per-email limit", async () => {
+    const { email } = await activatedUser();
+    for (let i = 0; i < 7; i++) {
+      const res = await post("/api/auth/sign-in/email", { email, password: PASSWORD });
+      expect(res.statusCode).toBe(200);
+    }
+  });
+
+  it("blocks an email for a while after five failed sign-ins", async () => {
+    const { email } = await activatedUser();
+    for (let i = 0; i < 5; i++) {
+      expect(
+        (await post("/api/auth/sign-in/email", { email, password: "wrong password entirely" })).statusCode,
+      ).toBe(401);
+    }
+    const blocked = await post("/api/auth/sign-in/email", { email, password: PASSWORD });
+    expect(blocked.statusCode).toBe(429);
+  });
+
+  it("lets the activation page be reloaded many times", async () => {
+    const { token } = await invite(t.outbox, uniqueEmail("reload"));
+    for (let i = 0; i < 25; i++) {
+      const res = await t.app.inject({
+        method: "GET",
+        url: `/api/auth/activate/${encodeURIComponent(token)}`,
+      });
+      expect(res.statusCode).toBe(200);
+    }
+    expect((await post("/api/auth/activate", { token, password: PASSWORD })).statusCode).toBe(200);
+  });
+});

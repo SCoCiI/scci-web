@@ -53,8 +53,13 @@ export const activateRoutes: FastifyPluginAsync<Deps> = async (
     return usable ? invitation : null;
   };
 
+  // Checking a link is cheap and tokens cannot be guessed (32 random bytes), so page loads get a
+  // generous limit of their own; submitting is limited more tightly.
   app.addHook("onRequest", async (request, reply) => {
-    const wait = limiter.hit(`activate:ip:${request.ip}`, 10, 900);
+    const wait =
+      request.method === "POST"
+        ? limiter.hit(`activate:submit:${request.ip}`, 20, 900)
+        : limiter.hit(`activate:check:${request.ip}`, 60, 900);
     if (wait)
       return reply
         .code(429)
