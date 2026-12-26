@@ -83,6 +83,28 @@
   .prose-scci a {
     @apply text-brand-700 underline underline-offset-2 hover:text-brand-900;
   }
+  .prose-scci ol {
+    @apply mt-4 list-decimal space-y-2 ps-6;
+  }
+  .prose-scci ol > li {
+    @apply ps-1;
+  }
+  .prose-scci ol > li::before {
+    @apply hidden;
+  }
+  .prose-scci blockquote {
+    @apply mt-6 border-s-4 border-brand-100 ps-4 text-neutral-600;
+  }
+  /* Event bodies (SPEC-0004 §5): headings read as headings, not section labels. */
+  .prose-event h2 {
+    @apply mt-8 mb-0 block text-xl font-bold tracking-normal text-brand-900 normal-case after:hidden;
+  }
+  .prose-event h3 {
+    @apply mt-6 text-lg font-semibold text-brand-900;
+  }
+  .prose-event > p:first-of-type {
+    @apply mt-4;
+  }
   .prose-scci .declaration-box {
     @apply mt-10 rounded-xl border-s-4 border-green bg-brand-50 px-5 py-1 text-[15px];
   }
@@ -121,4 +143,28 @@
   --font-serif:
     "Noto Serif SC", "Noto Serif TC", "Songti SC", "Songti TC", "STSong", "SimSun", "PMingLiU", Georgia,
     "Times New Roman", serif;
+}
+
+/* Back-office toast (components/admin/toast.tsx). */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Back-office date picker (components/admin/date-time-field.tsx). */
+.rdp-root.rdp-scci {
+  --rdp-accent-color: var(--color-brand-700);
+  --rdp-accent-background-color: var(--color-brand-50);
+  --rdp-today-color: var(--color-brand-500);
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+  font-size: 14px;
 }

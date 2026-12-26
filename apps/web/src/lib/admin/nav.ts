@@ -1,5 +1,5 @@
 import type { Permission } from "@scci/shared";
-import { LayoutDashboard, ScrollText, Users, type LucideIcon } from "lucide-react";
+import { CalendarDays, LayoutDashboard, ScrollText, Users, type LucideIcon } from "lucide-react";
 
 /**
  * Back-office menu (PRD-0004 §12). Entries without a permission are shown to every signed-in
@@ -9,13 +9,14 @@ import { LayoutDashboard, ScrollText, Users, type LucideIcon } from "lucide-reac
 export interface AdminNavItem {
   href: string;
   /** Key under "nav" in messages/admin/*.json */
-  label: "dashboard" | "users" | "auditLogs";
+  label: "dashboard" | "events" | "users" | "auditLogs";
   icon: LucideIcon;
   permission?: Permission;
 }
 
 export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/", label: "dashboard", icon: LayoutDashboard },
+  { href: "/events", label: "events", icon: CalendarDays, permission: "event:manage" },
   { href: "/users", label: "users", icon: Users, permission: "user:invite" },
   { href: "/audit-logs", label: "auditLogs", icon: ScrollText, permission: "audit:read" },
 ];

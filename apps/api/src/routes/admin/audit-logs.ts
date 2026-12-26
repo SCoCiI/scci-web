@@ -39,6 +39,11 @@ export const auditRoutes: FastifyPluginAsync<{ db: Db; auth: Auth }> = async (ap
         select: { id: true, name: true, email: true },
       });
       const byId = new Map(users.map((u) => [u.id, u]));
+      const eventIds = page.filter((r) => r.targetType === "event" && r.targetId).map((r) => r.targetId!);
+      const events = eventIds.length
+        ? await db.event.findMany({ where: { id: { in: eventIds } }, select: { id: true, slug: true } })
+        : [];
+      const eventSlug = new Map(events.map((e) => [e.id, e.slug]));
       return {
         items: page.map((r) => ({
           id: r.id,
@@ -54,9 +59,11 @@ export const auditRoutes: FastifyPluginAsync<{ db: Db; auth: Auth }> = async (ap
                   name: byId.get(r.targetId)?.name ?? null,
                   email: byId.get(r.targetId)?.email ?? null,
                 }
-              : r.targetType
-                ? { type: r.targetType, id: r.targetId }
-                : null,
+              : r.targetType === "event" && r.targetId
+                ? { type: "event", id: r.targetId, name: eventSlug.get(r.targetId) ?? null }
+                : r.targetType
+                  ? { type: r.targetType, id: r.targetId }
+                  : null,
           changedFields: (r.changedFields as string[] | null) ?? [],
           ip: r.ip,
         })),

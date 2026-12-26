@@ -4,6 +4,7 @@ import {
   effectiveEndsAt,
   eventSlug,
   eventVersionSchema,
+  EVENT_LIMITS,
   eventVisibilitySchema,
   hasPermission,
   listEventsQuery,
@@ -161,7 +162,7 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, re
   }
 
   /** Path and body checks shared by create and save. Sends the error and returns null on failure. */
-  function prepare(reply: FastifyReply, input: EventFieldsInput, current?: Event) {
+  function prepare(reply: FastifyReply, input: EventFieldsInput, current?: Event, generated = false) {
     let slug: string;
     if (current?.publishedAt) {
       slug = current.slug; // locked once published (SPEC-0004 §4.4)
@@ -177,7 +178,7 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, re
         void sendError(reply, 400, "INVALID_SLUG");
         return null;
       }
-      if (RESERVED_EVENT_SLUGS.includes(built)) {
+      if (!generated && RESERVED_EVENT_SLUGS.includes(built)) {
         void sendError(reply, 409, "SLUG_TAKEN");
         return null;
       }
@@ -344,11 +345,29 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, re
 
   // ── Writing ──────────────────────────────────────────────────────────────────────
 
+  /**
+   * A generated path may already be in use (same date and title): add -2, -3 … rather than
+   * blocking the author. A path the author typed is never changed.
+   */
+  async function freeSlug(slug: string): Promise<string> {
+    const taken = async (s: string) =>
+      RESERVED_EVENT_SLUGS.includes(s) || (await db.event.count({ where: { slug: s } })) > 0;
+    if (!(await taken(slug))) return slug;
+    for (let n = 2; n < 100; n++) {
+      const suffix = `-${n}`;
+      const candidate = `${slug.slice(0, EVENT_LIMITS.slug - suffix.length).replace(/-+$/, "")}${suffix}`;
+      if (!(await taken(candidate))) return candidate;
+    }
+    return slug;
+  }
+
   app.post("/api/admin/events", async (request, reply) => {
     const input = parse(reply, createEventSchema, request.body);
     if (!input) return;
-    const fields = prepare(reply, input);
+    const generated = !input.slug;
+    const fields = prepare(reply, input, undefined, generated);
     if (!fields) return;
+    if (generated) fields.slug = await freeSlug(fields.slug);
     const id = newId();
     const actor = actorOf(request);
     try {

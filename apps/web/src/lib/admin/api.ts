@@ -1,7 +1,15 @@
 /** Browser-side calls to the back-office API (same origin, cookies included). */
 
 export type ApiResult<T> =
-  { ok: true; data: T } | { ok: false; status: number; code: string; retryAfter?: number };
+  | { ok: true; data: T }
+  | {
+      ok: false;
+      status: number;
+      code: string;
+      retryAfter?: number;
+      /** The error object as sent by our API, e.g. { code, fields } for INCOMPLETE. */
+      error?: Record<string, unknown>;
+    };
 
 export async function postJson<T = unknown>(
   path: string,
@@ -32,12 +40,13 @@ export async function postJson<T = unknown>(
     status: res.status,
     code: res.status === 429 ? "RATE_LIMITED" : (error.code ?? "generic"),
     retryAfter,
+    error: error as Record<string, unknown>,
   };
 }
 
-/** PATCH / DELETE with the same error handling as postJson. */
+/** PUT / PATCH / DELETE with the same error handling as postJson. */
 export async function sendJson<T = unknown>(
-  method: "PATCH" | "DELETE",
+  method: "PUT" | "PATCH" | "DELETE",
   path: string,
   body?: unknown,
 ): Promise<ApiResult<T>> {
@@ -55,6 +64,7 @@ export async function sendJson<T = unknown>(
       ok: false,
       status: res.status,
       code: res.status === 429 ? "RATE_LIMITED" : (error.code ?? "generic"),
+      error: error as Record<string, unknown>,
     };
   } catch {
     return { ok: false, status: 0, code: "generic" };
@@ -95,6 +105,13 @@ export const KNOWN_ERRORS = new Set([
   "NOT_ACTIVE",
   "FORBIDDEN",
   "VALIDATION_FAILED",
+  "SLUG_TAKEN",
+  "INVALID_SLUG",
+  "INVALID_BODY",
+  "INCOMPLETE",
+  "EVENT_CONFLICT",
+  "INVALID_STATE",
+  "NOT_FOUND",
 ]);
 
 export const errorKey = (code: string) => (KNOWN_ERRORS.has(code) ? code : "generic");

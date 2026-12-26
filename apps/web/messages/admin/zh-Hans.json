@@ -27,7 +27,9 @@
     "dashboard": "仪表盘",
     "users": "用户管理",
     "auditLogs": "操作日志",
-    "settings": "用户设置"
+    "settings": "用户设置",
+    "events": "未来活动",
+    "pendingCount": "{count} 个活动待审核"
   },
   "roles": {
     "volunteer": "志愿者",
@@ -111,7 +113,14 @@
     "NOT_PENDING": "该账号已经激活。",
     "NOT_ACTIVE": "只有正常状态的账号才能修改角色。",
     "FORBIDDEN": "你没有权限执行此操作。",
-    "VALIDATION_FAILED": "请检查填写的内容后重试。"
+    "VALIDATION_FAILED": "请检查填写的内容后重试。",
+    "SLUG_TAKEN": "该网址路径已被使用，请换一个。",
+    "INVALID_SLUG": "网址路径只能使用小写英文字母、数字和连字符。",
+    "INVALID_BODY": "正文包含不支持的格式。",
+    "INCOMPLETE": "还有必填项没有填写。",
+    "EVENT_CONFLICT": "该活动已被他人修改。",
+    "INVALID_STATE": "活动状态已变化，请刷新后重试。",
+    "NOT_FOUND": "找不到该内容。"
   },
   "status": {
     "pending": "待激活",
@@ -189,8 +198,21 @@
       "user_role_changed": "修改角色",
       "user_settings_changed": "修改设置",
       "user_anonymized": "匿名化账号",
-      "audit_purged": "清理过期日志"
-    }
+      "audit_purged": "清理过期日志",
+      "event_created": "新建活动",
+      "event_updated": "修改活动",
+      "event_submitted": "提交审核",
+      "event_withdrawn": "撤回审核",
+      "event_rejected": "退回草稿",
+      "event_published": "发布活动",
+      "event_unpublished": "下线活动",
+      "event_republished": "重新发布",
+      "event_deleted": "删除草稿",
+      "event_poster_changed": "更换海报",
+      "event_poster_removed": "删除海报",
+      "event_visibility_changed": "修改过往活动展示"
+    },
+    "deletedEvent": "已删除的活动"
   },
   "settings": {
     "title": "用户设置",
@@ -219,5 +241,169 @@
     "working": "正在确认…",
     "done": "邮箱已修改，请用新邮箱重新登录。",
     "invalid": "确认链接无效或已过期。"
+  },
+  "places": {
+    "dublin": "都柏林",
+    "cork": "科克",
+    "limerick": "利默里克",
+    "galway": "戈尔韦",
+    "waterford": "沃特福德",
+    "kilkenny": "基尔肯尼",
+    "drogheda": "德罗赫达",
+    "dundalk": "邓多克",
+    "athlone": "阿斯隆",
+    "sligo": "斯莱戈",
+    "swords": "索兹",
+    "bray": "布瑞",
+    "maynooth": "梅努斯",
+    "other": "其他",
+    "online": "线上"
+  },
+  "events": {
+    "title": "未来活动",
+    "new": "新建活动",
+    "create": "创建草稿",
+    "untitled": "未命名活动",
+    "backToList": "所有活动",
+    "preview": "预览",
+    "previewWidth": "预览宽度",
+    "desktop": "桌面",
+    "mobile": "手机",
+    "reload": "重新加载",
+    "readOnly": "你只能查看这个活动：发布后的活动只有管理员可以修改。",
+    "saving": "保存中…",
+    "unsaved": "有未保存的修改",
+    "savedAt": "已保存 · {time}",
+    "irishTime": "爱尔兰时间",
+    "timeWithZone": "{time}（爱尔兰时间）",
+    "chooseCity": "请选择",
+    "complete": "已填完",
+    "missingCount": "缺 {count} 项",
+    "addLanguage": "添加语言",
+    "removeLanguage": "移除该语言",
+    "requiredLanguage": "必填语言：标题、地点、简介不能为空。",
+    "optionalLanguage": "可选语言：如果添加，标题、地点、简介不能为空。",
+    "compare": "对照",
+    "compareWith": "对照语言",
+    "showInPast": "在过往活动中展示",
+    "hiddenFromPast": "不在过往活动中展示",
+    "lastEdited": "{name} 修改于 {time}",
+    "sections": {
+      "shared": "基本信息（所有语言共用）"
+    },
+    "fields": {
+      "startsAt": "开始时间",
+      "endsAt": "结束时间（可选）",
+      "city": "城市",
+      "address": "地址（可选）",
+      "mapUrl": "地图链接（可选）",
+      "registrationUrl": "报名或详情链接（可选）",
+      "slug": "网址路径",
+      "title": "标题",
+      "place": "地点",
+      "summary": "简介",
+      "body": "正文（可选）",
+      "titleEn": "英文标题",
+      "titleZh": "简体中文标题"
+    },
+    "hints": {
+      "address": "不翻译。为安全起见可以留空，稍后再公开。",
+      "registrationUrl": "本网站不收集报名信息，可以填写 Eventbrite、Instagram 等外部链接。",
+      "slug": "网址：{url}。发布后不能再修改。",
+      "slugLocked": "活动已发布，网址路径不能再修改。",
+      "place": "例如「GPO（邮政总局）门前」「线上（Zoom）」「具体地点将另行通知」。",
+      "summary": "显示在活动列表的卡片上。",
+      "body": "可使用小标题、加粗、斜体、链接、列表和引用。",
+      "showInPast": "关闭后，该活动不出现在过往活动列表中，详情页也无法访问。",
+      "titleEn": "用于生成网址路径，之后可以修改。"
+    },
+    "actions": {
+      "saveDraft": "保存草稿",
+      "save": "保存",
+      "submit": "提交审核",
+      "publish": "发布",
+      "reject": "退回草稿",
+      "withdraw": "撤回为草稿",
+      "unpublish": "下线",
+      "republish": "重新发布",
+      "delete": "删除草稿"
+    },
+    "confirm": {
+      "reject": "把这个活动退回为草稿？请另行告知撰写者需要修改的地方。",
+      "unpublish": "下线后，公众将无法看到这个活动。确定下线？",
+      "delete": "删除这个草稿？删除后无法恢复。",
+      "removeLanguage": "移除{language}版本？该语言的内容将在保存后删除。"
+    },
+    "errors": {
+      "startsAt": "请填写有效的开始时间。",
+      "incomplete": "还有必填项没有填写，已在对应的语言标签上标出。",
+      "invalidBody": "{language}正文第 {line} 行包含不支持的格式。",
+      "conflict": "该活动已被他人修改。请重新加载后再编辑（你未保存的内容仍在页面上，可以先复制）。"
+    },
+    "status": {
+      "draft": "草稿",
+      "pending": "待审核",
+      "published": "已发布",
+      "unpublished": "已下线",
+      "ended": "已结束"
+    },
+    "tabs": {
+      "label": "活动状态",
+      "upcoming": "即将举行",
+      "pending": "待审核",
+      "draft": "草稿",
+      "unpublished": "已下线",
+      "ended": "已结束"
+    },
+    "empty": {
+      "upcoming": "目前没有已发布的未来活动。",
+      "pending": "没有待审核的活动。",
+      "draft": "没有草稿。",
+      "unpublished": "没有已下线的活动。",
+      "ended": "还没有已结束的活动。"
+    },
+    "editor": {
+      "toolbar": "格式",
+      "h2": "小标题",
+      "h3": "小标题（二级）",
+      "bold": "加粗",
+      "italic": "斜体",
+      "link": "链接",
+      "bullet": "项目列表",
+      "ordered": "编号列表",
+      "quote": "引用",
+      "undo": "撤销",
+      "redo": "重做",
+      "linkTitle": "插入链接",
+      "linkUrl": "链接地址",
+      "linkInvalid": "请输入以 https:// 或 mailto: 开头的地址。",
+      "linkRemove": "移除链接",
+      "linkApply": "确定"
+    },
+    "public": {
+      "register": "报名或了解详情",
+      "addToCalendar": "加入日历",
+      "map": "在地图中查看"
+    },
+    "toast": {
+      "saved": "已保存",
+      "submit": "已提交审核，管理员审核后即可发布",
+      "withdraw": "已撤回为草稿",
+      "reject": "已退回为草稿",
+      "publish": "已发布，公众现在可以看到这个活动",
+      "unpublish": "已下线，公众不再能看到这个活动",
+      "republish": "已重新发布",
+      "shown": "已在过往活动中展示",
+      "hidden": "已从过往活动中隐藏",
+      "deleted": "草稿已删除"
+    }
+  },
+  "dateTime": {
+    "choose": "选择日期和时间",
+    "time": "时间",
+    "hour": "小时",
+    "minute": "分钟",
+    "done": "完成",
+    "clear": "清除"
   }
 }
