@@ -11,6 +11,7 @@ export type Role = (typeof ROLES)[number];
 
 export const PERMISSIONS = [
   "event:manage",
+  "event:publish",
   "incident:read",
   "incident:write",
   "incident:delete",
@@ -34,6 +35,7 @@ const VOLUNTEER: readonly Permission[] = [
 
 const ADMIN: readonly Permission[] = [
   ...VOLUNTEER,
+  "event:publish",
   "incident:delete",
   "user:invite",
   "user:disable",

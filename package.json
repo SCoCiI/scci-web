@@ -16,6 +16,7 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "gen:event-slugs": "node scripts/gen-event-slugs.mjs",
     "test": "vitest run",
     "e2e": "pnpm --filter @scci/web e2e",
     "db:up": "docker compose -f docker-compose.dev.yml up -d --wait",

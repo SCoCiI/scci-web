@@ -18,15 +18,16 @@
     "@aws-sdk/client-sesv2": "^3.1197.0",
     "@prisma/adapter-mariadb": "7.10.1",
     "@prisma/client": "7.10.1",
+    "@scci/shared": "workspace:*",
     "better-auth": "1.7.32",
     "fastify": "5.12.10",
     "fastify-type-provider-zod": "7.0.0",
     "mariadb": "3.5.4",
+    "mdast-util-from-markdown": "^2.1.0",
     "nodemailer": "^11.2.1",
     "prisma": "7.10.1",
     "uuid": "14.0.3",
-    "zod": "4.6.7",
-    "@scci/shared": "workspace:*"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
