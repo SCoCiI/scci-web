@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
   // Self-contained server bundle for the production image (SPEC-0002 §3).
   output: "standalone",
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
+  // Fixed at build time (SPEC-0002 §3): pages rendered later, at request time or when a cached
+  // page is regenerated, must still show the test-site banner. The runtime container does not
+  // have the build argument.
+  env: { SCCI_SITE_ENV: process.env.SCCI_SITE_ENV ?? "" },
 };
 
 export default withNextIntl(withMDX(nextConfig));
