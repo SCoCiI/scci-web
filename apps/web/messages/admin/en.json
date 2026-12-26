@@ -27,7 +27,9 @@
     "dashboard": "Dashboard",
     "users": "Users",
     "auditLogs": "Audit log",
-    "settings": "Settings"
+    "settings": "Settings",
+    "events": "Upcoming events",
+    "pendingCount": "{count} events waiting for review"
   },
   "roles": {
     "volunteer": "Volunteer",
@@ -111,7 +113,14 @@
     "NOT_PENDING": "This account is already activated.",
     "NOT_ACTIVE": "Only active accounts can change role.",
     "FORBIDDEN": "You don't have permission to do this.",
-    "VALIDATION_FAILED": "Please check the fields and try again."
+    "VALIDATION_FAILED": "Please check the fields and try again.",
+    "SLUG_TAKEN": "This URL path is already in use. Please choose another.",
+    "INVALID_SLUG": "URL paths may only contain lowercase letters, digits and hyphens.",
+    "INVALID_BODY": "The body contains unsupported formatting.",
+    "INCOMPLETE": "Some required fields are empty.",
+    "EVENT_CONFLICT": "Someone else has changed this event.",
+    "INVALID_STATE": "The event's status has changed. Refresh and try again.",
+    "NOT_FOUND": "Not found."
   },
   "status": {
     "pending": "Pending",
@@ -189,8 +198,21 @@
       "user_role_changed": "Role changed",
       "user_settings_changed": "Settings changed",
       "user_anonymized": "Account anonymised",
-      "audit_purged": "Old records deleted"
-    }
+      "audit_purged": "Old records deleted",
+      "event_created": "Created event",
+      "event_updated": "Edited event",
+      "event_submitted": "Submitted for review",
+      "event_withdrawn": "Withdrew submission",
+      "event_rejected": "Sent back to draft",
+      "event_published": "Published event",
+      "event_unpublished": "Unpublished event",
+      "event_republished": "Republished event",
+      "event_deleted": "Deleted draft",
+      "event_poster_changed": "Changed poster",
+      "event_poster_removed": "Removed poster",
+      "event_visibility_changed": "Changed past-events visibility"
+    },
+    "deletedEvent": "deleted event"
   },
   "settings": {
     "title": "Settings",
@@ -219,5 +241,149 @@
     "working": "Confirming…",
     "done": "Your email has been changed. Please sign in with the new address.",
     "invalid": "This confirmation link is invalid or has expired."
+  },
+  "places": {
+    "dublin": "Dublin",
+    "cork": "Cork",
+    "limerick": "Limerick",
+    "galway": "Galway",
+    "waterford": "Waterford",
+    "kilkenny": "Kilkenny",
+    "drogheda": "Drogheda",
+    "dundalk": "Dundalk",
+    "athlone": "Athlone",
+    "sligo": "Sligo",
+    "swords": "Swords",
+    "bray": "Bray",
+    "maynooth": "Maynooth",
+    "other": "Other",
+    "online": "Online"
+  },
+  "events": {
+    "title": "Upcoming events",
+    "new": "New event",
+    "create": "Create draft",
+    "untitled": "Untitled event",
+    "backToList": "All events",
+    "preview": "Preview",
+    "previewWidth": "Preview width",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "reload": "Reload",
+    "readOnly": "You can only view this event: once published, only admins can change it.",
+    "saving": "Saving…",
+    "unsaved": "Unsaved changes",
+    "savedAt": "Saved · {time}",
+    "irishTime": "Irish time",
+    "timeWithZone": "{time} (Irish time)",
+    "chooseCity": "Choose…",
+    "complete": "Complete",
+    "missingCount": "{count} missing",
+    "addLanguage": "Add language",
+    "removeLanguage": "Remove this language",
+    "requiredLanguage": "Required language: title, place and summary must be filled in.",
+    "optionalLanguage": "Optional language: if added, title, place and summary must be filled in.",
+    "compare": "Compare",
+    "compareWith": "Compare with",
+    "showInPast": "Show in past events",
+    "hiddenFromPast": "Hidden from past events",
+    "lastEdited": "Edited by {name}, {time}",
+    "sections": {
+      "shared": "Details (shared by all languages)"
+    },
+    "fields": {
+      "startsAt": "Starts",
+      "endsAt": "Ends (optional)",
+      "city": "City",
+      "address": "Address (optional)",
+      "mapUrl": "Map link (optional)",
+      "registrationUrl": "Registration or details link (optional)",
+      "slug": "URL path",
+      "title": "Title",
+      "place": "Place",
+      "summary": "Summary",
+      "body": "Body (optional)",
+      "titleEn": "English title",
+      "titleZh": "Simplified Chinese title"
+    },
+    "hints": {
+      "address": "Not translated. You can leave it empty for safety and add it later.",
+      "registrationUrl": "This site does not collect registrations; link to Eventbrite, Instagram or similar.",
+      "slug": "Address: {url}. It cannot be changed after publishing.",
+      "slugLocked": "The event has been published; its URL path can no longer change.",
+      "place": "For example \"Outside the GPO\", \"Online (Zoom)\" or \"Venue to be announced\".",
+      "summary": "Shown on the card in the events list.",
+      "body": "You can use subheadings, bold, italics, links, lists and quotes.",
+      "showInPast": "When off, the event is not listed in past events and its page is not available.",
+      "titleEn": "Used for the URL path; you can change it later."
+    },
+    "actions": {
+      "saveDraft": "Save draft",
+      "save": "Save",
+      "submit": "Submit for review",
+      "publish": "Publish",
+      "reject": "Send back to draft",
+      "withdraw": "Withdraw to draft",
+      "unpublish": "Unpublish",
+      "republish": "Republish",
+      "delete": "Delete draft"
+    },
+    "confirm": {
+      "reject": "Send this event back to draft? Let the author know what needs changing.",
+      "unpublish": "The public will no longer see this event. Unpublish it?",
+      "delete": "Delete this draft? This cannot be undone.",
+      "removeLanguage": "Remove the {language} version? Its text is deleted when you save."
+    },
+    "errors": {
+      "startsAt": "Please enter a valid start time.",
+      "incomplete": "Some required fields are empty; they are marked on the language tabs.",
+      "invalidBody": "Line {line} of the {language} body contains unsupported formatting.",
+      "conflict": "Someone else has changed this event. Reload before editing again (your unsaved text is still on the page if you want to copy it)."
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "In review",
+      "published": "Published",
+      "unpublished": "Unpublished",
+      "ended": "Ended"
+    },
+    "tabs": {
+      "label": "Event status",
+      "upcoming": "Upcoming",
+      "pending": "In review",
+      "draft": "Drafts",
+      "unpublished": "Unpublished",
+      "ended": "Ended"
+    },
+    "empty": {
+      "upcoming": "No published upcoming events.",
+      "pending": "Nothing waiting for review.",
+      "draft": "No drafts.",
+      "unpublished": "No unpublished events.",
+      "ended": "No events have ended yet."
+    },
+    "editor": {
+      "toolbar": "Formatting",
+      "h2": "Subheading",
+      "h3": "Minor subheading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "link": "Link",
+      "bullet": "Bulleted list",
+      "ordered": "Numbered list",
+      "quote": "Quote",
+      "undo": "Undo",
+      "redo": "Redo",
+      "linkTitle": "Insert link",
+      "linkUrl": "Link address",
+      "linkInvalid": "Enter an address starting with https:// or mailto:.",
+      "linkRemove": "Remove link",
+      "linkApply": "Apply"
+    },
+    "public": {
+      "register": "Register or find out more",
+      "addToCalendar": "Add to calendar",
+      "map": "View on map"
+    }
   }
 }

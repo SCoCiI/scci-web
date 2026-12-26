@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { errorKey, getJson } from "@/lib/admin/api";
@@ -20,7 +21,7 @@ interface Entry {
 }
 
 /** Filter groups: prefix of the stored action identifiers. */
-const ACTION_FILTERS = ["auth.login", "auth.otp", "auth.logout", "auth.password", "user."] as const;
+const ACTION_FILTERS = ["auth.login", "auth.otp", "auth.logout", "auth.password", "user.", "event."] as const;
 
 export function AuditPage() {
   const t = useTranslations();
@@ -73,6 +74,7 @@ export function AuditPage() {
     "auth.logout": actionLabel("auth.logout"),
     "auth.password": t("settings.password"),
     "user.": t("nav.users"),
+    "event.": t("nav.events"),
   };
 
   return (
@@ -131,6 +133,21 @@ export function AuditPage() {
                       <>
                         <span className="mx-1.5 text-neutral-400">→</span>
                         <span className="break-all">{e.target.name ?? e.target.email}</span>
+                      </>
+                    )}
+                    {e.target?.type === "event" && (
+                      <>
+                        <span className="mx-1.5 text-neutral-400">→</span>
+                        {e.target.name ? (
+                          <Link
+                            href={`/events/${e.target.id}`}
+                            className="break-all text-brand-700 hover:underline"
+                          >
+                            {e.target.name}
+                          </Link>
+                        ) : (
+                          <span className="text-neutral-500">{t("audit.deletedEvent")}</span>
+                        )}
                       </>
                     )}
                   </p>

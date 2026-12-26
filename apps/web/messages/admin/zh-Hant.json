@@ -27,7 +27,9 @@
     "dashboard": "儀表板",
     "users": "使用者管理",
     "auditLogs": "操作紀錄",
-    "settings": "使用者設定"
+    "settings": "使用者設定",
+    "events": "未來活動",
+    "pendingCount": "{count} 個活動待審核"
   },
   "roles": {
     "volunteer": "志工",
@@ -111,7 +113,14 @@
     "NOT_PENDING": "該帳號已經啟用。",
     "NOT_ACTIVE": "只有正常狀態的帳號才能修改角色。",
     "FORBIDDEN": "你沒有權限執行此操作。",
-    "VALIDATION_FAILED": "請檢查填寫的內容後重試。"
+    "VALIDATION_FAILED": "請檢查填寫的內容後重試。",
+    "SLUG_TAKEN": "此網址路徑已被使用，請換一個。",
+    "INVALID_SLUG": "網址路徑只能使用小寫英文字母、數字和連字號。",
+    "INVALID_BODY": "內文包含不支援的格式。",
+    "INCOMPLETE": "還有必填欄位沒有填寫。",
+    "EVENT_CONFLICT": "此活動已被他人修改。",
+    "INVALID_STATE": "活動狀態已變更，請重新整理後再試。",
+    "NOT_FOUND": "找不到此內容。"
   },
   "status": {
     "pending": "待啟用",
@@ -189,8 +198,21 @@
       "user_role_changed": "修改角色",
       "user_settings_changed": "修改設定",
       "user_anonymized": "匿名化帳號",
-      "audit_purged": "清理過期紀錄"
-    }
+      "audit_purged": "清理過期紀錄",
+      "event_created": "新增活動",
+      "event_updated": "修改活動",
+      "event_submitted": "送出審核",
+      "event_withdrawn": "撤回審核",
+      "event_rejected": "退回草稿",
+      "event_published": "發布活動",
+      "event_unpublished": "下架活動",
+      "event_republished": "重新發布",
+      "event_deleted": "刪除草稿",
+      "event_poster_changed": "更換海報",
+      "event_poster_removed": "刪除海報",
+      "event_visibility_changed": "修改過往活動顯示"
+    },
+    "deletedEvent": "已刪除的活動"
   },
   "settings": {
     "title": "使用者設定",
@@ -219,5 +241,149 @@
     "working": "正在確認…",
     "done": "電子郵件已修改，請用新電子郵件重新登入。",
     "invalid": "確認連結無效或已過期。"
+  },
+  "places": {
+    "dublin": "都柏林",
+    "cork": "科克",
+    "limerick": "利默里克",
+    "galway": "高威",
+    "waterford": "沃特福德",
+    "kilkenny": "基爾肯尼",
+    "drogheda": "德羅赫達",
+    "dundalk": "鄧多克",
+    "athlone": "阿斯隆",
+    "sligo": "斯萊戈",
+    "swords": "索茲",
+    "bray": "布瑞",
+    "maynooth": "梅努斯",
+    "other": "其他",
+    "online": "線上"
+  },
+  "events": {
+    "title": "未來活動",
+    "new": "新增活動",
+    "create": "建立草稿",
+    "untitled": "未命名活動",
+    "backToList": "所有活動",
+    "preview": "預覽",
+    "previewWidth": "預覽寬度",
+    "desktop": "桌面",
+    "mobile": "手機",
+    "reload": "重新載入",
+    "readOnly": "你只能檢視此活動：發布後的活動只有管理員可以修改。",
+    "saving": "儲存中…",
+    "unsaved": "有未儲存的修改",
+    "savedAt": "已儲存 · {time}",
+    "irishTime": "愛爾蘭時間",
+    "timeWithZone": "{time}（愛爾蘭時間）",
+    "chooseCity": "請選擇",
+    "complete": "已填完",
+    "missingCount": "缺 {count} 項",
+    "addLanguage": "新增語言",
+    "removeLanguage": "移除此語言",
+    "requiredLanguage": "必填語言：標題、地點、簡介不能為空。",
+    "optionalLanguage": "選填語言：如果新增，標題、地點、簡介不能為空。",
+    "compare": "對照",
+    "compareWith": "對照語言",
+    "showInPast": "在過往活動中顯示",
+    "hiddenFromPast": "不在過往活動中顯示",
+    "lastEdited": "{name} 修改於 {time}",
+    "sections": {
+      "shared": "基本資訊（所有語言共用）"
+    },
+    "fields": {
+      "startsAt": "開始時間",
+      "endsAt": "結束時間（選填）",
+      "city": "城市",
+      "address": "地址（選填）",
+      "mapUrl": "地圖連結（選填）",
+      "registrationUrl": "報名或詳情連結（選填）",
+      "slug": "網址路徑",
+      "title": "標題",
+      "place": "地點",
+      "summary": "簡介",
+      "body": "內文（選填）",
+      "titleEn": "英文標題",
+      "titleZh": "簡體中文標題"
+    },
+    "hints": {
+      "address": "不翻譯。為安全起見可以留空，稍後再公開。",
+      "registrationUrl": "本網站不收集報名資料，可以填寫 Eventbrite、Instagram 等外部連結。",
+      "slug": "網址：{url}。發布後不能再修改。",
+      "slugLocked": "活動已發布，網址路徑不能再修改。",
+      "place": "例如「GPO（郵政總局）前」「線上（Zoom）」「具體地點將另行通知」。",
+      "summary": "顯示在活動列表的卡片上。",
+      "body": "可使用小標題、粗體、斜體、連結、清單和引言。",
+      "showInPast": "關閉後，此活動不會出現在過往活動列表中，詳情頁也無法瀏覽。",
+      "titleEn": "用於產生網址路徑，之後可以修改。"
+    },
+    "actions": {
+      "saveDraft": "儲存草稿",
+      "save": "儲存",
+      "submit": "送出審核",
+      "publish": "發布",
+      "reject": "退回草稿",
+      "withdraw": "撤回為草稿",
+      "unpublish": "下架",
+      "republish": "重新發布",
+      "delete": "刪除草稿"
+    },
+    "confirm": {
+      "reject": "將此活動退回為草稿？請另行告知撰寫者需要修改的地方。",
+      "unpublish": "下架後，大眾將無法看到此活動。確定下架？",
+      "delete": "刪除此草稿？刪除後無法復原。",
+      "removeLanguage": "移除{language}版本？此語言的內容將在儲存後刪除。"
+    },
+    "errors": {
+      "startsAt": "請填寫有效的開始時間。",
+      "incomplete": "還有必填欄位沒有填寫，已在對應的語言標籤上標示。",
+      "invalidBody": "{language}內文第 {line} 行包含不支援的格式。",
+      "conflict": "此活動已被他人修改。請重新載入後再編輯（你未儲存的內容仍在頁面上，可以先複製）。"
+    },
+    "status": {
+      "draft": "草稿",
+      "pending": "待審核",
+      "published": "已發布",
+      "unpublished": "已下架",
+      "ended": "已結束"
+    },
+    "tabs": {
+      "label": "活動狀態",
+      "upcoming": "即將舉行",
+      "pending": "待審核",
+      "draft": "草稿",
+      "unpublished": "已下架",
+      "ended": "已結束"
+    },
+    "empty": {
+      "upcoming": "目前沒有已發布的未來活動。",
+      "pending": "沒有待審核的活動。",
+      "draft": "沒有草稿。",
+      "unpublished": "沒有已下架的活動。",
+      "ended": "還沒有已結束的活動。"
+    },
+    "editor": {
+      "toolbar": "格式",
+      "h2": "小標題",
+      "h3": "小標題（第二層）",
+      "bold": "粗體",
+      "italic": "斜體",
+      "link": "連結",
+      "bullet": "項目清單",
+      "ordered": "編號清單",
+      "quote": "引言",
+      "undo": "復原",
+      "redo": "重做",
+      "linkTitle": "插入連結",
+      "linkUrl": "連結網址",
+      "linkInvalid": "請輸入以 https:// 或 mailto: 開頭的網址。",
+      "linkRemove": "移除連結",
+      "linkApply": "確定"
+    },
+    "public": {
+      "register": "報名或了解詳情",
+      "addToCalendar": "加入行事曆",
+      "map": "在地圖中查看"
+    }
   }
 }

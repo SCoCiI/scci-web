@@ -33,6 +33,17 @@ export const getAdminUser = cache(async (): Promise<AdminUser | null> => {
   return (await res.json()) as AdminUser;
 });
 
+/** Events waiting for review, for the menu badge (SPEC-0004 §8.1). Null when not allowed. */
+export async function getPendingEventCount(user: AdminUser): Promise<number | null> {
+  if (!user.permissions.includes("event:publish")) return null;
+  const res = await fetch(`${apiUrl()}/api/admin/events/pending-count`, {
+    headers: { cookie: (await cookies()).toString() },
+    cache: "no-store",
+  }).catch(() => null);
+  if (!res?.ok) return null;
+  return ((await res.json()) as { count: number }).count;
+}
+
 /** The back-office language for this request: the account's, or the pre-sign-in choice. */
 export async function getAdminLocale(): Promise<AdminLocale> {
   const user = await getAdminUser();

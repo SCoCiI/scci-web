@@ -15,9 +15,12 @@ import { UserMenu } from "./user-menu";
 /** Signed-in layout: menu on the side (desktop) or in a drawer (mobile) (PRD-0004 §12). */
 export function AdminShell({
   user,
+  badges,
   children,
 }: {
   user: { name: string; role: Role; permissions: Permission[] };
+  /** Counts shown next to menu entries, keyed by href (e.g. events waiting for review). */
+  badges?: Record<string, number>;
   children: ReactNode;
 }) {
   const t = useTranslations();
@@ -43,6 +46,12 @@ export function AdminShell({
               >
                 <Icon className="size-5" aria-hidden />
                 {t(`nav.${label}`)}
+                {badges?.[href] ? (
+                  <span className="ms-auto rounded-full bg-amber-100 px-2 text-xs font-semibold text-amber-900">
+                    <span className="sr-only">{t("nav.pendingCount", { count: badges[href] })}</span>
+                    <span aria-hidden>{badges[href]}</span>
+                  </span>
+                ) : null}
               </Link>
             </li>
           );
