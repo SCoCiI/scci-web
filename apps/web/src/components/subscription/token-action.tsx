@@ -1,15 +1,20 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
 /**
  * A page that acts on a token from an email only after a click (confirm or unsubscribe), since mail
  * scanners open links on their own (PRD-0007 §3, SPEC-0006 §7).
+ *
+ * The token is read from the URL in the browser, not on the server: the page around it is
+ * statically generated (it only depends on the feature flag), and reading URL parameters while
+ * regenerating a static page fails in production (DYNAMIC_SERVER_USAGE).
  */
 export function TokenAction({
   endpoint,
-  token,
+  param,
   button,
   busyLabel,
   done,
@@ -17,13 +22,15 @@ export function TokenAction({
   error,
 }: {
   endpoint: string;
-  token: string;
+  /** Name of the URL parameter holding the token. */
+  param: string;
   button: string;
   busyLabel: string;
   done: ReactNode;
   invalid: ReactNode;
   error: string;
 }) {
+  const token = useSearchParams().get(param) ?? "";
   const [state, setState] = useState<"idle" | "busy" | "done" | "invalid" | "error">(
     token ? "idle" : "invalid",
   );

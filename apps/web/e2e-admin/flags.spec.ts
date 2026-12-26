@@ -13,6 +13,11 @@ test("a super admin switches a flag and creates a preview link", async ({ page }
   const email = await activatedVolunteer(page, "开关管理员");
   script("set-super-admin", "grant", email);
   await signIn(page, email);
+  // Start from "off" whatever an earlier test left behind.
+  await page.request.put("/api/admin/flags/subscription", {
+    data: { state: "off" },
+    headers: { origin: new URL(page.url()).origin },
+  });
   await page.goto("/flags");
 
   const group = page.getByRole("radiogroup", { name: "邮件订阅" });
@@ -42,6 +47,11 @@ test("preview mode: testers see limited features until previews are revoked", as
   const email = await activatedVolunteer(page, "预览管理员");
   script("set-super-admin", "grant", email);
   await signIn(page, email);
+  // Start from "off" whatever an earlier test left behind.
+  await page.request.put("/api/admin/flags/subscription", {
+    data: { state: "off" },
+    headers: { origin: new URL(page.url()).origin },
+  });
   await page.goto("/flags");
   const group = page.getByRole("radiogroup", { name: "邮件订阅" });
   await group.getByRole("radio", { name: "有限开启" }).click();
