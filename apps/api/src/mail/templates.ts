@@ -157,14 +157,14 @@ export const templates = {
       "zh-Hans": {
         subject: "确认你的新邮箱",
         title: "确认新邮箱",
-        lines: ["有人请求把你的 SCCI 内部系统账号邮箱改为这个地址。点击下面的按钮确认："],
+        lines: ["我们收到请求，你的 SCCI 内部系统账号邮箱将改为这个地址。点击下面的按钮确认："],
         action: { url: p.url, label: "确认新邮箱" },
         after: ["链接 24 小时内有效；不确认则不会更改。"],
       },
       "zh-Hant": {
         subject: "確認你的新電子郵件",
         title: "確認新電子郵件",
-        lines: ["有人請求把你的 SCCI 內部系統帳號電子郵件改為這個地址。點擊下面的按鈕確認："],
+        lines: ["我們收到請求，你的 SCCI 內部系統帳號電子郵件將改為這個地址。點擊下面的按鈕確認："],
         action: { url: p.url, label: "確認新電子郵件" },
         after: ["連結 24 小時內有效；不確認則不會變更。"],
       },
@@ -172,7 +172,7 @@ export const templates = {
         subject: "Confirm your new email address",
         title: "Confirm your new email",
         lines: [
-          "Someone asked to change the email of your SCCI internal system account to this address. Use the button below to confirm:",
+          "We received a request to change the email of your SCCI internal system account to this address. Use the button below to confirm:",
         ],
         action: { url: p.url, label: "Confirm new email" },
         after: ["The link is valid for 24 hours. Nothing changes until you confirm."],
