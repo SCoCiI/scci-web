@@ -2,6 +2,10 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { ADMIN_LOCALE_HEADER, pickAdminLocale } from "./lib/admin/locale";
 import { routing } from "./i18n/routing";
+import { PREVIEW_BUILD_COOKIE, PREVIEW_COOKIE } from "@scci/shared";
+
+/** Build of this deployment, inlined by next.config.ts (SPEC-0005 §6.3). */
+const BUILD_ID = process.env.SCCI_BUILD_ID || "dev";
 
 // Redirects `/` and un-prefixed paths to a locale chosen from Accept-Language.
 const publicSite = createMiddleware(routing);
@@ -43,6 +47,21 @@ export default function proxy(request: NextRequest) {
   }
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return notFound(request);
+
+  // Feature-flag preview (ADR-0008 §5, SPEC-0005 §6.3): the routes themselves have no locale.
+  if (pathname === "/preview" || pathname.startsWith("/preview/")) return NextResponse.next();
+  // A tester whose Draft Mode lapsed (browser closed, or a new deploy) is sent to renew it.
+  // Only presence is checked here; /preview/renew verifies the token.
+  if (
+    request.cookies.has(PREVIEW_COOKIE) &&
+    (!request.cookies.has("__prerender_bypass") ||
+      request.cookies.get(PREVIEW_BUILD_COOKIE)?.value !== BUILD_ID)
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/preview/renew";
+    url.search = `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
+    return NextResponse.redirect(url);
+  }
   return publicSite(request);
 }
 

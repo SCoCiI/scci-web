@@ -119,5 +119,15 @@
     "map": "Tingnan sa mapa",
     "timeWithZone": "{time} (oras sa Ireland)",
     "fallback": "Wala pang bersyon ng kaganapang ito sa iyong wika; ang bersyong Ingles ang ipinapakita."
+  },
+  "preview": {
+    "banner": "Preview mode: makikita mo ang mga feature na hindi pa pampubliko.",
+    "revoked": "Natapos na ang preview na ito.",
+    "exit": "Umalis sa preview"
+  },
+  "previewExpired": {
+    "title": "Hindi na valid ang preview link",
+    "body": "Nag-expire na o binawi ang preview link na ito. Humingi ng bagong link sa nagpadala nito.",
+    "home": "Pumunta sa home page"
   }
 }

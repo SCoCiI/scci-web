@@ -119,5 +119,15 @@
     "map": "View on map",
     "timeWithZone": "{time} (Irish time)",
     "fallback": "This event is not available in your language yet; the English version is shown."
+  },
+  "preview": {
+    "banner": "Preview mode: you can see features that are not public yet.",
+    "revoked": "This preview has ended.",
+    "exit": "Leave preview"
+  },
+  "previewExpired": {
+    "title": "Preview link no longer valid",
+    "body": "This preview link has expired or has been withdrawn. Please ask the person who sent it for a new one.",
+    "home": "Go to the home page"
   }
 }

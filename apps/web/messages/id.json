@@ -119,5 +119,15 @@
     "map": "Lihat di peta",
     "timeWithZone": "{time} (waktu Irlandia)",
     "fallback": "Acara ini belum tersedia dalam bahasa Anda; versi bahasa Inggris ditampilkan."
+  },
+  "preview": {
+    "banner": "Mode pratinjau: Anda dapat melihat fitur yang belum dipublikasikan.",
+    "revoked": "Pratinjau ini telah berakhir.",
+    "exit": "Keluar dari pratinjau"
+  },
+  "previewExpired": {
+    "title": "Tautan pratinjau tidak berlaku lagi",
+    "body": "Tautan pratinjau ini sudah kedaluwarsa atau ditarik. Silakan minta tautan baru kepada pengirimnya.",
+    "home": "Ke halaman beranda"
   }
 }
