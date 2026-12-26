@@ -129,7 +129,9 @@ export function createAuth({ db, config, mailer, isBreached }: AuthDeps) {
         "/sign-in/email": { window: 900, max: 30 },
         "/two-factor/verify-otp": { window: 900, max: 20 },
         "/request-password-reset": { window: 3600, max: 5 },
-        "/reset-password": { window: 900, max: 10 },
+        // Flood cap only: a new password rejected by the rules or the breach check is a person
+        // choosing a password; reset tokens cannot be guessed.
+        "/reset-password": { window: 900, max: 100 },
       },
     },
     plugins: [

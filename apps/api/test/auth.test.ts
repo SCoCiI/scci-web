@@ -280,3 +280,27 @@ describe("rate limits count the right things (SPEC-0003 §5.3)", () => {
     expect((await post("/api/auth/activate", { token, password: PASSWORD })).statusCode).toBe(200);
   });
 });
+
+describe("choosing a password does not use up attempts (SPEC-0003 §5.3)", () => {
+  it("lets a person try many breached or short passwords before activating", async () => {
+    const { token } = await invite(t.outbox, uniqueEmail("choosy"));
+    for (let i = 0; i < 15; i++) {
+      const password = i % 2 ? [...BREACHED][0] : "too short";
+      expect((await post("/api/auth/activate", { token, password })).statusCode).toBe(400);
+    }
+    expect((await post("/api/auth/activate", { token, password: PASSWORD })).statusCode).toBe(200);
+  });
+
+  it("still limits repeated invalid links", async () => {
+    for (let i = 0; i < 10; i++) {
+      expect(
+        (await post("/api/auth/activate", { token: `invalid-token-${i}-000000000000`, password: PASSWORD }))
+          .statusCode,
+      ).toBe(404);
+    }
+    expect(
+      (await post("/api/auth/activate", { token: "invalid-token-x-000000000000", password: PASSWORD }))
+        .statusCode,
+    ).toBe(429);
+  });
+});
