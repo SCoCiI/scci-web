@@ -82,3 +82,38 @@ export async function invite(
   });
   return { userId, token: decodeURIComponent(tokenFrom(outbox.at(-1)!)) };
 }
+
+export const PASSWORD = "a long and memorable sentence";
+type TestApp = Awaited<ReturnType<typeof testApp>>;
+
+/** Invites, activates and signs in a user with the given role. Returns its cookie jar. */
+export async function signedInUser(t: TestApp, role: "volunteer" | "admin" | "super_admin" = "volunteer") {
+  const email = uniqueEmail(role);
+  const { userId, token } = await invite(t.outbox, email, role);
+  const jar = new Jar();
+  const headers = () => ({ origin: ORIGIN, cookie: jar.header() });
+  const activated = await t.app.inject({
+    method: "POST",
+    url: "/api/auth/activate",
+    payload: { token, password: PASSWORD },
+    headers: headers(),
+  });
+  jar.store(activated.headers["set-cookie"]);
+  await t.app.inject({
+    method: "POST",
+    url: "/api/auth/two-factor/send-otp",
+    payload: {},
+    headers: headers(),
+  });
+  const code = codeFrom(t.outbox.at(-1)!);
+  const verified = await t.app.inject({
+    method: "POST",
+    url: "/api/auth/two-factor/verify-otp",
+    payload: { code },
+    headers: headers(),
+  });
+  jar.store(verified.headers["set-cookie"]);
+  const call = (method: "GET" | "POST" | "PATCH" | "DELETE", url: string, payload?: object) =>
+    t.app.inject({ method, url, payload, headers: headers() });
+  return { email, userId, jar, call };
+}

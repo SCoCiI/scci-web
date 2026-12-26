@@ -196,12 +196,16 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 | `GET /api/admin/me` | 当前用户、角色、权限点、界面语言 |
 | `PATCH /api/admin/me` | 修改显示名称、界面语言 |
 | `GET /api/admin/me/sessions`、`DELETE /api/admin/me/sessions/:id` | 本人的登录设备 |
+| `POST /api/admin/me/email` | 本人改绑邮箱（须当前密码；向新邮箱发确认链接） |
+| `POST /api/auth/confirm-email` | 打开确认链接后生效：改邮箱、退出所有设备、通知旧邮箱（无需登录） |
 | `GET /api/admin/users` | 用户列表（筛选：角色、状态；游标分页） |
 | `POST /api/admin/users/invitations` | 邀请 |
 | `POST /api/admin/users/:id/invitation/resend`、`…/revoke` | 重发、撤回邀请 |
 | `POST /api/admin/users/:id/disable`、`…/enable` | 停用、恢复 |
 | `POST /api/admin/users/:id/revoke-sessions` | 吊销全部会话 |
 | `POST /api/admin/users/:id/email` | 修改邮箱（发确认链接到新邮箱） |
+
+用户管理的规则：任何人不能操作自己或 Super Admin；邀请相关操作需要 `user:invite` 且对象为待激活账号；停用、恢复、吊销会话、改邮箱对 Volunteer 需要 `user:disable`，对 Admin 需要 Super Admin；角色只能在 Volunteer 与 Admin 之间切换，需要 `admin:appoint`，对象须为正常状态。撤回邀请即停用该待激活账号，之后可重发邀请；改角色、停用后对方的会话全部失效。改绑邮箱的确认令牌存于 `verification` 表（只存 SHA-256），24 小时有效，同一账号只保留最新一次申请。
 | `POST /api/admin/users/:id/role` | 任命或撤销 Admin |
 | `GET /api/admin/audit-logs` | 操作日志（筛选：操作人、操作类型、对象、时间范围；游标分页） |
 | `POST /api/auth/activate`、`GET /api/auth/activate/:token` | 激活，及激活前校验令牌是否有效 |

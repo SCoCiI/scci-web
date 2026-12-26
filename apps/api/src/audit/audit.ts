@@ -19,6 +19,7 @@ export type AuditAction =
   | "user.disabled"
   | "user.enabled"
   | "user.sessions_revoked"
+  | "user.email_change_requested"
   | "user.email_changed"
   | "user.role_changed"
   | "user.settings_changed"

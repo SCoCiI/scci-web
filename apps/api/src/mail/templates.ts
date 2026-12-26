@@ -104,6 +104,50 @@ export const templates = {
         lines: ["Your back-office password was just changed, and you were signed out on other devices."],
       },
     })[l],
+
+  confirmNewEmail: (l: AdminLocale, p: { url: string }): Copy =>
+    ({
+      "zh-Hans": {
+        subject: "确认你的新邮箱",
+        lines: [
+          "有人请求把你的 SCCI 后台账号邮箱改为这个地址。",
+          "请在 24 小时内打开下面的链接确认；不确认则不会更改：",
+        ],
+        action: p.url,
+      },
+      "zh-Hant": {
+        subject: "確認你的新電子郵件",
+        lines: [
+          "有人請求把你的 SCCI 後台帳號電子郵件改為這個地址。",
+          "請在 24 小時內開啟下面的連結確認；不確認則不會變更：",
+        ],
+        action: p.url,
+      },
+      en: {
+        subject: "Confirm your new email address",
+        lines: [
+          "Someone asked to change the email of your SCCI back-office account to this address.",
+          "Open the link below within 24 hours to confirm. Nothing changes until you do:",
+        ],
+        action: p.url,
+      },
+    })[l],
+
+  emailChanged: (l: AdminLocale, p: { newEmail: string }): Copy =>
+    ({
+      "zh-Hans": {
+        subject: "你的 SCCI 后台邮箱已更改",
+        lines: [`你的后台账号邮箱已改为 ${p.newEmail}，今后请使用新邮箱登录。`],
+      },
+      "zh-Hant": {
+        subject: "你的 SCCI 後台電子郵件已變更",
+        lines: [`你的後台帳號電子郵件已改為 ${p.newEmail}，今後請使用新電子郵件登入。`],
+      },
+      en: {
+        subject: "Your SCCI back-office email was changed",
+        lines: [`Your back-office account email is now ${p.newEmail}. Use it to sign in from now on.`],
+      },
+    })[l],
 };
 
 export type TemplateName = keyof typeof templates;
