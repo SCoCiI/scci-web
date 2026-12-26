@@ -21,4 +21,4 @@
 | [0005](0005-infrastructure-and-delivery.md) | 基础设施与交付 | 本地环境、CI/CD、AWS（EC2、RDS、S3）、Nginx、Cloudflare Tunnel、静态资源、R2、传输加密、邮件发送、预览站、临时数据库 |
 | [0006](0006-observability.md) | 可观测性 | 访问统计、指标、日志、仪表盘浏览量 |
 | [0007](0007-authentication-and-authorization.md) | 认证与授权 | Better Auth、邀请制、两步验证、会话、权限点、账号自助修改 |
-| [0008](0008-feature-flags.md) | 功能开关 | 三态开关、服务端判断、预览链接 |
+| [0008](0008-feature-flags.md) | 功能开关 | 三态开关、服务端判断、预览链接、预览 cookie |
