@@ -4,6 +4,8 @@ import { activatedVolunteer, script, signIn } from "./helpers";
 // docs/prd/0005-upcoming-events.md §2, §4, §5; SPEC-0004 §8
 
 const API = `http://127.0.0.1:${process.env.E2E_API_PORT ?? 4200}`;
+/** The public site is the same server on a host other than the back office. */
+const PUBLIC = "http://localhost:3200";
 /** Picks the 15th of next month, 14:00, in the date picker (always in the future). */
 async function pickStart(page: Page) {
   await page.getByLabel("开始时间").click();
@@ -58,9 +60,21 @@ test("a volunteer drafts and submits an event; a super admin publishes it", asyn
 
   // The public API now lists it, with the bold text kept as Markdown.
   const res = await fetch(`${API}/api/public/events/upcoming`);
-  const items = (await res.json()).items as { translations: { en: { title: string; body: string } } }[];
+  const items = (await res.json()).items as {
+    slug: string;
+    translations: { en: { title: string; body: string } };
+  }[];
   const published = items.find((e) => e.translations.en.title === `Candlelight vigil ${id}`);
   expect(published?.translations.en.body).toContain("**Bring a candle**");
+
+  // The public site shows it right away: the API asked Next.js to refresh (SPEC-0004 §9.2).
+  const publicPage = await (await browser.newContext()).newPage();
+  await publicPage.goto(`${PUBLIC}/zh-hans/events/upcoming`);
+  await expect(publicPage.getByRole("link", { name: new RegExp(`烛光悼念 ${id}`) })).toBeVisible();
+  await publicPage.goto(`${PUBLIC}/en/events/upcoming/${published!.slug}`);
+  await expect(publicPage.getByRole("heading", { name: `Candlelight vigil ${id}` })).toBeVisible();
+  await expect(publicPage.locator("strong", { hasText: "Bring a candle" })).toBeVisible();
+  await expect(publicPage.getByRole("link", { name: "Add to calendar" })).toBeVisible();
 
   // The audit log shows the steps.
   await adminPage.goto("/audit-logs");

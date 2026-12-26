@@ -72,7 +72,21 @@
     "date": "Dáta"
   },
   "places": {
-    "dublin": "Baile Átha Cliath"
+    "dublin": "Baile Átha Cliath",
+    "cork": "Corcaigh",
+    "limerick": "Luimneach",
+    "galway": "Gaillimh",
+    "waterford": "Port Láirge",
+    "kilkenny": "Cill Chainnigh",
+    "drogheda": "Droichead Átha",
+    "dundalk": "Dún Dealgan",
+    "athlone": "Baile Átha Luain",
+    "sligo": "Sligeach",
+    "swords": "Sord",
+    "bray": "Bré",
+    "maynooth": "Maigh Nuad",
+    "other": "Eile",
+    "online": "Ar líne"
   },
   "eventDetail": {
     "backToList": "Gach imeacht roimhe seo",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "Suíomh tástála: níl an t-ábhar críochnaithe. Le haghaidh réamhamhairc inmheánaigh amháin — ná roinn é, le do thoil."
+  },
+  "upcoming": {
+    "title": "Imeachtaí le teacht",
+    "intro": "Cruinnithe agus imeachtaí atá le teacht. Fáilte roimh chách.",
+    "empty": "Níl aon imeachtaí le teacht faoi láthair.",
+    "seePast": "Féach ar imeachtaí roimhe seo",
+    "loadError": "Níorbh fhéidir na himeachtaí a lódáil. Bain triail eile as ar ball.",
+    "backToList": "Gach imeacht le teacht",
+    "register": "Cláraigh nó faigh tuilleadh eolais",
+    "addToCalendar": "Cuir leis an bhféilire",
+    "map": "Féach ar an léarscáil",
+    "timeWithZone": "{time} (am na hÉireann)",
+    "fallback": "Níl an t-imeacht seo ar fáil i do theanga fós; tá an leagan Béarla á thaispeáint."
   }
 }

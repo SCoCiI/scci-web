@@ -72,7 +72,21 @@
     "date": "Petsa"
   },
   "places": {
-    "dublin": "Dublin"
+    "dublin": "Dublin",
+    "cork": "Cork",
+    "limerick": "Limerick",
+    "galway": "Galway",
+    "waterford": "Waterford",
+    "kilkenny": "Kilkenny",
+    "drogheda": "Drogheda",
+    "dundalk": "Dundalk",
+    "athlone": "Athlone",
+    "sligo": "Sligo",
+    "swords": "Swords",
+    "bray": "Bray",
+    "maynooth": "Maynooth",
+    "other": "Iba pa",
+    "online": "Online"
   },
   "eventDetail": {
     "backToList": "Lahat ng nakaraang kaganapan",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "Test site: hindi pa pinal ang nilalaman. Para lamang sa panloob na pagsusuri — pakiusap, huwag ibahagi."
+  },
+  "upcoming": {
+    "title": "Mga paparating na kaganapan",
+    "intro": "Mga paparating na pagtitipon at pulong. Malugod na tinatanggap ang lahat.",
+    "empty": "Wala pang paparating na kaganapan sa ngayon.",
+    "seePast": "Tingnan ang mga nakaraang kaganapan",
+    "loadError": "Hindi ma-load ang mga kaganapan. Pakisubukang muli mamaya.",
+    "backToList": "Lahat ng paparating na kaganapan",
+    "register": "Magparehistro o alamin pa",
+    "addToCalendar": "Idagdag sa kalendaryo",
+    "map": "Tingnan sa mapa",
+    "timeWithZone": "{time} (oras sa Ireland)",
+    "fallback": "Wala pang bersyon ng kaganapang ito sa iyong wika; ang bersyong Ingles ang ipinapakita."
   }
 }

@@ -29,6 +29,7 @@ umask 077
   printf 'TURNSTILE_SECRET_KEY=%s\n' "$(param /scci/turnstile-secret-key)"
   printf 'SES_ACCESS_KEY_ID=%s\n' "$(param /scci/ses-access-key-id)"
   printf 'SES_SECRET_ACCESS_KEY=%s\n' "$(param /scci/ses-secret-access-key)"
+  printf 'REVALIDATE_SECRET=%s\n' "$(param /scci/revalidate-secret)"
 } > .env
 
 docker compose pull --quiet

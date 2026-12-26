@@ -13,6 +13,8 @@ const shared = {
   ADMIN_ORIGIN: ADMIN_URL,
   ADMIN_HOST: `admin.localhost:${WEB_PORT}`,
   API_PORT: String(API_PORT),
+  WEB_INTERNAL_URL: `http://127.0.0.1:${WEB_PORT}`,
+  REVALIDATE_SECRET: "e2e-revalidate-secret-not-for-production",
 };
 
 export default defineConfig({

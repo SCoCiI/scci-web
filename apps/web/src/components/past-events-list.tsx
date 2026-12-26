@@ -7,6 +7,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Select } from "@/components/ui/select";
+import { DefaultArtwork } from "@/components/events/event-detail-view";
 import { applyListQuery, parseListQuery, type ListQuery, type PastEventListItem } from "@/lib/events";
 
 const DEFAULT_QUERY: ListQuery = { sort: "newest", place: null, page: 1 };
@@ -145,19 +146,23 @@ function PageLink({
 function EventCard({ event }: { event: PastEventListItem }) {
   const t = useTranslations("pastEvents");
   const format = useFormatter();
-  const { credit } = event.cover;
+  const credit = event.cover?.credit;
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-brand-500 hover:shadow-md">
-      <Image
-        src={event.cover.src}
-        alt={event.cover.alt}
-        width={event.cover.width}
-        height={event.cover.height}
-        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-        className="aspect-[3/2] w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col p-5">
+      {event.cover ? (
+        <Image
+          src={event.cover.src}
+          alt={event.cover.alt}
+          width={event.cover.width}
+          height={event.cover.height}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className="aspect-[3/2] w-full object-cover"
+        />
+      ) : (
+        <DefaultArtwork className="aspect-[3/2]" />
+      )}
+      <div className="flex flex-1 flex-col p-5" lang={event.lang}>
         <h2 className="text-lg leading-snug font-semibold text-brand-700">
           {/* Stretched link: the whole card is clickable (PRD-0003 §3). */}
           <Link

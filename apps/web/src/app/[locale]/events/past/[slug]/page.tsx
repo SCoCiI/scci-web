@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft, CalendarDays, MapPin } from "lucide-react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { getLocaleInfo, type PublicLocale } from "@scci/shared";
@@ -12,11 +13,14 @@ import { LinkPanels } from "@/components/event-detail/link-panels";
 import { Gallery } from "@/components/event-detail/gallery";
 import { PhotoCredit } from "@/components/event-detail/photo-credit";
 import { CreditPopover } from "@/components/event-detail/credit-popover";
+import { GeneratedPastEvent } from "@/components/events/generated-past-event";
+import { getPublicEvent, textFor } from "@/lib/events-db";
 
-// Custom past-event detail page. Only locales with finished text are generated (see EventDetail.text).
+// Past-event detail. Custom pages from the repository are generated at build time for the
+// locales with finished text (see EventDetail.text); any other path is looked up among the ended
+// events from the back office and rendered per request from cached data (PRD-0005 §7,
+// ADR-0002 §11). The repository wins when both have the same path.
 type Props = { params: Promise<{ locale: string; slug: string }> };
-
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.values(EVENT_DETAILS).flatMap((d) =>
@@ -24,17 +28,47 @@ export function generateStaticParams() {
   );
 }
 
-function load(locale: string, slug: string) {
+function loadCustom(locale: string, slug: string) {
   const detail = EVENT_DETAILS[slug];
   const event = PAST_EVENTS.find((e) => e.slug === slug);
   const text = detail?.text[locale as PublicLocale];
-  if (!detail || !event || !text) notFound();
+  if (!detail || !event || !text) return null;
   return { detail, event, text, listText: event.text[locale as PublicLocale] };
+}
+
+const isRepositoryEvent = (slug: string) => slug in EVENT_DETAILS || PAST_EVENTS.some((e) => e.slug === slug);
+
+/** An ended back-office event that may be shown in the past list, or 404. */
+async function loadGenerated(slug: string) {
+  if (isRepositoryEvent(slug)) notFound();
+  await connection();
+  const event = await getPublicEvent(slug);
+  if (!event || !event.ended || !event.showInPast) notFound();
+  return event;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const { detail, listText } = load(locale, slug);
+  const custom = loadCustom(locale, slug);
+  if (!custom) {
+    const event = await loadGenerated(slug);
+    const { text } = textFor(event, locale);
+    const prefix = getLocaleInfo(locale)?.prefix ?? locale;
+    return {
+      title: text.title,
+      description: text.summary,
+      alternates: { canonical: `/${prefix}/events/past/${slug}` },
+      openGraph: {
+        title: text.title,
+        description: text.summary,
+        type: "article",
+        ...(event.poster && {
+          images: [{ url: event.poster.url, width: event.poster.width, height: event.poster.height }],
+        }),
+      },
+    };
+  }
+  const { detail, listText } = custom;
   const prefix = getLocaleInfo(locale)?.prefix ?? locale;
   return {
     title: listText.title,
@@ -173,7 +207,9 @@ function Photo({ id, detail, text }: { id: string; detail: EventDetail; text: Ev
 export default async function PastEventDetailPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const { detail, event, text, listText } = load(locale, slug);
+  const custom = loadCustom(locale, slug);
+  if (!custom) return <GeneratedPastEvent locale={locale} event={await loadGenerated(slug)} />;
+  const { detail, event, text, listText } = custom;
   const t = await getTranslations("eventDetail");
   const format = await getFormatter();
   const Body = await detail.loadBody(locale as PublicLocale);

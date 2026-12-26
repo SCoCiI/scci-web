@@ -72,7 +72,21 @@
     "date": "Ngày"
   },
   "places": {
-    "dublin": "Dublin"
+    "dublin": "Dublin",
+    "cork": "Cork",
+    "limerick": "Limerick",
+    "galway": "Galway",
+    "waterford": "Waterford",
+    "kilkenny": "Kilkenny",
+    "drogheda": "Drogheda",
+    "dundalk": "Dundalk",
+    "athlone": "Athlone",
+    "sligo": "Sligo",
+    "swords": "Swords",
+    "bray": "Bray",
+    "maynooth": "Maynooth",
+    "other": "Khác",
+    "online": "Trực tuyến"
   },
   "eventDetail": {
     "backToList": "Tất cả sự kiện đã qua",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "Trang thử nghiệm: nội dung chưa hoàn chỉnh. Chỉ dùng để xem trước nội bộ — vui lòng không chia sẻ."
+  },
+  "upcoming": {
+    "title": "Sự kiện sắp tới",
+    "intro": "Các buổi tụ họp và gặp mặt sắp diễn ra. Mọi người đều được chào đón.",
+    "empty": "Hiện chưa có sự kiện sắp tới.",
+    "seePast": "Xem các sự kiện đã qua",
+    "loadError": "Không thể tải sự kiện. Vui lòng thử lại sau.",
+    "backToList": "Tất cả sự kiện sắp tới",
+    "register": "Đăng ký hoặc tìm hiểu thêm",
+    "addToCalendar": "Thêm vào lịch",
+    "map": "Xem trên bản đồ",
+    "timeWithZone": "{time} (giờ Ireland)",
+    "fallback": "Sự kiện này chưa có bản tiếng Việt; đang hiển thị bản tiếng Anh."
   }
 }

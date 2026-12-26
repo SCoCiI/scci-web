@@ -72,7 +72,21 @@
     "date": "日期"
   },
   "places": {
-    "dublin": "都柏林"
+    "dublin": "都柏林",
+    "cork": "科克",
+    "limerick": "利默里克",
+    "galway": "戈尔韦",
+    "waterford": "沃特福德",
+    "kilkenny": "基尔肯尼",
+    "drogheda": "德罗赫达",
+    "dundalk": "邓多克",
+    "athlone": "阿斯隆",
+    "sligo": "斯莱戈",
+    "swords": "索兹",
+    "bray": "布瑞",
+    "maynooth": "梅努斯",
+    "other": "其他",
+    "online": "线上"
   },
   "eventDetail": {
     "backToList": "所有过往活动",
@@ -92,5 +106,18 @@
   },
   "staging": {
     "banner": "测试网站：内容尚未定稿，仅供内部预览，请勿外传。"
+  },
+  "upcoming": {
+    "title": "未来活动",
+    "intro": "即将举行的集会与会议，欢迎所有人参加。",
+    "empty": "目前没有即将举行的活动。",
+    "seePast": "查看过往活动",
+    "loadError": "暂时无法加载活动，请稍后再试。",
+    "backToList": "所有未来活动",
+    "register": "报名或了解详情",
+    "addToCalendar": "加入日历",
+    "map": "在地图中查看",
+    "timeWithZone": "{time}（爱尔兰时间）",
+    "fallback": "本活动暂无简体中文版本，以下为英文版本。"
   }
 }
