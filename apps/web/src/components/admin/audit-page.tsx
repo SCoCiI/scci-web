@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { errorKey, getJson } from "@/lib/admin/api";
+import { Select } from "@/components/ui/select";
 import { Alert } from "./form";
-import { Card, NativeSelect, PageHeader, secondaryButton } from "./ui";
+import { Card, PageHeader, secondaryButton } from "./ui";
 
 /** A6 audit log (PRD-0004 §11): read-only, newest first. */
 
@@ -92,10 +93,11 @@ export function AuditPage() {
     <div>
       <PageHeader title={t("audit.title")} />
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <NativeSelect
+        <Select
+          fullWidth
           label={t("audit.action")}
           value={action}
-          onChange={setAction}
+          onValueChange={setAction}
           options={[
             { value: "", label: t("common.all") },
             ...ACTION_FILTERS.map((a) => ({ value: a, label: filterLabel[a] })),

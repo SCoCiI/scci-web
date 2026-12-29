@@ -7,17 +7,9 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ADMIN_LOCALES, type AdminLocale, type Permission, type Role } from "@scci/shared";
 import { errorKey, getJson, postJson } from "@/lib/admin/api";
 import { ADMIN_LOCALE_LABELS } from "@/lib/admin/locale";
+import { Select } from "@/components/ui/select";
 import { Alert, Field } from "./form";
-import {
-  Badge,
-  Card,
-  ConfirmDialog,
-  Modal,
-  NativeSelect,
-  PageHeader,
-  primaryButton,
-  secondaryButton,
-} from "./ui";
+import { Badge, Card, ConfirmDialog, Modal, PageHeader, primaryButton, secondaryButton } from "./ui";
 import { SubmitButton } from "./form";
 
 /** A2 user management (PRD-0004 §9). The API enforces every rule; the UI only hides what can't be done. */
@@ -141,10 +133,11 @@ export function UsersPage({ me }: { me: Me }) {
       </PageHeader>
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:max-w-md">
-        <NativeSelect
+        <Select
+          fullWidth
           label={t("users.role")}
           value={role}
-          onChange={setRole}
+          onValueChange={setRole}
           options={[
             { value: "", label: t("common.all") },
             ...(["volunteer", "admin", "super_admin"] as const).map((r) => ({
@@ -153,10 +146,11 @@ export function UsersPage({ me }: { me: Me }) {
             })),
           ]}
         />
-        <NativeSelect
+        <Select
+          fullWidth
           label={t("users.status")}
           value={status}
-          onChange={setStatus}
+          onValueChange={setStatus}
           options={[
             { value: "", label: t("common.all") },
             ...(["pending", "active", "disabled"] as const).map((s) => ({
@@ -336,10 +330,11 @@ function InviteDialog({
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <NativeSelect
+        <Select
+          fullWidth
           label={t("users.language")}
           value={locale}
-          onChange={(v) => setLocale(v as AdminLocale)}
+          onValueChange={(v) => setLocale(v as AdminLocale)}
           options={ADMIN_LOCALES.map((l) => ({ value: l, label: ADMIN_LOCALE_LABELS[l] }))}
         />
         <SubmitButton busy={busy} disabled={!email || !name}>

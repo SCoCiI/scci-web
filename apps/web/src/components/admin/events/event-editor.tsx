@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { errorKey, getJson, postJson, sendJson, type ApiResult } from "@/lib/admin/api";
+import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/cn";
 import { EventBody } from "@/components/events/event-body";
 import { DateTimeField } from "../date-time-field";
@@ -777,24 +778,16 @@ function SelectInput({
   options: { value: string; label: string }[];
   invalid?: boolean;
 }) {
-  const id = useId();
   return (
-    <div className="space-y-1.5">
-      <Label id={id} label={label} />
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-invalid={invalid}
-        className={inputClass}
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </div>
+    <Select
+      fullWidth
+      label={label}
+      value={value}
+      onValueChange={onChange}
+      options={options}
+      invalid={invalid}
+      className="gap-1.5"
+    />
   );
 }
 
@@ -862,20 +855,14 @@ function ComparePanel({
   const info = LOCALE_INFO[locale];
   return (
     <aside className="space-y-3 rounded-xl bg-neutral-50 p-4" aria-label={t("compare")}>
-      <label className="flex items-center gap-2 text-sm text-neutral-600">
-        {t("compareWith")}
-        <select
-          value={locale}
-          onChange={(e) => onChoose(e.target.value as PublicLocale)}
-          className="min-h-9 rounded-lg border border-neutral-300 bg-white px-2 text-sm"
-        >
-          {choices.map((l) => (
-            <option key={l} value={l}>
-              {LOCALE_INFO[l].nativeName}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        size="sm"
+        labelPosition="inline"
+        label={t("compareWith")}
+        value={locale}
+        onValueChange={(v) => onChoose(v as PublicLocale)}
+        options={choices.map((l) => ({ value: l, label: LOCALE_INFO[l].nativeName, lang: l }))}
+      />
       <div lang={locale} dir={info.dir} className="space-y-3 text-[15px]">
         <p className="text-lg font-semibold text-neutral-900">{text?.title || "—"}</p>
         <p className="text-neutral-700">{text?.place || "—"}</p>

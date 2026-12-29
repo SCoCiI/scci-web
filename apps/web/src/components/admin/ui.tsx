@@ -130,35 +130,6 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
   );
 }
 
-export function NativeSelect({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-}) {
-  return (
-    <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-      {label}
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="min-h-11 rounded-xl border border-neutral-300 bg-white px-3 text-[15px] font-normal text-neutral-900 hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-brand-500"
-      >
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
-
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <section className={cn("rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6", className)}>

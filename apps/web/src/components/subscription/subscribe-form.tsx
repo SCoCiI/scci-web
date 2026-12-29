@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { Turnstile, turnstileEnabled, type TurnstileHandle } from "@/components/turnstile";
+import { Select } from "@/components/ui/select";
 
 /** P8 subscription form (PRD-0007 §2.1). */
 const LANGUAGE_NAMES: Record<SubscriptionLocale, string> = { "zh-Hans": "简体中文", en: "English" };
@@ -78,21 +79,16 @@ export function SubscribeForm({ defaultLocale }: { defaultLocale: SubscriptionLo
           className="block min-h-12 w-full rounded-xl border border-neutral-300 px-4 text-base focus-visible:border-brand-500 focus-visible:outline-2 focus-visible:outline-brand-500"
         />
       </label>
-      <label className="block space-y-1.5">
-        <span className="text-sm font-medium text-neutral-700">{t("language")}</span>
-        <select
-          value={locale}
-          onChange={(e) => setLocale(e.target.value as SubscriptionLocale)}
-          className="block min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base"
-        >
-          {SUBSCRIPTION_LOCALES.map((l) => (
-            <option key={l} value={l} lang={l}>
-              {LANGUAGE_NAMES[l]}
-            </option>
-          ))}
-        </select>
-        <span className="block text-xs text-neutral-500">{t("languageHint")}</span>
-      </label>
+      <Select
+        fullWidth
+        size="lg"
+        label={t("language")}
+        value={locale}
+        onValueChange={(v) => setLocale(v as SubscriptionLocale)}
+        options={SUBSCRIPTION_LOCALES.map((l) => ({ value: l, label: LANGUAGE_NAMES[l], lang: l }))}
+        hint={t("languageHint")}
+        className="gap-1.5"
+      />
       <label className="flex items-start gap-3">
         {/* As tall as one line of the text beside it, so the box is centred on the first line. */}
         <span className="flex h-[1lh] shrink-0 items-center text-[15px]">

@@ -6,6 +6,7 @@ import { Monitor, Smartphone, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { EventDetailView } from "@/components/events/event-detail-view";
+import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/cn";
 import { formatEventWhen } from "@/lib/event-format";
 import type { EventForm } from "./types";
@@ -59,18 +60,18 @@ export function EventPreview({
         <Dialog.Content className="fixed inset-2 z-50 flex flex-col overflow-hidden rounded-2xl bg-neutral-100 shadow-xl sm:inset-6">
           <div className="flex flex-wrap items-center gap-3 border-b border-neutral-200 bg-white px-4 py-3">
             <Dialog.Title className="text-base font-bold text-brand-900">{t("preview")}</Dialog.Title>
-            <select
+            <Select
+              size="sm"
+              labelPosition="hidden"
+              label={tc("common.language")}
               value={locale}
-              onChange={(e) => setLocale(e.target.value as PublicLocale)}
-              aria-label={tc("common.language")}
-              className="min-h-9 rounded-lg border border-neutral-300 bg-white px-2 text-sm"
-            >
-              {locales.map((l) => (
-                <option key={l} value={l}>
-                  {PUBLIC_LOCALES.find((x) => x.code === l)!.nativeName}
-                </option>
-              ))}
-            </select>
+              onValueChange={(v) => setLocale(v as PublicLocale)}
+              options={locales.map((l) => ({
+                value: l,
+                label: PUBLIC_LOCALES.find((x) => x.code === l)!.nativeName,
+                lang: l,
+              }))}
+            />
             <div
               className="flex rounded-lg border border-neutral-300 p-0.5"
               role="group"

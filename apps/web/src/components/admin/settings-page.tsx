@@ -69,6 +69,7 @@ function ProfileForm({ me }: { me: { name: string; locale: AdminLocale } }) {
           onChange={(e) => setName(e.target.value)}
         />
         <Select
+          fullWidth
           label={t("settings.language")}
           value={locale}
           onValueChange={(v) => setLocale(v as AdminLocale)}
