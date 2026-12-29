@@ -86,7 +86,6 @@ export function PushesPage() {
             English <span className="font-semibold tabular-nums">{stats?.byLocale.en ?? "—"}</span>
           </p>
         </div>
-        <p className="mt-3 text-xs text-neutral-500">{t("noList")}</p>
       </Card>
 
       {error && <Alert>{error}</Alert>}

@@ -8,7 +8,8 @@ import { ADMIN_LOCALES, type AdminLocale } from "@scci/shared";
 import { errorKey, getJson, postJson, sendJson } from "@/lib/admin/api";
 import { ADMIN_LOCALE_LABELS } from "@/lib/admin/locale";
 import { Alert, Field, PasswordField, SubmitButton } from "./form";
-import { Badge, Card, NativeSelect, PageHeader, secondaryButton } from "./ui";
+import { Select } from "@/components/ui/select";
+import { Badge, Card, PageHeader, secondaryButton } from "./ui";
 
 /** A8 user settings (PRD-0004 §10). */
 
@@ -67,10 +68,10 @@ function ProfileForm({ me }: { me: { name: string; locale: AdminLocale } }) {
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <NativeSelect
+        <Select
           label={t("settings.language")}
           value={locale}
-          onChange={(v) => setLocale(v as AdminLocale)}
+          onValueChange={(v) => setLocale(v as AdminLocale)}
           options={ADMIN_LOCALES.map((l) => ({ value: l, label: ADMIN_LOCALE_LABELS[l] }))}
         />
         <SubmitButton busy={busy} disabled={!name.trim()}>

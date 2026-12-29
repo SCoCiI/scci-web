@@ -482,7 +482,6 @@
     "untitled": "Untitled email",
     "backToList": "All emails",
     "subscribers": "Confirmed subscribers",
-    "noList": "Subscriber addresses are never shown or exported in the back office.",
     "empty": "No emails yet.",
     "sentBy": "Sent by {name}, {time}, to {count} people",
     "createdAt": "Created {time}",
