@@ -13,19 +13,24 @@ const ORG: Record<SubscriptionLocale, string> = {
 
 const FOOTER: Record<
   SubscriptionLocale,
-  { why: string; noReply: string; contact: string; unsubscribe: string }
+  { why: string; noReply: [before: string, link: string, after: string]; unsubscribe: string }
 > = {
   "zh-Hans": {
     why: "你收到这封邮件是因为你在 scci.ie 订阅了爱尔兰华人安全委员会的邮件通知。",
-    noReply: "这是一封自动发送的邮件，请不要直接回复。如有任何问题，请通过网站的「联系我们」页面与我们联系：",
-    contact: "联系我们",
+    noReply: [
+      "这是一封自动发送的邮件，请不要直接回复。如有任何问题，请通过网站的「",
+      "联系我们",
+      "」页面与我们联系。",
+    ],
     unsubscribe: "退订",
   },
   en: {
     why: "You are receiving this email because you subscribed to updates from the Safety Committee of Chinese in Ireland at scci.ie.",
-    noReply:
-      "This email was sent automatically; please do not reply. If you have any questions, contact us through the website:",
-    contact: "Contact us",
+    noReply: [
+      "This email was sent automatically; please do not reply. If you have any questions, please ",
+      "contact us",
+      " through our website.",
+    ],
     unsubscribe: "Unsubscribe",
   },
 };
@@ -70,7 +75,7 @@ ${bodyHtml}
 </td></tr>
 <tr><td style="padding:20px 8px 0;font-size:12px;line-height:1.7;color:#6b7280;text-align:center">
 ${escape(f.why)}<br>
-${escape(f.noReply)} <a href="${escape(p.contactUrl)}" style="color:#18605a">${escape(f.contact)}</a><br>
+${escape(f.noReply[0])}<a href="${escape(p.contactUrl)}" style="color:#18605a">${escape(f.noReply[1])}</a>${escape(f.noReply[2])}<br>
 <a href="${escape(p.unsubscribeUrl)}" style="color:#18605a">${escape(f.unsubscribe)}</a> · ${escape(ORG[p.locale])} · scci.ie
 </td></tr>
 </table>
@@ -86,7 +91,7 @@ ${escape(f.noReply)} <a href="${escape(p.contactUrl)}" style="color:#18605a">${e
     "",
     "—",
     f.why,
-    `${f.noReply} ${p.contactUrl}`,
+    `${f.noReply.join("")} ${p.contactUrl}`,
     `${f.unsubscribe}: ${p.unsubscribeUrl}`,
   ].join("\n");
 
