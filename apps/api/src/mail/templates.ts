@@ -211,7 +211,7 @@ export const subscriptionTemplates = {
         subject: "请确认订阅爱尔兰华人安全委员会的邮件通知",
         title: "确认订阅",
         lines: [
-          "感谢你订阅爱尔兰华人安全委员会（SCCI）的邮件通知。我们会在有活动或重要消息时给你发邮件，频率不高。",
+          "感谢你订阅爱尔兰华人安全委员会（SCCI）的邮件通知。我们会在有活动或重要消息时给你发邮件。",
           "请点击下面的按钮完成订阅：",
         ],
         action: { url: p.url, label: "确认订阅" },
@@ -222,7 +222,7 @@ export const subscriptionTemplates = {
         subject: "Please confirm your subscription to SCCI updates",
         title: "Confirm your subscription",
         lines: [
-          "Thank you for subscribing to email updates from the Safety Committee of Chinese in Ireland (SCCI). We write when there are events or important news — not often.",
+          "Thank you for subscribing to email updates from the Safety Committee of Chinese in Ireland (SCCI). We write when there are events or important news.",
           "Please use the button below to confirm:",
         ],
         action: { url: p.url, label: "Confirm subscription" },

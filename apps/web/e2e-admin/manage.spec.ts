@@ -46,7 +46,8 @@ test("settings: change username and language", async ({ page }) => {
   await activatedVolunteer(page, "改名前");
   await page.goto("/settings");
   await page.getByLabel("用户名").fill("改名后");
-  await page.getByLabel("界面语言").selectOption("en");
+  await page.getByRole("combobox", { name: "界面语言" }).click();
+  await page.getByRole("option", { name: "English" }).click();
   await page.getByRole("button", { name: "保存" }).click();
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
   await expect(page.getByText("This device")).toBeVisible();

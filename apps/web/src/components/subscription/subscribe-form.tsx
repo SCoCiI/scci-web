@@ -94,13 +94,16 @@ export function SubscribeForm({ defaultLocale }: { defaultLocale: SubscriptionLo
         <span className="block text-xs text-neutral-500">{t("languageHint")}</span>
       </label>
       <label className="flex items-start gap-3">
-        <input
-          type="checkbox"
-          required
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          className="mt-1 size-5 shrink-0 accent-brand-700"
-        />
+        {/* As tall as one line of the text beside it, so the box is centred on the first line. */}
+        <span className="flex h-[1lh] shrink-0 items-center text-[15px]">
+          <input
+            type="checkbox"
+            required
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="m-0 size-5 accent-brand-700"
+          />
+        </span>
         <span className="text-[15px] text-neutral-700">
           {t.rich("consent", {
             link: (chunks) => (

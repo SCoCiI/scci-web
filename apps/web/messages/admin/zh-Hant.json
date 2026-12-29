@@ -482,7 +482,6 @@
     "untitled": "未命名推送",
     "backToList": "所有推送",
     "subscribers": "已確認的訂閱者",
-    "noList": "後台不顯示、不匯出訂閱者電子郵件。",
     "empty": "還沒有推送。",
     "sentBy": "{name} 於 {time} 寄給 {count} 人",
     "createdAt": "建立於 {time}",
