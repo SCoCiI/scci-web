@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowSesNotifications",
+      "Effect": "Allow",
+      "Principal": { "Service": "ses.amazonaws.com" },
+      "Action": "SNS:Publish",
+      "Resource": "arn:aws:sns:eu-west-1:<ACCOUNT_ID>:scci-ses-feedback",
+      "Condition": {
+        "StringEquals": { "AWS:SourceAccount": "<ACCOUNT_ID>" },
+        "ArnLike": { "AWS:SourceArn": "arn:aws:ses:eu-west-1:<ACCOUNT_ID>:identity/scci.ie" }
+      }
+    }
+  ]
+}

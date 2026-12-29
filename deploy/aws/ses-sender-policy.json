@@ -11,6 +11,12 @@
           "ses:FromAddress": ["no-reply@scci.ie", "news@scci.ie"]
         }
       }
+    },
+    {
+      "Sid": "ReadSesFeedback",
+      "Effect": "Allow",
+      "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+      "Resource": "arn:aws:sqs:eu-west-1:<ACCOUNT_ID>:scci-ses-feedback"
     }
   ]
 }

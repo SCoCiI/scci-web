@@ -55,6 +55,8 @@ services:
       PUBLIC_ORIGIN: https://staging.scci.ie
       # Master key for subscriber emails (SPEC-0006 §2).
       SUBSCRIBER_SECRET: ${SUBSCRIBER_SECRET:?}
+      # SES bounce and complaint notices, read with the SES sender's credentials (SPEC-0006 §8).
+      SES_FEEDBACK_QUEUE_URL: ${SES_FEEDBACK_QUEUE_URL:?}
     depends_on:
       mysql:
         condition: service_healthy
