@@ -39,6 +39,8 @@ const schema = z
     PUSH_FROM: z.string().default("SCCI <news@scci.ie>"),
     /** Push emails per second, within the SES sending rate (ADR-0005 §10). */
     PUSH_SEND_RATE: z.coerce.number().positive().max(50).default(10),
+    /** SQS queue receiving SES bounce and complaint notices (SPEC-0006 §8); unset locally and in tests. */
+    SES_FEEDBACK_QUEUE_URL: z.url().optional(),
     /** Uploaded images (SPEC-0004 §10.2): a local directory in development, R2 in production. */
     MEDIA_DRIVER: z.enum(["local", "r2"]).default("local"),
     MEDIA_DIR: z.string().default(".media"),
@@ -65,6 +67,7 @@ const schema = z
     if (c.MEDIA_DRIVER !== "r2") issue("MEDIA_DRIVER", "production stores images in R2");
     if (!c.PREVIEW_SECRET) issue("PREVIEW_SECRET", "required in production");
     if (!c.SUBSCRIBER_SECRET) issue("SUBSCRIBER_SECRET", "required in production");
+    if (!c.SES_FEEDBACK_QUEUE_URL) issue("SES_FEEDBACK_QUEUE_URL", "required in production");
     if (!c.ADMIN_ORIGIN.startsWith("https://")) issue("ADMIN_ORIGIN", "must be https in production");
     if (c.TURNSTILE_SECRET_KEY === "disabled" || c.TURNSTILE_SECRET_KEY === TURNSTILE_TEST_SECRET)
       issue("TURNSTILE_SECRET_KEY", "a real secret is required in production");

@@ -32,6 +32,7 @@ umask 077
   printf 'REVALIDATE_SECRET=%s\n' "$(param /scci/revalidate-secret)"
   printf 'PREVIEW_SECRET=%s\n' "$(param /scci/preview-secret)"
   printf 'SUBSCRIBER_SECRET=%s\n' "$(param /scci/subscriber-secret)"
+  printf 'SES_FEEDBACK_QUEUE_URL=%s\n' "$(param /scci/ses-feedback-queue-url)"
   printf 'R2_ACCOUNT_ID=%s\n' "$(param /scci/r2-account-id)"
   printf 'R2_ACCESS_KEY_ID=%s\n' "$(param /scci/r2-access-key-id)"
   printf 'R2_SECRET_ACCESS_KEY=%s\n' "$(param /scci/r2-secret-access-key)"

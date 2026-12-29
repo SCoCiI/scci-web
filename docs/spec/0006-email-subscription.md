@@ -156,6 +156,8 @@
   - `Bounce` 且 `bounceType = Permanent`、或 `Complaint`：按 `mail.messageId` 找到发送记录，标记 `bounced` / `complained`；按收件邮箱的盲索引删除订阅者（确认邮件的退信同样删除 `pending` 申请）。
   - `Bounce` 且为临时性：订阅者 `softBounces + 1`，累计达到 3 次时删除。（PRD-0007 §4.6 写的是「连续 3 封」；SES 默认不发送成功投递通知，无法判断是否连续，改为累计 3 次。）
   - 处理成功后 `DeleteMessage`；解析失败的消息记录系统日志后删除，避免反复处理。
+  - 写入数据库失败时不删除消息，等可见性超时后重新接收；处理是幂等的，重复接收无害。
+  - 系统日志只记录反馈类型，不记录邮箱。
 - 推送统计中的退信、投诉人数来自发送记录的状态。
 
 ## 9. 后台页面
@@ -169,6 +171,8 @@
 ## 10. 部署
 
 - SSM 新增 `/scci/subscriber-secret`（64 位十六进制）。
+- SSM 新增 `/scci/ses-feedback-queue-url`（String，SQS 队列地址），`deploy.sh` 读取后作为 `SES_FEEDBACK_QUEUE_URL` 传给 `api`；生产环境必须配置。
+- SNS 主题 `scci-ses-feedback` 的访问策略见 `deploy/aws/ses-feedback-topic-policy.json`（只允许 `scci.ie` 身份的 SES 发布）。
 - `api` 新增 `SUBSCRIBER_SECRET`、`PUSH_FROM=SCCI <news@scci.ie>`、`SES_FEEDBACK_QUEUE_URL`（第 3 步）。
 - IAM：`deploy/aws/ses-sender-policy.json` 允许 `news@scci.ie` 发信，并允许对 `scci-ses-feedback` 队列执行 `sqs:ReceiveMessage`、`sqs:DeleteMessage`、`sqs:GetQueueAttributes`。
 

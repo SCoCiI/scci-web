@@ -3,9 +3,10 @@ import { createBreachChecker } from "./auth/password.js";
 import { createTurnstileVerifier } from "./auth/turnstile.js";
 import { loadConfig } from "./config.js";
 import { createDb } from "./lib/db.js";
-import { createMailer } from "./mail/mailer.js";
+import { SQSClient } from "@aws-sdk/client-sqs";
+import { createBulkMailer, createMailer } from "./mail/mailer.js";
 import { deleteExpiredRequests } from "./subscribers/cleanup.js";
-import { createBulkMailer } from "./mail/mailer.js";
+import { startFeedbackPoller } from "./subscribers/feedback.js";
 import { startWorker } from "./jobs/worker.js";
 import { sendPush } from "./pushes/send.js";
 import { deriveKeys } from "./subscribers/crypto.js";
@@ -51,7 +52,20 @@ const worker = config.SUBSCRIBER_SECRET
     })
   : null;
 
+// SES bounces and complaints (SPEC-0006 §8).
+const feedback =
+  config.SUBSCRIBER_SECRET && config.SES_FEEDBACK_QUEUE_URL
+    ? startFeedbackPoller({
+        sqs: new SQSClient({ region: config.SES_REGION }),
+        queueUrl: config.SES_FEEDBACK_QUEUE_URL,
+        db,
+        keys: deriveKeys(config.SUBSCRIBER_SECRET),
+        log: app.log,
+      })
+    : null;
+
 const shutdown = async () => {
+  await feedback?.stop();
   await worker?.stop();
   await app.close();
   await db.$disconnect();
