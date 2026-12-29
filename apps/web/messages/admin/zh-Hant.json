@@ -30,7 +30,8 @@
     "settings": "使用者設定",
     "events": "未來活動",
     "pendingCount": "{count} 個活動待審核",
-    "flags": "功能開關"
+    "flags": "功能開關",
+    "pushes": "郵件推送"
   },
   "roles": {
     "volunteer": "志工",
@@ -218,7 +219,12 @@
       "event_visibility_changed": "修改過往活動顯示",
       "flag_changed": "切換功能開關",
       "flag_preview_link_created": "產生預覽連結",
-      "flag_preview_revoked": "作廢全部預覽"
+      "flag_preview_revoked": "作廢全部預覽",
+      "push_created": "新增推送",
+      "push_updated": "修改推送",
+      "push_deleted": "刪除推送",
+      "push_test_sent": "寄送測試郵件",
+      "push_sent": "群發推送"
     },
     "deletedEvent": "已刪除的活動"
   },
@@ -468,6 +474,57 @@
     "toast": {
       "changed": "「{name}」已設為{state}",
       "revoked": "所有預覽已失效"
+    }
+  },
+  "pushes": {
+    "title": "郵件推送",
+    "new": "新增推送",
+    "untitled": "未命名推送",
+    "backToList": "所有推送",
+    "subscribers": "已確認的訂閱者",
+    "noList": "後台不顯示、不匯出訂閱者電子郵件。",
+    "empty": "還沒有推送。",
+    "sentBy": "{name} 於 {time} 寄給 {count} 人",
+    "createdAt": "建立於 {time}",
+    "unsaved": "有未儲存的修改",
+    "preview": "預覽",
+    "progress": "正在寄送",
+    "results": "寄送結果",
+    "progressText": "已處理 {done} / {total}",
+    "stats": {
+      "recipients": "收件人",
+      "sent": "已寄送",
+      "failed": "寄送失敗",
+      "bounced": "退信",
+      "complained": "投訴",
+      "unsubscribed": "透過本郵件取消訂閱"
+    },
+    "sentAt": "開始寄送時間：{time}",
+    "missingCount": "缺 {count} 項",
+    "subject": "郵件標題",
+    "body": "內文",
+    "readOnly": "已寄送的推送不能修改。",
+    "delete": "刪除草稿",
+    "save": "儲存",
+    "test": "寄送{language}測試郵件給我",
+    "send": "寄送",
+    "confirmSend": "將寄給 {total} 位訂閱者（簡體中文 {zh} 人，English {en} 人）。寄送後不能修改或撤回。確定寄送？",
+    "confirmDelete": "刪除此草稿？刪除後無法復原。",
+    "status": {
+      "draft": "草稿",
+      "sending": "寄送中",
+      "sent": "已寄送"
+    },
+    "errors": {
+      "conflict": "此推送已被他人修改，請重新整理後再編輯。",
+      "incomplete": "簡體中文和 English 的標題、內文都要填寫。",
+      "invalidBody": "{language}內文第 {line} 行包含不支援的格式。"
+    },
+    "toast": {
+      "saved": "已儲存",
+      "testSent": "{language}測試郵件已寄到 {email}",
+      "sending": "已開始寄送",
+      "deleted": "草稿已刪除"
     }
   }
 }

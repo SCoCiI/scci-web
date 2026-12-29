@@ -35,6 +35,10 @@ const schema = z
       .string()
       .regex(/^[0-9a-f]{64}$/i)
       .optional(),
+    /** Sender of push emails (PRD-0007 §5). */
+    PUSH_FROM: z.string().default("SCCI <news@scci.ie>"),
+    /** Push emails per second, within the SES sending rate (ADR-0005 §10). */
+    PUSH_SEND_RATE: z.coerce.number().positive().max(50).default(10),
     /** Uploaded images (SPEC-0004 §10.2): a local directory in development, R2 in production. */
     MEDIA_DRIVER: z.enum(["local", "r2"]).default("local"),
     MEDIA_DIR: z.string().default(".media"),
