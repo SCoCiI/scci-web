@@ -1,4 +1,4 @@
-import type { AdminLocale } from "@scci/shared";
+import { getLocaleInfo, type AdminLocale } from "@scci/shared";
 
 /**
  * System email texts (PRD-0004 §13, SPEC-0003 §8): plain text plus a simple HTML version
@@ -26,23 +26,34 @@ const ORG: Record<AdminLocale, string> = {
   en: "Safety Committee of Chinese in Ireland",
 };
 
-const UI: Record<AdminLocale, { notYou: string; auto: string; fallback: string }> = {
+/** A sentence with one phrase linked to the contact page. */
+type Linked = [before: string, link: string, after: string];
+
+const UI: Record<AdminLocale, { notYou: Linked; auto: string; fallback: string }> = {
   "zh-Hans": {
-    notYou: "如果这不是你本人的操作，请立即联系管理员。",
+    notYou: ["如果这不是你本人的操作，请立即", "联系管理员", "。"],
     auto: "此邮件由系统自动发送，请勿直接回复。",
     fallback: "如果按钮无法点击，请把下面的链接复制到浏览器中打开：",
   },
   "zh-Hant": {
-    notYou: "如果這不是你本人的操作，請立即聯絡管理員。",
+    notYou: ["如果這不是你本人的操作，請立即", "聯絡管理員", "。"],
     auto: "此郵件由系統自動發送，請勿直接回覆。",
     fallback: "如果按鈕無法點擊，請把下面的連結複製到瀏覽器中開啟：",
   },
   en: {
-    notYou: "If this wasn't you, contact an administrator immediately.",
+    notYou: ["If this wasn't you, ", "contact an administrator", " immediately."],
     auto: "This email was sent automatically. Please don't reply.",
     fallback: "If the button doesn't work, copy this link into your browser:",
   },
 };
+
+/** The public site, for links to the contact page (P3); set once at start-up from PUBLIC_ORIGIN. */
+let siteOrigin = "https://scci.ie";
+export function setMailSiteOrigin(origin: string) {
+  siteOrigin = origin.replace(/\/+$/, "");
+}
+export const contactUrl = (locale: string) =>
+  `${siteOrigin}/${getLocaleInfo(locale)?.prefix ?? "en"}/contact`;
 
 export const templates = {
   invitation: (l: AdminLocale, p: { name: string; inviter: string; url: string }): Copy =>
@@ -257,6 +268,13 @@ const FONT =
 const p = (text: string, style = "") =>
   `<p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:${C.text};${style}">${escape(text)}</p>`;
 
+const linked = ([before, link, after]: Linked, url: string) =>
+  `${escape(before)}<a href="${escape(url)}" style="color:${C.brand700}">${escape(link)}</a>${escape(after)}`;
+
+/** Plain-text version: the address in brackets after the phrase. */
+const linkedText = ([before, link, after]: Linked, url: string, locale: string) =>
+  locale === "en" ? `${before}${link} (${url})${after}` : `${before}${link}（${url}）${after}`;
+
 /** Renders a template into the subject, text and HTML of an email. */
 export function render(locale: AdminLocale, copy: Copy): { subject: string; text: string; html: string } {
   const ui = UI[locale];
@@ -268,7 +286,7 @@ export function render(locale: AdminLocale, copy: Copy): { subject: string; text
     ...(copy.action ? ["", copy.action.url] : []),
     ...(after.length ? ["", ...after] : []),
     "",
-    copy.notice ?? ui.notYou,
+    copy.notice ?? linkedText(ui.notYou, contactUrl(locale), locale),
     "",
     ORG[locale],
   ].join("\n");
@@ -312,7 +330,7 @@ ${code}
 ${action}
 ${after.map((line) => p(line, `font-size:14px;color:${C.muted}`)).join("")}
 <div style="margin-top:8px;padding-top:16px;border-top:1px solid ${C.line}">
-<p style="margin:0;font-size:13px;line-height:1.6;color:${C.muted}">${escape(copy.notice ?? ui.notYou)}</p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:${C.muted}">${copy.notice ? escape(copy.notice) : linked(ui.notYou, contactUrl(locale))}</p>
 </div>
 </td></tr>
 <tr><td style="padding:20px 4px 0;font-size:12px;line-height:1.6;color:${C.muted};text-align:center">

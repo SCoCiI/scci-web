@@ -1,4 +1,5 @@
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from "fastify";
+import { setMailSiteOrigin } from "./mail/templates.js";
 import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
 import { createAuth, type Auth } from "./auth/auth.js";
 import type { BreachChecker } from "./auth/password.js";
@@ -43,6 +44,8 @@ export interface AppDeps {
 /** Builds the Fastify app. Shared by the server and the tests. */
 export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; auth: Auth }> {
   const { config, db, logger = true } = deps;
+  // System emails link to the contact page on the public site.
+  setMailSiteOrigin(config.PUBLIC_ORIGIN);
   const options: FastifyServerOptions = {
     logger: logger
       ? {
