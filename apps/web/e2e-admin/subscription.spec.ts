@@ -27,7 +27,7 @@ test("a visitor subscribes and confirms; the form is hidden while the flag is of
     expect(res?.status()).toBe(200);
   }).toPass({ timeout: 15_000 });
   await visitor.getByLabel("邮箱").fill(email);
-  await expect(visitor.getByLabel("邮件语言")).toHaveValue("zh-Hans");
+  await expect(visitor.getByRole("combobox", { name: "邮件语言" })).toHaveText("简体中文");
   await visitor.getByRole("checkbox").check();
   const sentAt = Date.now();
   await visitor.getByRole("button", { name: "订阅" }).click();

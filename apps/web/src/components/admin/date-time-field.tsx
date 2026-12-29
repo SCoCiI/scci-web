@@ -7,6 +7,7 @@ import { useId, useState } from "react";
 import { DayPicker } from "react-day-picker";
 import { enIE, zhCN, zhTW } from "react-day-picker/locale";
 import "react-day-picker/style.css";
+import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/cn";
 import { primaryButton, secondaryButton } from "./ui";
 
@@ -115,35 +116,29 @@ export function DateTimeField({
               />
               <div className="mt-2 flex items-center gap-2 border-t border-neutral-100 pt-3 text-sm">
                 <span className="text-neutral-600">{t("time")}</span>
-                <select
-                  aria-label={t("hour")}
+                <Select
+                  size="sm"
+                  labelPosition="hidden"
+                  label={t("hour")}
                   value={current?.hour ?? ""}
+                  placeholder="--"
                   disabled={!current}
-                  onChange={(e) => current && set(current.date, e.target.value, current.minute)}
-                  className="min-h-10 rounded-lg border border-neutral-300 bg-white px-2 tabular-nums"
-                >
-                  {!current && <option value="">--</option>}
-                  {HOURS.map((h) => (
-                    <option key={h} value={h}>
-                      {h}
-                    </option>
-                  ))}
-                </select>
+                  onValueChange={(h) => current && set(current.date, h, current.minute)}
+                  options={HOURS.map((h) => ({ value: h, label: h }))}
+                  triggerClassName="tabular-nums"
+                />
                 <span aria-hidden>:</span>
-                <select
-                  aria-label={t("minute")}
+                <Select
+                  size="sm"
+                  labelPosition="hidden"
+                  label={t("minute")}
                   value={current?.minute ?? ""}
+                  placeholder="--"
                   disabled={!current}
-                  onChange={(e) => current && set(current.date, current.hour, e.target.value)}
-                  className="min-h-10 rounded-lg border border-neutral-300 bg-white px-2 tabular-nums"
-                >
-                  {!current && <option value="">--</option>}
-                  {minutes.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
+                  onValueChange={(m) => current && set(current.date, current.hour, m)}
+                  options={minutes.map((m) => ({ value: m, label: m }))}
+                  triggerClassName="tabular-nums"
+                />
                 <Popover.Close className={cn(primaryButton, "ms-auto min-h-10 px-4")} disabled={!current}>
                   {t("done")}
                 </Popover.Close>

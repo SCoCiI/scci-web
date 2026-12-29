@@ -32,7 +32,8 @@ test("a volunteer drafts and submits an event; a super admin publishes it", asyn
 
   await expect(page.getByRole("heading", { name: `Candlelight vigil ${id}` })).toBeVisible();
   await expect(page.getByText("草稿", { exact: true })).toBeVisible();
-  await page.getByLabel("城市").selectOption("dublin");
+  await page.getByRole("combobox", { name: "城市" }).click();
+  await page.getByRole("option", { name: "都柏林", exact: true }).click();
   await fillLanguage(page, "GPO", "A vigil in the city centre.");
 
   // Body with formatting from the toolbar.
