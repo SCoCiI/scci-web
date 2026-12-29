@@ -39,13 +39,18 @@ export type AuditAction =
   | "event.visibility_changed"
   | "flag.changed"
   | "flag.preview_link_created"
-  | "flag.preview_revoked";
+  | "flag.preview_revoked"
+  | "push.created"
+  | "push.updated"
+  | "push.deleted"
+  | "push.test_sent"
+  | "push.sent";
 
 export interface AuditEntry {
   action: AuditAction;
   actorId?: string | null;
   actorLabel: string;
-  targetType?: "user" | "invitation" | "audit_log" | "event" | "flag";
+  targetType?: "user" | "invitation" | "audit_log" | "event" | "flag" | "push";
   targetId?: string | null;
   /** Field names only, never values (ADR-0004 §6). */
   changedFields?: string[];

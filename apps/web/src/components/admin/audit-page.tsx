@@ -29,6 +29,7 @@ const ACTION_FILTERS = [
   "user.",
   "event.",
   "flag.",
+  "push.",
 ] as const;
 
 export function AuditPage() {
@@ -84,6 +85,7 @@ export function AuditPage() {
     "user.": t("nav.users"),
     "event.": t("nav.events"),
     "flag.": t("nav.flags"),
+    "push.": t("nav.pushes"),
   };
 
   return (
@@ -152,6 +154,14 @@ export function AuditPage() {
                             ? t(`flags.items.${e.target.id}.name`)
                             : e.target.id}
                         </span>
+                      </>
+                    )}
+                    {e.target?.type === "push" && e.target.id && (
+                      <>
+                        <span className="mx-1.5 text-neutral-400">→</span>
+                        <Link href={`/pushes/${e.target.id}`} className="text-brand-700 hover:underline">
+                          {t("nav.pushes")}
+                        </Link>
                       </>
                     )}
                     {e.target?.type === "event" && (

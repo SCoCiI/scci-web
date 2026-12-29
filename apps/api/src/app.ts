@@ -12,6 +12,8 @@ import { createLocalStore, createR2Store, type MediaStore } from "./media/store.
 import { auditRoutes } from "./routes/admin/audit-logs.js";
 import { eventsRoutes } from "./routes/admin/events.js";
 import { flagsRoutes } from "./routes/admin/flags.js";
+import { pushesRoutes } from "./routes/admin/pushes.js";
+import { createBulkMailer } from "./mail/mailer.js";
 import { meRoutes } from "./routes/admin/me.js";
 import { usersRoutes } from "./routes/admin/users.js";
 import { confirmEmailRoutes } from "./routes/confirm-email.js";
@@ -33,6 +35,8 @@ export interface AppDeps {
   revalidate?: Revalidate;
   /** Defaults to R2 or the local directory, as configured. */
   media?: MediaStore;
+  /** Sends push emails (test emails from the back office); defaults to news@scci.ie via SES or SMTP. */
+  pushMailer?: Mailer;
   logger?: boolean;
 }
 
@@ -102,10 +106,20 @@ export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; a
   });
   await app.register(publicFlagsRoutes, { db });
   if (config.SUBSCRIBER_SECRET) {
+    const keys = deriveKeys(config.SUBSCRIBER_SECRET);
+    await app.register(pushesRoutes, {
+      db,
+      auth,
+      keys,
+      publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),
+      pushMailer:
+        deps.pushMailer ??
+        createBulkMailer({ from: config.PUSH_FROM, smtpUrl: config.SMTP_URL, sesRegion: config.SES_REGION }),
+    });
     await app.register(subscriptionRoutes, {
       db,
       mailer: deps.mailer,
-      keys: deriveKeys(config.SUBSCRIBER_SECRET),
+      keys,
       verifyTurnstile: deps.verifyTurnstile,
       previewSecret: config.PREVIEW_SECRET,
       publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),

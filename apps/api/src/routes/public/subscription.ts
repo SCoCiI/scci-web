@@ -114,9 +114,10 @@ export const subscriptionRoutes: FastifyPluginAsync<Deps> = async (
     if (!claims) return false;
     const { count } = await db.subscriber.deleteMany({ where: { id: claims.subscriberId } });
     if (count > 0 && claims.pushId) {
-      await db.$executeRaw`UPDATE push SET unsubscribeCount = unsubscribeCount + 1 WHERE id = ${claims.pushId}`.catch(
-        () => undefined, // the push table arrives in step 2
-      );
+      await db.push.updateMany({
+        where: { id: claims.pushId },
+        data: { unsubscribeCount: { increment: 1 } },
+      });
     }
     return true;
   }

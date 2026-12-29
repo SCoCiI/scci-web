@@ -5,6 +5,10 @@ import { loadConfig } from "./config.js";
 import { createDb } from "./lib/db.js";
 import { createMailer } from "./mail/mailer.js";
 import { deleteExpiredRequests } from "./subscribers/cleanup.js";
+import { createBulkMailer } from "./mail/mailer.js";
+import { startWorker } from "./jobs/worker.js";
+import { sendPush } from "./pushes/send.js";
+import { deriveKeys } from "./subscribers/crypto.js";
 
 const config = loadConfig();
 const db = createDb(config.DATABASE_URL);
@@ -21,7 +25,34 @@ const { app } = await buildApp({
   verifyTurnstile: createTurnstileVerifier(config.TURNSTILE_SECRET_KEY),
 });
 
+// Background jobs: bulk push sending (SPEC-0006 §4).
+const worker = config.SUBSCRIBER_SECRET
+  ? startWorker({
+      db,
+      log: app.log,
+      handlers: {
+        "push.send": (job) =>
+          sendPush(
+            {
+              db,
+              mailer: createBulkMailer({
+                from: config.PUSH_FROM,
+                smtpUrl: config.SMTP_URL,
+                sesRegion: config.SES_REGION,
+              }),
+              keys: deriveKeys(config.SUBSCRIBER_SECRET!),
+              publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),
+              rate: config.PUSH_SEND_RATE,
+            },
+            (job.payload as { pushId: string }).pushId,
+            job.id,
+          ),
+      },
+    })
+  : null;
+
 const shutdown = async () => {
+  await worker?.stop();
   await app.close();
   await db.$disconnect();
   process.exit(0);

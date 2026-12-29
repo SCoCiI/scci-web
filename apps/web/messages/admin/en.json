@@ -30,7 +30,8 @@
     "settings": "Settings",
     "events": "Upcoming events",
     "pendingCount": "{count} events waiting for review",
-    "flags": "Feature flags"
+    "flags": "Feature flags",
+    "pushes": "Email updates"
   },
   "roles": {
     "volunteer": "Volunteer",
@@ -218,7 +219,12 @@
       "event_visibility_changed": "Changed past-events visibility",
       "flag_changed": "Changed feature flag",
       "flag_preview_link_created": "Created preview link",
-      "flag_preview_revoked": "Revoked all previews"
+      "flag_preview_revoked": "Revoked all previews",
+      "push_created": "Created email",
+      "push_updated": "Edited email",
+      "push_deleted": "Deleted email",
+      "push_test_sent": "Sent test email",
+      "push_sent": "Sent email to subscribers"
     },
     "deletedEvent": "deleted event"
   },
@@ -468,6 +474,57 @@
     "toast": {
       "changed": "{name} set to {state}",
       "revoked": "All previews revoked"
+    }
+  },
+  "pushes": {
+    "title": "Email updates",
+    "new": "New email",
+    "untitled": "Untitled email",
+    "backToList": "All emails",
+    "subscribers": "Confirmed subscribers",
+    "noList": "Subscriber addresses are never shown or exported in the back office.",
+    "empty": "No emails yet.",
+    "sentBy": "Sent by {name}, {time}, to {count} people",
+    "createdAt": "Created {time}",
+    "unsaved": "Unsaved changes",
+    "preview": "Preview",
+    "progress": "Sending",
+    "results": "Results",
+    "progressText": "{done} of {total} processed",
+    "stats": {
+      "recipients": "Recipients",
+      "sent": "Sent",
+      "failed": "Failed",
+      "bounced": "Bounced",
+      "complained": "Complaints",
+      "unsubscribed": "Unsubscribed via this email"
+    },
+    "sentAt": "Sending started {time}",
+    "missingCount": "{count} missing",
+    "subject": "Subject",
+    "body": "Body",
+    "readOnly": "Sent emails cannot be changed.",
+    "delete": "Delete draft",
+    "save": "Save",
+    "test": "Send me a test in {language}",
+    "send": "Send",
+    "confirmSend": "This goes to {total} subscribers ({zh} Simplified Chinese, {en} English). It cannot be changed or recalled afterwards. Send it?",
+    "confirmDelete": "Delete this draft? This cannot be undone.",
+    "status": {
+      "draft": "Draft",
+      "sending": "Sending",
+      "sent": "Sent"
+    },
+    "errors": {
+      "conflict": "Someone else has changed this email. Refresh before editing again.",
+      "incomplete": "Both Simplified Chinese and English need a subject and a body.",
+      "invalidBody": "Line {line} of the {language} body contains unsupported formatting."
+    },
+    "toast": {
+      "saved": "Saved",
+      "testSent": "{language} test sent to {email}",
+      "sending": "Sending started",
+      "deleted": "Draft deleted"
     }
   }
 }
