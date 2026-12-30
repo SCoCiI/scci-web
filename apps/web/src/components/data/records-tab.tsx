@@ -25,7 +25,8 @@ import type { MapLabels } from "./records-map";
 
 const RecordsMap = dynamic(() => import("./records-map"), {
   ssr: false,
-  loading: () => <div className="h-[70svh] max-h-[640px] min-h-80 rounded-2xl bg-[#d5e7ee] sm:h-[560px]" />,
+  // Same shape as the map (FRAME_ASPECT), so nothing moves when it arrives.
+  loading: () => <div className="aspect-[1000/1231] w-full rounded-2xl bg-[#d5e7ee]" />,
 });
 
 export function RecordsTab() {
@@ -178,73 +179,76 @@ export function RecordsTab() {
         )}
       </div>
 
-      <div className="mt-4">
-        <RecordsMap
-          locale={locale}
-          by={view.by}
-          rows={rows}
-          classes={classes}
-          labels={labels}
-          tableId={tableId}
-        />
-        <Legend classes={classes} noData={t("noData")} title={t("legend")} />
-      </div>
+      {/* Portrait map; on wide screens the table sits beside it. */}
+      <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] lg:items-start">
+        <div className="w-full max-w-lg">
+          <RecordsMap
+            locale={locale}
+            by={view.by}
+            rows={rows}
+            classes={classes}
+            labels={labels}
+            tableId={tableId}
+          />
+          <Legend classes={classes} noData={t("noData")} title={t("legend")} />
+        </div>
 
-      <div className="mt-10">
-        {stats && total === 0 ? (
-          <p id={tableId} className="text-neutral-600">
-            {t("noData")}
-          </p>
-        ) : (
-          <table id={tableId} className="w-full max-w-xl border-collapse text-start">
-            <caption className="mb-3 text-start text-lg font-semibold text-brand-900">{caption}</caption>
-            <thead>
-              <tr className="border-b border-neutral-300 text-sm text-neutral-600">
-                <th
-                  scope="col"
-                  aria-sort={order === "name" ? "ascending" : "none"}
-                  className="py-2 text-start font-medium"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOrder("name")}
-                    className="inline-flex min-h-10 items-center gap-1 hover:text-brand-700"
+        <div>
+          {stats && total === 0 ? (
+            <p id={tableId} className="text-neutral-600">
+              {t("noData")}
+            </p>
+          ) : (
+            <table id={tableId} className="w-full max-w-xl border-collapse text-start">
+              <caption className="mb-3 text-start text-lg font-semibold text-brand-900">{caption}</caption>
+              <thead>
+                <tr className="border-b border-neutral-300 text-sm text-neutral-600">
+                  <th
+                    scope="col"
+                    aria-sort={order === "name" ? "ascending" : "none"}
+                    className="py-2 text-start font-medium"
                   >
-                    {t(view.by === "county" ? "table.county" : "table.constituency")}
-                    <ArrowDownUp className="size-3.5" aria-hidden />
-                  </button>
-                </th>
-                <th
-                  scope="col"
-                  aria-sort={order === "count" ? "descending" : "none"}
-                  className="py-2 text-end font-medium"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOrder("count")}
-                    className="inline-flex min-h-10 items-center gap-1 hover:text-brand-700"
+                    <button
+                      type="button"
+                      onClick={() => setOrder("name")}
+                      className="inline-flex min-h-10 items-center gap-1 hover:text-brand-700"
+                    >
+                      {t(view.by === "county" ? "table.county" : "table.constituency")}
+                      <ArrowDownUp className="size-3.5" aria-hidden />
+                    </button>
+                  </th>
+                  <th
+                    scope="col"
+                    aria-sort={order === "count" ? "descending" : "none"}
+                    className="py-2 text-end font-medium"
                   >
-                    {t("table.count")}
-                    <ArrowDownUp className="size-3.5" aria-hidden />
-                  </button>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {table.map((r) => (
-                <tr key={r.key} className="border-b border-neutral-100">
-                  <td className="py-2.5 text-neutral-800">
-                    {r.name}
-                    {r.english && <span className="ms-2 text-sm text-neutral-500">{r.english}</span>}
-                  </td>
-                  <td className="py-2.5 text-end font-medium text-neutral-900 tabular-nums">
-                    {format.number(r.count)}
-                  </td>
+                    <button
+                      type="button"
+                      onClick={() => setOrder("count")}
+                      className="inline-flex min-h-10 items-center gap-1 hover:text-brand-700"
+                    >
+                      {t("table.count")}
+                      <ArrowDownUp className="size-3.5" aria-hidden />
+                    </button>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+              </thead>
+              <tbody>
+                {table.map((r) => (
+                  <tr key={r.key} className="border-b border-neutral-100">
+                    <td className="py-2.5 text-neutral-800">
+                      {r.name}
+                      {r.english && <span className="ms-2 text-sm text-neutral-500">{r.english}</span>}
+                    </td>
+                    <td className="py-2.5 text-end font-medium text-neutral-900 tabular-nums">
+                      {format.number(r.count)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
     </div>
   );
