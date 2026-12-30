@@ -175,7 +175,7 @@
   "data": {
     "title": "Data",
     "description": "Incidents of discrimination, harassment, hate and violence against Chinese people in Ireland recorded by SCCI volunteers, by county and constituency.",
-    "intro": "These figures count incidents of discrimination, harassment, hate and violence against Chinese people in Ireland that SCCI volunteers have learned of and recorded. Many incidents are never reported, so the figures do not show every incident. Records are not independently verified.",
+    "intro": "These figures count incidents of discrimination, harassment, hate and violence against Chinese people in Ireland that SCCI volunteers have learned of and recorded. Many incidents are never reported, so the figures do not show every incident.",
     "helpLink": "Experienced an incident like this? Contact us",
     "tabs": {
       "records": "Our records"
@@ -202,7 +202,7 @@
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "dublin": "Dublin",
-      "ireland": "Whole country",
+      "ireland": "Ireland",
       "wheelHint": "Hold Ctrl and scroll to zoom the map",
       "wheelHintMac": "Hold ⌘ and scroll to zoom the map",
       "touchHint": "Use two fingers to move the map",

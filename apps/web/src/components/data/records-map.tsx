@@ -3,7 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import type { RecordsBy } from "@scci/shared";
 import L from "leaflet";
-import { Home, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { colorOf, type ColorClass } from "@/lib/data/color-scale";
 import type { AreaRow } from "@/lib/data/records";
@@ -14,13 +14,19 @@ import { addBasemap, BASEMAP_URL, SEA } from "./basemap";
  * Loaded only on the data page, in the browser, over the self-hosted basemap (SPEC-0008 §7).
  */
 
-/** Square-ish frame around the whole island; the map cannot be dragged outside it (PRD-0010 §3.4). */
+/**
+ * Portrait frame around the whole island, the extent of the basemap (PRD-0010 §3.4). The map box has
+ * the same shape (FRAME_ASPECT) and can neither zoom out nor be dragged beyond it, so it never
+ * shows anything outside the basemap.
+ */
 const MAX_BOUNDS = L.latLngBounds([51.2, -11.0], [55.6, -5.0]);
 /** The Republic of Ireland: the first view and the "Ireland" button. */
 const IRELAND = L.latLngBounds([51.4, -10.7], [55.45, -5.95]);
 /** County Dublin, for the "Dublin" button. */
 const DUBLIN = L.latLngBounds([53.17, -6.55], [53.64, -6.0]);
 const MAX_ZOOM = 13;
+/** Width / height of the frame in Web Mercator: 6° of longitude by 51.2°–55.6° of latitude. */
+export const FRAME_ASPECT = "1000 / 1231";
 
 const FILES: Record<RecordsBy, string> = {
   county: "/geo/counties-2019.json",
@@ -124,11 +130,10 @@ export default function RecordsMap({
       attributionControl: true,
     });
     m.attributionControl.setPrefix(false).addAttribution(labels.attribution);
-    const fit = () => {
-      m.setMinZoom(Math.max(0, m.getBoundsZoom(IRELAND) - 0.25));
-    };
-    m.fitBounds(IRELAND);
+    // The furthest out is where the frame just covers the box.
+    const fit = () => m.setMinZoom(m.getBoundsZoom(MAX_BOUNDS, true));
     fit();
+    m.fitBounds(IRELAND);
     m.on("resize", fit);
     let alive = true;
     void addBasemap(m, MAX_BOUNDS, MAX_ZOOM, locale, () => alive);
@@ -230,8 +235,8 @@ export default function RecordsMap({
         aria-label={labels.region}
         aria-describedby={`${tableId}-hint`}
         // Leaflet's own stylesheet sets a grey background, too close to "no data"; sea blue instead.
-        style={{ background: SEA }}
-        className="h-[70svh] max-h-[640px] min-h-80 w-full overflow-hidden rounded-2xl sm:h-[560px]"
+        style={{ background: SEA, aspectRatio: FRAME_ASPECT }}
+        className="w-full overflow-hidden rounded-2xl"
       />
       <div className="absolute end-3 top-3 z-[1000] flex flex-col gap-2">
         <button
@@ -259,12 +264,10 @@ export default function RecordsMap({
         </button>
         <button
           type="button"
-          className={button}
-          aria-label={labels.ireland}
-          title={labels.ireland}
+          className={`${button} w-auto px-3 text-sm font-medium`}
           onClick={() => map.current?.flyToBounds(IRELAND, { duration: 0.6 })}
         >
-          <Home className="size-5" aria-hidden />
+          {labels.ireland}
         </button>
       </div>
       {hint && (
