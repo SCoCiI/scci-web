@@ -49,6 +49,17 @@ export const auditRoutes: FastifyPluginAsync<{ db: Db; auth: Auth }> = async (ap
         ? await db.event.findMany({ where: { id: { in: eventIds } }, select: { id: true, slug: true } })
         : [];
       const eventSlug = new Map(events.map((e) => [e.id, e.slug]));
+      // Deleted incident records are shown without a link.
+      const incidentIds = page
+        .filter((r) => r.targetType === "incident" && r.targetId)
+        .map((r) => r.targetId!);
+      const liveIncidents = new Set(
+        incidentIds.length
+          ? (await db.incident.findMany({ where: { id: { in: incidentIds } }, select: { id: true } })).map(
+              (i) => i.id,
+            )
+          : [],
+      );
       return {
         total,
         page: q.page,
@@ -69,9 +80,11 @@ export const auditRoutes: FastifyPluginAsync<{ db: Db; auth: Auth }> = async (ap
                 }
               : r.targetType === "event" && r.targetId
                 ? { type: "event", id: r.targetId, name: eventSlug.get(r.targetId) ?? null }
-                : r.targetType
-                  ? { type: r.targetType, id: r.targetId }
-                  : null,
+                : r.targetType === "incident" && r.targetId
+                  ? { type: "incident", id: r.targetId, exists: liveIncidents.has(r.targetId) }
+                  : r.targetType
+                    ? { type: r.targetType, id: r.targetId }
+                    : null,
           changedFields: (r.changedFields as string[] | null) ?? [],
           ip: r.ip,
         })),

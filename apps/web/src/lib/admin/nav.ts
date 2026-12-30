@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   Mail,
   ScrollText,
+  ShieldAlert,
   ToggleRight,
   Users,
   type LucideIcon,
@@ -17,7 +18,7 @@ import {
 export interface AdminNavItem {
   href: string;
   /** Key under "nav" in messages/admin/*.json */
-  label: "dashboard" | "events" | "pushes" | "users" | "auditLogs" | "flags";
+  label: "dashboard" | "events" | "incidents" | "pushes" | "users" | "auditLogs" | "flags";
   icon: LucideIcon;
   permission?: Permission;
 }
@@ -25,6 +26,7 @@ export interface AdminNavItem {
 export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/", label: "dashboard", icon: LayoutDashboard },
   { href: "/events", label: "events", icon: CalendarDays, permission: "event:manage" },
+  { href: "/incidents", label: "incidents", icon: ShieldAlert, permission: "incident:read" },
   { href: "/pushes", label: "pushes", icon: Mail, permission: "email:send" },
   { href: "/users", label: "users", icon: Users, permission: "user:invite" },
   { href: "/audit-logs", label: "auditLogs", icon: ScrollText, permission: "audit:read" },
