@@ -3,7 +3,7 @@
  * Flags are declared here, with the feature; the back office only changes their state.
  * A flag without a database record, or one that cannot be read, is off (ADR-0008 §2).
  */
-export const FEATURE_FLAGS = ["subscription"] as const;
+export const FEATURE_FLAGS = ["subscription", "dataRecords"] as const;
 export type FeatureFlag = (typeof FEATURE_FLAGS)[number];
 
 export const FLAG_STATES = ["off", "limited", "on"] as const;
