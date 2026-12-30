@@ -19,11 +19,12 @@ import {
   type RecordsView,
   type SortOrder,
 } from "@/lib/data/records";
-import type { MapLabels } from "./records-map";
+import { GEO } from "@/lib/data/geo-files";
+import type { MapLabels } from "./area-map";
 
 /** The "Our records" tab (PRD-0010 §3, SPEC-0008 §8). Numbers come live from the API. */
 
-const RecordsMap = dynamic(() => import("./records-map"), {
+const AreaMap = dynamic(() => import("./area-map"), {
   ssr: false,
   // Same shape as the map (FRAME_ASPECT), so nothing moves when it arrives.
   loading: () => <div className="aspect-[1000/1231] w-full rounded-2xl bg-[#d5e7ee]" />,
@@ -182,9 +183,9 @@ export function RecordsTab() {
       {/* Portrait map; on wide screens the table sits beside it. */}
       <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] lg:items-start">
         <div className="w-full max-w-lg">
-          <RecordsMap
+          <AreaMap
             locale={locale}
-            by={view.by}
+            geo={view.by === "county" ? GEO.counties : GEO.constituencies}
             rows={rows}
             classes={classes}
             labels={labels}
