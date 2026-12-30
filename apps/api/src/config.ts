@@ -55,6 +55,8 @@ const schema = z
     R2_BUCKET: z.string().default("scci-media"),
     R2_ACCESS_KEY_ID: z.string().optional(),
     R2_SECRET_ACCESS_KEY: z.string().optional(),
+    /** Monthly CSO refresh for the public data tab (SPEC-0009 §5.2); defaults to on in production only. */
+    CSO_REFRESH: z.enum(["on", "off"]).optional(),
   })
   .superRefine((c, ctx) => {
     const issue = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });

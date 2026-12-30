@@ -12,3 +12,4 @@ export * from "./geo";
 export * from "./incidents";
 export * from "./incident-labels";
 export * from "./records-stats";
+export * from "./cso";

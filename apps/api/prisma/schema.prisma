@@ -542,3 +542,24 @@ model IncidentVictim {
   @@index([incidentId])
   @@map("incident_victim")
 }
+
+// ── Public data from the CSO (SPEC-0009 §4) ──────────────────────────────────────────
+
+/// One section of the public data tab, built from CSO tables and replaced as a whole.
+model CsoView {
+  /// One of CSO_VIEWS (packages/shared/src/cso.ts)
+  key           String    @id @db.VarChar(40)
+  /// Section data in the shape of packages/shared/src/cso.ts; null until the first success
+  data          Json?
+  /// Latest `updated` among the source tables, as CSO reports it
+  sourceUpdated DateTime? @db.DateTime(3)
+  /// Last successful refresh
+  fetchedAt     DateTime? @db.DateTime(3)
+  /// Last failed attempt and why ("http_503", "parse:<table>: <detail>", …)
+  failedAt      DateTime? @db.DateTime(3)
+  error         String?   @db.VarChar(200)
+  /// Last alert e-mail about a table that could not be read
+  alertedAt     DateTime? @db.DateTime(3)
+
+  @@map("cso_view")
+}
