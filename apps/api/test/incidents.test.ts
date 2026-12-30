@@ -72,9 +72,9 @@ describe("incident records", () => {
     const edited = await volunteer.call("PUT", `/api/admin/incidents/${other.id}`, {
       ...record(),
       version: other.version,
-      injury: "minor",
+      injury: "self_treated",
     });
-    expect(edited.json().injury).toBe("minor");
+    expect(edited.json().injury).toBe("self_treated");
   });
 
   it("stores the narrative encrypted", async () => {
@@ -117,7 +117,7 @@ describe("incident records", () => {
       constituency: "cork-east",
     });
     expect(first.statusCode).toBe(200);
-    expect((await save(i.version, { injury: "minor" })).json().error.code).toBe("INCIDENT_CONFLICT");
+    expect((await save(i.version, { injury: "self_treated" })).json().error.code).toBe("INCIDENT_CONFLICT");
     const log = await db.auditLog.findFirst({ where: { targetId: i.id, action: "incident.updated" } });
     expect(log!.changedFields).toEqual(["county", "constituency", "narrative"]);
     expect(JSON.stringify(log)).not.toContain("Changed text");

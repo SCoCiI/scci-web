@@ -28,13 +28,16 @@ test("a volunteer records an incident on a phone; an admin exports and deletes i
   await page.getByLabel("发生日期").click();
   await page.locator(".rdp-day:not(.rdp-outside):not([data-disabled]) button").first().click();
   // Carlow has one constituency, chosen automatically.
-  await choose(page, "郡", "卡洛（Carlow）");
+  await page.getByRole("combobox", { name: "郡" }).click();
+  await page.getByRole("textbox", { name: "搜索" }).fill("carl");
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await page.getByRole("option", { name: "卡洛（Carlow）" }).click();
   await expect(page.getByRole("combobox", { name: "国会选区" })).toHaveText("Carlow-Kilkenny");
   await page.getByLabel("城镇 / 区域").fill(area);
   await choose(page, "场所类型", "街道");
   await page.getByRole("button", { name: "言语辱骂或骚扰" }).click();
   await choose(page, "种族歧视言行", "有");
-  await choose(page, "受伤情况", "轻伤");
+  await choose(page, "受伤情况", "无需就医的皮外伤");
   await choose(page, "是否报警", "已报警");
   await choose(page, "年龄段", "18–25");
   await choose(page, "性别", "女");
@@ -53,11 +56,11 @@ test("a volunteer records an incident on a phone; an admin exports and deletes i
 
   // Edit.
   await page.getByRole("link", { name: "编辑" }).click();
-  await choose(page, "受伤情况", "需要就医");
+  await choose(page, "受伤情况", "需要住院");
   await page.getByRole("button", { name: "保存" }).click();
   // Back on the detail page (the form also holds the option text in a hidden select).
   await expect(page.getByRole("heading", { name: "事件记录" })).toBeVisible();
-  await expect(page.locator("dd", { hasText: "需要就医" })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "需要住院" })).toBeVisible();
 
   // The list filters by county.
   await page.goto("/incidents?county=carlow");

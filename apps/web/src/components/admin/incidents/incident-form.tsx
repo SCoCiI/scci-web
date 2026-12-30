@@ -22,6 +22,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { SearchableSelect } from "@/components/ui/searchable-select";
 import { Select } from "@/components/ui/select";
 import { errorKey, getJson, postJson, sendJson } from "@/lib/admin/api";
 import { cn } from "@/lib/cn";
@@ -286,11 +287,12 @@ export function IncidentForm({ id }: { id?: string }) {
           options={enumOptions(TIMES_OF_DAY, labels.timeOfDay)}
         />
         <div className="space-y-1.5">
-          <Select
-            fullWidth
+          <SearchableSelect
             label={t("fields.county")}
             value={form.county}
             placeholder={t("fields.choose")}
+            searchPlaceholder={tc("common.search")}
+            noResults={tc("common.noResults")}
             onValueChange={chooseCounty}
             invalid={Boolean(err("county"))}
             options={COUNTIES.map((c) => ({ value: c, label: labels.counties[c] }))}
@@ -298,10 +300,11 @@ export function IncidentForm({ id }: { id?: string }) {
           <FieldError message={err("county")} />
         </div>
         <div className="space-y-1.5">
-          <Select
-            fullWidth
+          <SearchableSelect
             label={t("fields.constituency")}
             value={form.constituency}
+            searchPlaceholder={tc("common.search")}
+            noResults={tc("common.noResults")}
             placeholder={form.county ? t("fields.choose") : t("fields.chooseCountyFirst")}
             disabled={!form.county}
             onValueChange={(v) => set("constituency", v)}

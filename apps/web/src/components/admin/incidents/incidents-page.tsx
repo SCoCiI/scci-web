@@ -15,6 +15,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { SearchableSelect } from "@/components/ui/searchable-select";
 import { Select } from "@/components/ui/select";
 import { getJson } from "@/lib/admin/api";
 import { cn } from "@/lib/cn";
@@ -152,7 +153,7 @@ export function IncidentsPage({ permissions }: { permissions: readonly Permissio
         </button>
         <div
           className={cn(
-            "mt-3 gap-3 sm:mt-0 sm:grid sm:grid-cols-2 lg:grid-cols-3",
+            "mt-3 gap-3 sm:mt-0 sm:grid sm:grid-cols-2 lg:grid-cols-4",
             showFilters ? "grid" : "hidden",
           )}
         >
@@ -170,17 +171,19 @@ export function IncidentsPage({ permissions }: { permissions: readonly Permissio
             clearable
             min={filters.from || undefined}
           />
-          <Select
-            fullWidth
+          <SearchableSelect
             label={t("fields.county")}
             value={filters.county}
+            searchPlaceholder={tc("common.search")}
+            noResults={tc("common.noResults")}
             onValueChange={(v) => navigate({ county: v, constituency: "" })}
             options={[all, ...COUNTIES.map((c) => ({ value: c, label: labels.counties[c] }))]}
           />
-          <Select
-            fullWidth
+          <SearchableSelect
             label={t("fields.constituency")}
             value={filters.constituency}
+            searchPlaceholder={tc("common.search")}
+            noResults={tc("common.noResults")}
             disabled={!filters.county}
             placeholder={t("fields.chooseCountyFirst")}
             onValueChange={(v) => navigate({ constituency: v })}
