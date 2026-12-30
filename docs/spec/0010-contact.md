@@ -43,7 +43,6 @@
 | Instagram | 账号名，新标签页打开（`rel="noopener"`） | 「二维码」 |
 | WhatsApp 社区 | 「加入 WhatsApp 社区」，新标签页打开 | 「二维码」 |
 
-3. WhatsApp 卡片下方的隐私提示（`contact.whatsappPrivacy`，PRD-0008 §3.2）。
 
 图标：邮箱用 lucide 的 `Mail`；Instagram 沿用 `components/icons/instagram-icon.tsx`；WhatsApp 新增同样写法的 `whatsapp-icon.tsx`（单色内联 SVG，`aria-hidden`）。
 
@@ -75,7 +74,7 @@
 
 ## 5. 多语言
 
-- 新增 `contact.*`：`title`、`intro`、`email`、`copy`、`copied`、`copyFailed`、`instagram`、`whatsapp`、`joinWhatsapp`、`qr`、`qrTitle`、`qrHint`、`close`、`whatsappPrivacy`，20 种语言。
+- 新增 `contact.*`：`title`、`intro`、`email`、`copy`、`copied`、`copyFailed`、`instagram`、`whatsapp`、`joinWhatsapp`、`qr`、`qrTitle`、`qrHint`、`close`，20 种语言。
 - 「我们可以用中文或英文回复」在所有语言中保留（PRD-0008 §6）。
 - 邮箱地址、Instagram 账号名不翻译。
 
