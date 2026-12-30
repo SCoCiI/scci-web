@@ -174,12 +174,12 @@
   },
   "data": {
     "title": "數據",
-    "description": "愛爾蘭針對華人的歧視、騷擾與暴力相關資料：SCCI 志工的紀錄，以及愛爾蘭中央統計局（CSO）的公開統計。",
+    "description": "愛爾蘭針對華人的歧視、騷擾與暴力相關數據：SCCI 志願者的紀錄，以及愛爾蘭中央統計局（CSO）的公開統計。",
     "intro": "這裡統計的是 SCCI 志願者了解並記錄的、發生在愛爾蘭的針對華人的歧視、騷擾、仇恨與暴力事件。很多事件沒有被報告，因此這些數字不代表全部事件。",
     "helpLink": "遇到這類事件？向我們報告",
     "tabs": {
-      "records": "我們的記錄",
-      "public": "公開資料"
+      "records": "社區報告",
+      "public": "官方統計"
     },
     "year": "年份",
     "allYears": "全部年份",
@@ -217,14 +217,14 @@
       "count": "事件數量"
     },
     "public": {
-      "intro": "以下資料來自愛爾蘭中央統計局（CSO），每月自動更新。",
-      "caveatEthnicity": "CSO 的犯罪統計不區分受害者的族裔，因此無法說明針對華人或亞裔的犯罪有多少；關於族裔的資料來自 CSO 的歧視調查。",
+      "intro": "以下數據來自愛爾蘭中央統計局（CSO），每月自動更新。",
+      "caveatEthnicity": "CSO 的犯罪統計不區分受害者的族裔，因此無法說明針對華人或亞裔的犯罪有多少；關於族裔的數據來自 CSO 的歧視調查。",
       "caveatReported": "犯罪統計只包括向警方報案並被記錄的犯罪。許多犯罪沒有報警，實際數量會更高；數字也可能隨警方調查進展而修訂。",
-      "unavailable": "暫時無法取得資料。",
+      "unavailable": "暫時無法取得數據。",
       "source": "來源：CSO 表",
       "updated": "{date} 更新",
-      "licence": "資料來自<cso>愛爾蘭中央統計局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 授權發布。本網站每月取得一次最新資料，最近一次：{date}。",
-      "showTable": "查看資料表",
+      "licence": "數據來自<cso>愛爾蘭中央統計局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 授權發布。本網站每月取得一次最新數據，最近一次：{date}。",
+      "showTable": "查看數據表",
       "series": {
         "asian": "亞裔",
         "all": "所有人"
@@ -273,17 +273,17 @@
         "actionHeader": "行動"
       },
       "crime": {
-        "title": "攻擊、騷擾與威脅類犯罪",
+        "title": "襲擊、騷擾與威脅類犯罪",
         "lead": "全國每年由警方記錄的數量（CSO 記錄犯罪統計）。",
         "category": "類別",
         "partial": "截至第 {quarters} 季",
-        "partialNote": "空心點與虛線：{year} 年的資料尚不完整（截至第 {quarters} 季）。",
+        "partialNote": "空心點與虛線：{year} 年的數據尚不完整（截至第 {quarters} 季）。",
         "yearHeader": "年份",
         "countHeader": "數量",
         "categories": {
-          "all": "全部攻擊、騷擾與威脅",
+          "all": "全部襲擊、騷擾與威脅",
           "assault-harm": "傷害他人",
-          "assault-other": "其他攻擊",
+          "assault-other": "其他襲擊",
           "harassment": "騷擾",
           "threats": "威脅殺人或造成嚴重傷害"
         }

@@ -23,7 +23,7 @@ test("the data page follows its flag and shows the live counts", async ({ page, 
     expect(res?.status()).toBe(200);
     await expect(visitor.getByRole("heading", { name: "遭受歧视的比例" })).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 15_000 });
-  await expect(visitor.getByRole("link", { name: "我们的记录" })).toHaveCount(0);
+  await expect(visitor.getByRole("link", { name: "社区报告" })).toHaveCount(0);
   await expect(visitor.locator('header a[href$="/data"]').first()).toBeAttached();
   expect((await visitor.request.get(`${PUBLIC}/api/public/records/stats`)).status()).toBe(404);
 
