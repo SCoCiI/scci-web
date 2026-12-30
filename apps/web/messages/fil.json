@@ -16,6 +16,8 @@
     "past": "Mga nakaraang kaganapan",
     "help": "Humingi ng tulong",
     "data": "Datos",
+    "reports": "Mga ulat ng komunidad",
+    "statistics": "Opisyal na estadistika",
     "joinUs": "Sumali sa amin",
     "contact": "Makipag-ugnayan",
     "subscribe": "Mag-subscribe",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "Mga ulat ng komunidad",
       "public": "Opisyal na estadistika"
+    },
+    "statistics": {
+      "discrimination": "Diskriminasyon",
+      "crime": "Krimen",
+      "population": "Apendiks: populasyong Asyano"
     },
     "year": "Taon",
     "allYears": "Lahat ng taon",

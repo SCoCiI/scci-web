@@ -16,6 +16,8 @@
     "past": "過往活動",
     "help": "求助",
     "data": "數據",
+    "reports": "社區報告",
+    "statistics": "官方統計",
     "joinUs": "加入我們",
     "contact": "聯絡我們",
     "subscribe": "訂閱",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "社區報告",
       "public": "官方統計"
+    },
+    "statistics": {
+      "discrimination": "歧視",
+      "crime": "犯罪",
+      "population": "附：亞裔人口"
     },
     "year": "年份",
     "allYears": "全部年份",

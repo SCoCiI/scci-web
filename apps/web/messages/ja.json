@@ -16,6 +16,8 @@
     "past": "過去のイベント",
     "help": "相談・支援",
     "data": "データ",
+    "reports": "コミュニティからの報告",
+    "statistics": "公的統計",
     "joinUs": "参加する",
     "contact": "お問い合わせ",
     "subscribe": "購読",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "コミュニティからの報告",
       "public": "公的統計"
+    },
+    "statistics": {
+      "discrimination": "差別",
+      "crime": "犯罪",
+      "population": "付録：アジア系人口"
     },
     "year": "年",
     "allYears": "すべての年",

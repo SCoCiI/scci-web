@@ -18,7 +18,13 @@ export const MAIN_NAV: NavItem[] = [
     ],
   },
   { href: "/help", label: "help" },
-  { href: "/data", label: "data" },
+  {
+    label: "data",
+    children: [
+      { href: "/data/reports", label: "reports" },
+      { href: "/data/statistics", label: "statistics" },
+    ],
+  },
   { href: "/volunteer", label: "joinUs" },
   { href: "/contact", label: "contact" },
 ];
@@ -27,11 +33,16 @@ export function isGroup(item: NavItem): item is { label: string; children: NavLi
   return "children" in item;
 }
 
-/** The navigation without the links whose features are hidden (SPEC-0008 §8.2). */
+/**
+ * The navigation without the links whose features are hidden (SPEC-0008 §8.2). A group left with
+ * one link becomes that link under the group's name: "Data" goes straight to the official
+ * statistics while community reports are hidden.
+ */
 export function visibleNav(hidden: readonly string[]): NavItem[] {
   return MAIN_NAV.flatMap((item): NavItem[] => {
     if (!isGroup(item)) return hidden.includes(item.href) ? [] : [item];
     const children = item.children.filter((c) => !hidden.includes(c.href));
+    if (children.length === 1) return [{ href: children[0]!.href, label: item.label }];
     return children.length ? [{ ...item, children }] : [];
   });
 }

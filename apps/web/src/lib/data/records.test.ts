@@ -16,8 +16,8 @@ describe("records view", () => {
   });
 
   it("writes only what differs from the defaults", () => {
-    expect(viewQuery({ year: 2026, by: "county" }, NOW)).toBe("tab=records");
-    expect(viewQuery({ year: "all", by: "constituency" }, NOW)).toBe("tab=records&year=all&by=constituency");
+    expect(viewQuery({ year: 2026, by: "county" }, NOW)).toBe("");
+    expect(viewQuery({ year: "all", by: "constituency" }, NOW)).toBe("year=all&by=constituency");
   });
 });
 

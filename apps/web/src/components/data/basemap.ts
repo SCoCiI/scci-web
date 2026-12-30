@@ -13,6 +13,31 @@ import { basemapLang } from "@/lib/data/basemap-lang";
 export const BASEMAP_URL = process.env.NEXT_PUBLIC_BASEMAP_URL ?? "";
 /** Soft sea colour, also behind the map outside the basemap's frame (the frame is portrait). */
 export const SEA = "#d5e7ee";
+/**
+ * Land outside our areas (Northern Ireland, Scotland…) in a light grey, paler than "no data"
+ * (#d4d4d4): the basemap's greens (grass, farmland, woods, parks) looked like our brand-green
+ * colour classes.
+ */
+export const LAND = "#ececec";
+const LAND_FILLS = [
+  "earth",
+  "park_a",
+  "park_b",
+  "wood_a",
+  "wood_b",
+  "scrub_a",
+  "scrub_b",
+  "glacier",
+  "sand",
+  "beach",
+  "zoo",
+  "pedestrian",
+  "school",
+  "hospital",
+  "industrial",
+  "aerodrome",
+  "military",
+] as const;
 
 /** Memoises byte ranges so both layers read each tile from the network once. */
 function sharedSource(url: string, Source: typeof import("pmtiles").FetchSource) {
@@ -69,8 +94,23 @@ export async function addBasemap(
     ]);
     if (!alive()) return;
 
-    // The light theme with a calmer sea, so the area colours stand out.
-    const flavor = { ...namedFlavor("light"), water: SEA, background: SEA };
+    // The light theme with a calmer sea and grey land, so only our areas carry colour.
+    const light = namedFlavor("light");
+    const flavor = {
+      ...light,
+      ...Object.fromEntries(LAND_FILLS.map((k) => [k, LAND])),
+      landcover: light.landcover && {
+        grassland: LAND,
+        barren: LAND,
+        urban_area: LAND,
+        farmland: LAND,
+        glacier: LAND,
+        scrub: LAND,
+        forest: LAND,
+      },
+      water: SEA,
+      background: SEA,
+    };
     const common = { url: archive, bounds, maxDataZoom: maxZoom, maxZoom, noWrap: true };
     leafletLayer({
       ...common,

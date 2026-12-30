@@ -16,6 +16,8 @@
     "past": "Sự kiện đã qua",
     "help": "Tìm trợ giúp",
     "data": "Dữ liệu",
+    "reports": "Báo cáo từ cộng đồng",
+    "statistics": "Thống kê chính thức",
     "joinUs": "Tham gia",
     "contact": "Liên hệ",
     "subscribe": "Đăng ký nhận tin",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "Báo cáo từ cộng đồng",
       "public": "Thống kê chính thức"
+    },
+    "statistics": {
+      "discrimination": "Phân biệt đối xử",
+      "crime": "Tội phạm",
+      "population": "Phụ lục: dân số người châu Á"
     },
     "year": "Năm",
     "allYears": "Tất cả các năm",

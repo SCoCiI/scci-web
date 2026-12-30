@@ -16,6 +16,8 @@
     "past": "过往活动",
     "help": "求助",
     "data": "数据",
+    "reports": "社区报告",
+    "statistics": "官方统计",
     "joinUs": "加入我们",
     "contact": "联系我们",
     "subscribe": "订阅",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "社区报告",
       "public": "官方统计"
+    },
+    "statistics": {
+      "discrimination": "歧视",
+      "crime": "犯罪",
+      "population": "附：亚裔人口"
     },
     "year": "年份",
     "allYears": "全部年份",
