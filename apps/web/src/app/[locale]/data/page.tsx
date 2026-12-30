@@ -41,8 +41,8 @@ export default async function DataPage({ params }: Props) {
       <div className="mt-6 max-w-3xl space-y-3 text-neutral-700">
         <p>{t("intro")}</p>
         <p>
-          {/* The help page (P6) is not built yet; until then this goes to Contact (SPEC-0008 §8.4). */}
-          <Link href="/contact" className="font-medium text-brand-700 underline underline-offset-2">
+          {/* To the help page (P6), SPEC-0008 §8.4. */}
+          <Link href="/help" className="font-medium text-brand-700 underline underline-offset-2">
             {t("helpLink")}
           </Link>
         </p>
