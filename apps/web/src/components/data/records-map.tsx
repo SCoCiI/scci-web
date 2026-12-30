@@ -3,7 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import type { RecordsBy } from "@scci/shared";
 import L from "leaflet";
-import { Home, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { colorOf, type ColorClass } from "@/lib/data/color-scale";
 import type { AreaRow } from "@/lib/data/records";
@@ -264,12 +264,10 @@ export default function RecordsMap({
         </button>
         <button
           type="button"
-          className={button}
-          aria-label={labels.ireland}
-          title={labels.ireland}
+          className={`${button} w-auto px-3 text-sm font-medium`}
           onClick={() => map.current?.flyToBounds(IRELAND, { duration: 0.6 })}
         >
-          <Home className="size-5" aria-hidden />
+          {labels.ireland}
         </button>
       </div>
       {hint && (
