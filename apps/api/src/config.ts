@@ -35,6 +35,11 @@ const schema = z
       .string()
       .regex(/^[0-9a-f]{64}$/i)
       .optional(),
+    /** Master key for incident narratives: 64 hex characters (SPEC-0007 §3). Never lose it. */
+    INCIDENT_SECRET: z
+      .string()
+      .regex(/^[0-9a-f]{64}$/i)
+      .optional(),
     /** Sender of push emails (PRD-0007 §5). */
     PUSH_FROM: z.string().default("SCCI <news@scci.ie>"),
     /** Push emails per second, within the SES sending rate (ADR-0005 §10). */
@@ -67,6 +72,7 @@ const schema = z
     if (c.MEDIA_DRIVER !== "r2") issue("MEDIA_DRIVER", "production stores images in R2");
     if (!c.PREVIEW_SECRET) issue("PREVIEW_SECRET", "required in production");
     if (!c.SUBSCRIBER_SECRET) issue("SUBSCRIBER_SECRET", "required in production");
+    if (!c.INCIDENT_SECRET) issue("INCIDENT_SECRET", "required in production");
     if (!c.SES_FEEDBACK_QUEUE_URL) issue("SES_FEEDBACK_QUEUE_URL", "required in production");
     if (!c.ADMIN_ORIGIN.startsWith("https://")) issue("ADMIN_ORIGIN", "must be https in production");
     if (c.TURNSTILE_SECRET_KEY === "disabled" || c.TURNSTILE_SECRET_KEY === TURNSTILE_TEST_SECRET)

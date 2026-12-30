@@ -1,12 +1,5 @@
-import {
-  createCipheriv,
-  createDecipheriv,
-  createHash,
-  createHmac,
-  hkdfSync,
-  randomBytes,
-  timingSafeEqual,
-} from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { decrypt, deriveKey, encrypt } from "../lib/aes-gcm.js";
 
 /**
  * Field-level protection of subscriber emails (ADR-0004 §10, SPEC-0006 §2). One master secret,
@@ -20,9 +13,7 @@ export interface SubscriberKeys {
 }
 
 export function deriveKeys(secretHex: string): SubscriberKeys {
-  const master = Buffer.from(secretHex, "hex");
-  if (master.length !== 32) throw new Error("SUBSCRIBER_SECRET must be 32 bytes of hex");
-  const derive = (info: string) => Buffer.from(hkdfSync("sha256", master, Buffer.alloc(0), info, 32));
+  const derive = (info: string) => deriveKey(secretHex, info, "SUBSCRIBER_SECRET");
   return {
     encryption: derive("scci/email-encryption"),
     lookup: derive("scci/email-lookup"),
@@ -35,25 +26,11 @@ export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 const b64url = (b: Buffer) => b.toString("base64url");
 
 /** `v1:` + base64(IV ‖ ciphertext ‖ tag). A random IV per value. */
-export function encryptEmail(keys: SubscriberKeys, email: string): string {
-  const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", keys.encryption, iv);
-  const data = Buffer.concat([cipher.update(normalizeEmail(email), "utf8"), cipher.final()]);
-  return `v1:${Buffer.concat([iv, data, cipher.getAuthTag()]).toString("base64")}`;
-}
+export const encryptEmail = (keys: SubscriberKeys, email: string) =>
+  encrypt(keys.encryption, normalizeEmail(email));
 
 /** Throws if the value was altered or another key was used. */
-export function decryptEmail(keys: SubscriberKeys, value: string): string {
-  if (!value.startsWith("v1:")) throw new Error("unknown encryption version");
-  const raw = Buffer.from(value.slice(3), "base64");
-  const iv = raw.subarray(0, 12);
-  const tag = raw.subarray(raw.length - 16);
-  const decipher = createDecipheriv("aes-256-gcm", keys.encryption, iv);
-  decipher.setAuthTag(tag);
-  return Buffer.concat([decipher.update(raw.subarray(12, raw.length - 16)), decipher.final()]).toString(
-    "utf8",
-  );
-}
+export const decryptEmail = (keys: SubscriberKeys, value: string) => decrypt(keys.encryption, value);
 
 /** Blind index: the same email always gives the same value, which cannot be turned back into it. */
 export const emailLookup = (keys: SubscriberKeys, email: string) =>
