@@ -174,11 +174,12 @@
   },
   "data": {
     "title": "Dữ liệu",
-    "description": "Các vụ phân biệt đối xử, quấy rối, thù ghét và bạo lực nhắm vào người Hoa tại Ireland do tình nguyện viên SCCI ghi nhận, theo hạt và khu vực bầu cử.",
+    "description": "Dữ liệu về phân biệt đối xử, quấy rối và bạo lực đối với người Hoa ở Ireland: hồ sơ của SCCI và số liệu thống kê công khai của Cục Thống kê Trung ương (CSO).",
     "intro": "Các số liệu này thống kê những vụ phân biệt đối xử, quấy rối, thù ghét và bạo lực nhắm vào người Hoa tại Ireland mà tình nguyện viên SCCI biết được và ghi lại. Nhiều vụ việc không được báo cáo, vì vậy các con số không phản ánh toàn bộ sự việc.",
     "helpLink": "Bạn gặp sự việc như thế này? Báo cho chúng tôi",
     "tabs": {
-      "records": "Ghi chép của chúng tôi"
+      "records": "Báo cáo từ cộng đồng",
+      "public": "Thống kê chính thức"
     },
     "year": "Năm",
     "allYears": "Tất cả các năm",
@@ -214,6 +215,101 @@
       "county": "Hạt",
       "constituency": "Khu vực bầu cử",
       "count": "Số vụ"
+    },
+    "public": {
+      "intro": "Số liệu dưới đây lấy từ Cục Thống kê Trung ương Ireland (CSO) và được cập nhật hằng tháng.",
+      "caveatEthnicity": "Thống kê tội phạm của CSO không ghi nhận sắc tộc của nạn nhân, nên không thể cho biết có bao nhiêu vụ nhắm vào người Hoa hay người châu Á. Số liệu về sắc tộc lấy từ khảo sát về phân biệt đối xử của CSO.",
+      "caveatReported": "Thống kê tội phạm chỉ gồm những vụ đã được trình báo và cảnh sát ghi nhận. Nhiều vụ không được trình báo nên con số thực tế cao hơn. Số liệu cũng có thể được điều chỉnh khi điều tra tiến triển.",
+      "unavailable": "Hiện chưa lấy được số liệu này.",
+      "source": "Nguồn: bảng CSO",
+      "updated": "cập nhật {date}",
+      "licence": "Dữ liệu của <cso>Cục Thống kê Trung ương Ireland (CSO)</cso>, công bố theo giấy phép <licence>CC BY 4.0</licence>. Trang này lấy số liệu mới nhất mỗi tháng; lần gần nhất: {date}.",
+      "showTable": "Xem bảng số liệu",
+      "series": {
+        "asian": "Người châu Á",
+        "all": "Tất cả"
+      },
+      "ethnicity": {
+        "all": "Tất cả",
+        "white-irish": "Người Ireland da trắng",
+        "traveller-roma": "Người Traveller Ireland và người Roma",
+        "other-white": "Người da trắng khác",
+        "asian": "Người châu Á (gồm người Hoa)",
+        "black": "Người da đen",
+        "other": "Sắc tộc khác"
+      },
+      "setting": {
+        "workplace": "Nơi làm việc",
+        "job-seeking": "Khi tìm việc",
+        "social": "Cửa hàng, quán rượu, nhà hàng và nơi giải trí",
+        "financial": "Ngân hàng và dịch vụ tài chính",
+        "education": "Giáo dục",
+        "housing": "Nhà ở",
+        "health": "Dịch vụ y tế",
+        "transport": "Giao thông",
+        "public-services": "Dịch vụ công khác",
+        "garda": "Khi làm việc với cảnh sát"
+      },
+      "action": {
+        "verbal": "Phản đối trực tiếp",
+        "written": "Phản đối bằng văn bản",
+        "complaint": "Khiếu nại chính thức",
+        "garda": "Liên hệ cảnh sát",
+        "legal": "Khởi kiện",
+        "none": "Không làm gì"
+      },
+      "discrimination": {
+        "title": "Tỷ lệ bị phân biệt đối xử",
+        "overallTitle": "Theo sắc tộc",
+        "lead": "Tỷ lệ người từ 18 tuổi trở lên bị phân biệt đối xử trong hai năm trước khảo sát năm {year}.",
+        "share": "Tỷ lệ",
+        "ethnicityHeader": "Sắc tộc",
+        "asianNote": "Khảo sát xếp người Hoa chung nhóm \"người châu Á\" với các gốc châu Á khác (như người Ấn Độ), không tách riêng người Hoa.",
+        "settingsTitle": "Theo hoàn cảnh: người châu Á và tất cả",
+        "settingsBase": "Tính trên tất cả người trả lời, kể cả những người không liên quan đến hoàn cảnh đó (ví dụ người không đi làm).",
+        "settingHeader": "Hoàn cảnh",
+        "actionsTitle": "Hành động sau khi bị phân biệt đối xử",
+        "actionsBase": "Tính trên những người đã bị phân biệt đối xử.",
+        "actionHeader": "Hành động"
+      },
+      "crime": {
+        "title": "Hành hung, quấy rối và đe dọa",
+        "lead": "Số vụ cảnh sát ghi nhận trên cả nước mỗi năm (thống kê tội phạm được ghi nhận của CSO).",
+        "category": "Loại",
+        "partial": "đến quý {quarters}",
+        "partialNote": "Điểm rỗng và đường đứt nét: số liệu năm {year} chưa đầy đủ (đến quý {quarters}).",
+        "yearHeader": "Năm",
+        "countHeader": "Số vụ",
+        "categories": {
+          "all": "Tất cả hành hung, quấy rối và đe dọa",
+          "assault-harm": "Hành hung gây thương tích",
+          "assault-other": "Hành hung khác",
+          "harassment": "Quấy rối",
+          "threats": "Đe dọa giết hoặc gây thương tích nghiêm trọng"
+        }
+      },
+      "divisions": {
+        "title": "Theo khu vực cảnh sát",
+        "lead": "Số vụ ghi nhận ở từng khu vực Garda trong năm đã chọn.",
+        "partialYear": "{year} (đến quý {quarters})",
+        "region": "Bản đồ số vụ theo khu vực cảnh sát",
+        "legend": "Số vụ",
+        "approx": "Ranh giới khu vực chỉ là gần đúng: CSO chưa công bố ranh giới hiện hành, nên bản đồ ghép từ ranh giới cũ.",
+        "gap": "Tổng cả nước cao hơn một chút so với tổng các khu vực, vì một số vụ không thuộc khu vực nào.",
+        "noRate": "Khu vực đông dân đương nhiên có nhiều vụ hơn; các con số này không dùng để so sánh mức độ an toàn giữa các nơi.",
+        "caption": "Số vụ theo khu vực cảnh sát, {year}: {category}",
+        "divisionHeader": "Khu vực cảnh sát"
+      },
+      "population": {
+        "title": "Nơi người châu Á sinh sống",
+        "national": "Theo điều tra dân số năm {year}, Ireland có {asian} người gốc châu Á, trong đó {chinese} người gốc Hoa.",
+        "note": "Chỉ làm bối cảnh để hiểu các con số trên trang này; không tính tỷ lệ nào từ đây.",
+        "region": "Bản đồ dân số người châu Á theo hạt",
+        "legend": "Số người",
+        "caption": "Dân số người châu Á theo hạt, điều tra năm {year}",
+        "asianHeader": "Dân số châu Á",
+        "shareHeader": "Tỷ lệ trong dân số"
+      }
     }
   },
   "counties": {
@@ -243,5 +339,15 @@
     "westmeath": "Westmeath",
     "wexford": "Wexford",
     "wicklow": "Wicklow"
+  },
+  "garda": {
+    "cork-city": "Thành phố Cork",
+    "cork-county": "Hạt Cork",
+    "dmr-north": "Bắc Dublin",
+    "dmr-north-central": "Trung Bắc Dublin",
+    "dmr-south": "Nam Dublin",
+    "dmr-south-central": "Trung Nam Dublin",
+    "dmr-east": "Đông Dublin",
+    "dmr-west": "Tây Dublin"
   }
 }

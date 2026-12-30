@@ -56,3 +56,34 @@ export function colorOf(count: number, classes: ColorClass[]): string {
   if (count <= 0) return NO_DATA_COLOR;
   return classes.find((c) => count >= c.min && (c.max === null || count <= c.max))?.color ?? NO_DATA_COLOR;
 }
+
+/** Rounds to two significant figures: 1,512 → 1,500; 82,765 → 83,000. */
+const roundTwo = (v: number) => {
+  if (v < 10) return Math.round(v);
+  const r = 10 ** (Math.floor(Math.log10(v)) - 1);
+  return Math.round(v / r) * r;
+};
+
+/**
+ * Classes that split the areas into groups of about the same size, with round edges (SPEC-0009
+ * §8.4). For CSO counts in the hundreds or thousands, where colorClasses would put nearly every
+ * area in its top class. Few distinct values fall back to colorClasses.
+ */
+export function quantileClasses(values: number[], n = CLASS_COLORS.length): ColorClass[] {
+  const sorted = values.filter((v) => v > 0).sort((a, b) => a - b);
+  if (new Set(sorted).size <= n) return colorClasses(sorted.at(-1) ?? 0);
+  const edges: number[] = [];
+  for (let i = 1; i < n; i++) {
+    const edge = roundTwo(sorted[Math.max(0, Math.ceil((i * sorted.length) / n) - 1)]!);
+    if (edge >= 1 && edge < sorted.at(-1)! && (edges.length === 0 || edge > edges.at(-1)!)) edges.push(edge);
+  }
+  const classes: ColorClass[] = [];
+  let min = 1;
+  for (const e of edges) {
+    classes.push({ min, max: e, color: "" });
+    min = e + 1;
+  }
+  classes.push({ min, max: null, color: "" });
+  const colors = CLASS_COLORS.slice(CLASS_COLORS.length - classes.length);
+  return classes.map((c, i) => ({ ...c, color: colors[i]! }));
+}

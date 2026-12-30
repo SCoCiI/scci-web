@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CLASS_COLORS, colorClasses, colorOf, NO_DATA_COLOR } from "./color-scale";
+import { CLASS_COLORS, colorClasses, colorOf, NO_DATA_COLOR, quantileClasses } from "./color-scale";
 
 const ranges = (max: number) => colorClasses(max).map((c) => [c.min, c.max]);
 
@@ -37,5 +37,26 @@ describe("colour classes", () => {
       [6, 8],
       [9, null],
     ]);
+  });
+
+  it("splits large counts into groups of about equal size with round edges (SPEC-0009 §8.4)", () => {
+    // 2025 incidents of the 21 Garda divisions.
+    const divisions = [
+      2012, 1873, 1671, 1617, 1512, 1498, 1258, 1150, 1146, 1143, 1129, 1042, 965, 947, 932, 904, 889, 848,
+      841, 621, 510,
+    ];
+    const classes = quantileClasses(divisions);
+    expect(classes).toHaveLength(5);
+    expect(classes.map((c) => c.max)).toEqual([890, 970, 1100, 1500, null]);
+    // Every class holds some divisions, and each division has a colour.
+    for (const c of classes) {
+      expect(divisions.some((v) => v >= c.min && (c.max === null || v <= c.max))).toBe(true);
+    }
+    expect(divisions.every((v) => colorOf(v, classes) !== NO_DATA_COLOR)).toBe(true);
+  });
+
+  it("falls back to the plain classes when there are few distinct values", () => {
+    expect(quantileClasses([3, 3, 1])).toEqual(colorClasses(3));
+    expect(quantileClasses([])).toEqual([]);
   });
 });

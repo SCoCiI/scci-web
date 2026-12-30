@@ -174,11 +174,12 @@
   },
   "data": {
     "title": "Datos",
-    "description": "Mga insidente ng diskriminasyon, panliligalig, pagkamuhi at karahasan laban sa mga Tsino sa Ireland na itinala ng mga boluntaryo ng SCCI, ayon sa county at constituency.",
+    "description": "Datos tungkol sa diskriminasyon, panliligalig at karahasan laban sa mga Tsino sa Ireland: mga tala ng SCCI at pampublikong estadistika mula sa Central Statistics Office (CSO).",
     "intro": "Binibilang ng mga numerong ito ang mga insidente ng diskriminasyon, panliligalig, pagkamuhi at karahasan laban sa mga Tsino sa Ireland na nalaman at itinala ng mga boluntaryo ng SCCI. Maraming insidente ang hindi naiuulat, kaya hindi ipinapakita ng mga numero ang lahat ng insidente.",
     "helpLink": "Naranasan mo ba ang ganitong insidente? Iulat sa amin",
     "tabs": {
-      "records": "Ang aming mga tala"
+      "records": "Mga ulat ng komunidad",
+      "public": "Opisyal na estadistika"
     },
     "year": "Taon",
     "allYears": "Lahat ng taon",
@@ -214,6 +215,101 @@
       "county": "County",
       "constituency": "Constituency",
       "count": "Mga insidente"
+    },
+    "public": {
+      "intro": "Ang mga numero sa ibaba ay mula sa Central Statistics Office (CSO) ng Ireland at ina-update buwan-buwan.",
+      "caveatEthnicity": "Hindi itinatala ng estadistika ng krimen ng CSO ang lahi ng biktima, kaya hindi nito maipakita kung ilang krimen ang tumutugis sa mga Tsino o Asyano. Ang mga numero tungkol sa lahi ay mula sa survey ng CSO tungkol sa diskriminasyon.",
+      "caveatReported": "Kasama lamang sa estadistika ng krimen ang mga krimeng iniulat at itinala ng pulisya. Maraming krimen ang hindi naiuulat, kaya mas mataas ang tunay na bilang. Maaari ring baguhin ang mga numero habang umuusad ang imbestigasyon.",
+      "unavailable": "Hindi pa makuha ang mga numerong ito sa ngayon.",
+      "source": "Pinagmulan: mga talahanayan ng CSO",
+      "updated": "na-update {date}",
+      "licence": "Datos mula sa <cso>Central Statistics Office (CSO)</cso> ng Ireland, inilathala sa ilalim ng lisensiyang <licence>CC BY 4.0</licence>. Kinukuha ng site na ito ang pinakabagong numero buwan-buwan; huling kuha: {date}.",
+      "showTable": "Tingnan ang talahanayan ng datos",
+      "series": {
+        "asian": "Asyano",
+        "all": "Lahat"
+      },
+      "ethnicity": {
+        "all": "Lahat",
+        "white-irish": "Puting Irish",
+        "traveller-roma": "Irish Traveller at Roma",
+        "other-white": "Ibang puti",
+        "asian": "Asyano (kasama ang Tsino)",
+        "black": "Itim",
+        "other": "Ibang lahi"
+      },
+      "setting": {
+        "workplace": "Sa trabaho",
+        "job-seeking": "Sa paghahanap ng trabaho",
+        "social": "Mga tindahan, pub, restawran at libangan",
+        "financial": "Mga bangko at serbisyong pampinansiyal",
+        "education": "Edukasyon",
+        "housing": "Pabahay",
+        "health": "Serbisyong pangkalusugan",
+        "transport": "Transportasyon",
+        "public-services": "Ibang pampublikong serbisyo",
+        "garda": "Pakikitungo sa pulisya"
+      },
+      "action": {
+        "verbal": "Nagsalita nang harapan",
+        "written": "Sumulat ng reklamo",
+        "complaint": "Nagsampa ng opisyal na reklamo",
+        "garda": "Tumawag sa pulisya",
+        "legal": "Nagsampa ng kaso",
+        "none": "Walang ginawa"
+      },
+      "discrimination": {
+        "title": "Karanasan ng diskriminasyon",
+        "overallTitle": "Ayon sa lahi",
+        "lead": "Bahagdan ng mga edad 18 pataas na nakaranas ng diskriminasyon sa dalawang taon bago ang survey noong {year}.",
+        "share": "Bahagdan",
+        "ethnicityHeader": "Lahi",
+        "asianNote": "Pinagsasama ng survey ang mga Tsino sa ibang Asyano (gaya ng Indian) at hindi ipinapakita nang hiwalay ang mga Tsino.",
+        "settingsTitle": "Ayon sa sitwasyon: mga Asyano at lahat",
+        "settingsBase": "Mula sa lahat ng sumagot, kasama ang mga hindi saklaw ng sitwasyon (halimbawa, mga walang trabaho).",
+        "settingHeader": "Sitwasyon",
+        "actionsTitle": "Ginawa matapos makaranas ng diskriminasyon",
+        "actionsBase": "Mula sa mga nakaranas ng diskriminasyon.",
+        "actionHeader": "Aksiyon"
+      },
+      "crime": {
+        "title": "Pananakit, panliligalig at pagbabanta",
+        "lead": "Mga insidenteng itinala ng pulisya sa buong bansa bawat taon (estadistika ng naitalang krimen ng CSO).",
+        "category": "Uri",
+        "partial": "hanggang ika-{quarters} na kwarter",
+        "partialNote": "Ang hungkag na tuldok at putol-putol na linya: hindi pa kumpleto ang {year} (hanggang ika-{quarters} na kwarter).",
+        "yearHeader": "Taon",
+        "countHeader": "Insidente",
+        "categories": {
+          "all": "Lahat ng pananakit, panliligalig at pagbabanta",
+          "assault-harm": "Pananakit na nagdulot ng pinsala",
+          "assault-other": "Ibang pananakit",
+          "harassment": "Panliligalig",
+          "threats": "Pagbabantang pumatay o magdulot ng malubhang pinsala"
+        }
+      },
+      "divisions": {
+        "title": "Ayon sa dibisyon ng Garda",
+        "lead": "Mga insidenteng naitala sa bawat dibisyon ng Garda sa napiling taon.",
+        "partialYear": "{year} (hanggang ika-{quarters} na kwarter)",
+        "region": "Mapa ng mga insidente ayon sa dibisyon ng Garda",
+        "legend": "Insidente",
+        "approx": "Tantiya lamang ang hangganan ng mga dibisyon: hindi pa inilalathala ng CSO ang kasalukuyang hangganan, kaya pinagsama ng mapa ang mga luma.",
+        "gap": "Bahagyang mas mataas ang kabuuan ng bansa kaysa sa suma ng mga dibisyon, dahil may mga insidenteng hindi nakatalaga sa anumang dibisyon.",
+        "noRate": "Natural na mas maraming insidente sa mga dibisyong mas maraming tao; hindi inihahambing ng mga numero ang kaligtasan ng mga lugar.",
+        "caption": "Mga insidente ayon sa dibisyon ng Garda, {year}: {category}",
+        "divisionHeader": "Dibisyon ng Garda"
+      },
+      "population": {
+        "title": "Saan nakatira ang mga Asyano",
+        "national": "Sa senso ng {year}, may {asian} taong may lahing Asyano sa Ireland, kabilang ang {chinese} na may lahing Tsino.",
+        "note": "Ipinapakita bilang konteksto ng mga numero sa pahinang ito; walang kinukuwentang rate mula rito.",
+        "region": "Mapa ng populasyong Asyano ayon sa county",
+        "legend": "Tao",
+        "caption": "Populasyong Asyano ayon sa county, senso {year}",
+        "asianHeader": "Populasyong Asyano",
+        "shareHeader": "Bahagi ng populasyon"
+      }
     }
   },
   "counties": {
@@ -243,5 +339,15 @@
     "westmeath": "Westmeath",
     "wexford": "Wexford",
     "wicklow": "Wicklow"
+  },
+  "garda": {
+    "cork-city": "Lungsod ng Cork",
+    "cork-county": "County Cork",
+    "dmr-north": "Hilagang Dublin",
+    "dmr-north-central": "Gitnang Hilagang Dublin",
+    "dmr-south": "Timog Dublin",
+    "dmr-south-central": "Gitnang Timog Dublin",
+    "dmr-east": "Silangang Dublin",
+    "dmr-west": "Kanlurang Dublin"
   }
 }

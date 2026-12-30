@@ -35,6 +35,23 @@ function sharedSource(url: string, Source: typeof import("pmtiles").FetchSource)
   };
 }
 
+/**
+ * One archive per page, shared by every map on it (the public data tab has two): separate readers
+ * of the same file raced each other and some tile requests failed. Fails early (and quietly, in
+ * addBasemap) when the file cannot be read, e.g. a CORS or network error; then the next map tries
+ * again.
+ */
+let archivePromise: Promise<import("pmtiles").PMTiles> | null = null;
+function sharedArchive(url: string) {
+  archivePromise ??= import("pmtiles").then(async ({ PMTiles, FetchSource }) => {
+    const archive = new PMTiles(sharedSource(url, FetchSource));
+    await archive.getHeader();
+    return archive;
+  });
+  archivePromise.catch(() => (archivePromise = null));
+  return archivePromise;
+}
+
 /** `alive` turns false once the map is removed (React may mount it twice in development). */
 export async function addBasemap(
   map: L.Map,
@@ -45,11 +62,11 @@ export async function addBasemap(
 ) {
   if (!BASEMAP_URL) return;
   try {
-    const [{ leafletLayer, paintRules, labelRules }, { namedFlavor }, { PMTiles, FetchSource }] =
-      await Promise.all([import("protomaps-leaflet"), import("@protomaps/basemaps"), import("pmtiles")]);
-    const archive = new PMTiles(sharedSource(BASEMAP_URL, FetchSource));
-    // Fails early (and quietly, below) when the file cannot be read, e.g. a CORS or network error.
-    await archive.getHeader();
+    const [{ leafletLayer, paintRules, labelRules }, { namedFlavor }, archive] = await Promise.all([
+      import("protomaps-leaflet"),
+      import("@protomaps/basemaps"),
+      sharedArchive(BASEMAP_URL),
+    ]);
     if (!alive()) return;
 
     // The light theme with a calmer sea, so the area colours stand out.
