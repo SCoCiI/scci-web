@@ -61,18 +61,20 @@ model User {
   lastLoginAt      DateTime?  @db.DateTime(3)
   anonymizedAt     DateTime?  @db.DateTime(3)
 
-  sessions        Session[]
-  accounts        Account[]
-  twoFactors      TwoFactor[]
-  invitations     Invitation[]  @relation("InvitedUser")
-  invited         Invitation[]  @relation("Inviter")
-  eventsCreated   Event[]       @relation("EventCreatedBy")
-  eventsUpdated   Event[]       @relation("EventUpdatedBy")
-  eventsPublished Event[]       @relation("EventPublishedBy")
-  flagsUpdated    FeatureFlag[] @relation("FlagUpdatedBy")
-  pushesCreated   Push[]        @relation("PushCreatedBy")
-  pushesUpdated   Push[]        @relation("PushUpdatedBy")
-  pushesSent      Push[]        @relation("PushSentBy")
+  sessions         Session[]
+  accounts         Account[]
+  twoFactors       TwoFactor[]
+  invitations      Invitation[]  @relation("InvitedUser")
+  invited          Invitation[]  @relation("Inviter")
+  eventsCreated    Event[]       @relation("EventCreatedBy")
+  eventsUpdated    Event[]       @relation("EventUpdatedBy")
+  eventsPublished  Event[]       @relation("EventPublishedBy")
+  flagsUpdated     FeatureFlag[] @relation("FlagUpdatedBy")
+  pushesCreated    Push[]        @relation("PushCreatedBy")
+  pushesUpdated    Push[]        @relation("PushUpdatedBy")
+  pushesSent       Push[]        @relation("PushSentBy")
+  incidentsCreated Incident[]    @relation("IncidentCreatedBy")
+  incidentsUpdated Incident[]    @relation("IncidentUpdatedBy")
 
   @@map("user")
 }
@@ -383,4 +385,158 @@ model Job {
 
   @@index([status, runAt])
   @@map("job")
+}
+
+// ── Incident records (SPEC-0007 §5) ───────────────────────────────────────────────────
+
+enum CategoryKind {
+  incident_type
+  place_type
+  source
+}
+
+/// Incident types, place types and information sources, maintained by admins (PRD-0009 §5.5).
+model IncidentCategory {
+  id         String       @id @db.Char(36)
+  kind       CategoryKind
+  nameZhHans String       @db.VarChar(60)
+  nameZhHant String       @db.VarChar(60)
+  nameEn     String       @db.VarChar(60)
+  sortOrder  Int
+  /// Inactive options no longer appear in the form; existing records keep them
+  active     Boolean      @default(true)
+  /// "other": cannot be deleted, deactivated or merged
+  systemKey  String?      @db.VarChar(20)
+  createdAt  DateTime     @default(now()) @db.DateTime(3)
+  updatedAt  DateTime     @updatedAt @db.DateTime(3)
+
+  placeIncidents  Incident[]         @relation("IncidentPlaceType")
+  sourceIncidents Incident[]         @relation("IncidentSource")
+  typeLinks       IncidentTypeLink[]
+
+  @@unique([kind, nameZhHans])
+  @@unique([kind, nameZhHant])
+  @@unique([kind, nameEn])
+  @@unique([kind, systemKey])
+  @@index([kind, sortOrder])
+  @@map("incident_category")
+}
+
+enum TimeOfDay {
+  morning
+  afternoon
+  evening
+  night
+  unknown
+}
+
+enum YesNoUnknown {
+  yes
+  no
+  unknown
+}
+
+enum Injury {
+  none
+  minor
+  medical
+  unknown
+}
+
+enum PerpetratorCount {
+  one
+  two_three
+  four_plus
+  unknown
+}
+
+enum PerpetratorAge {
+  adult
+  minor
+  both
+  unknown
+}
+
+enum AgeBand {
+  a0_12    @map("0_12")
+  a13_17   @map("13_17")
+  a18_25   @map("18_25")
+  a26_35   @map("26_35")
+  a36_50   @map("36_50")
+  a51_67   @map("51_67")
+  a68_plus @map("68_plus")
+  unknown
+}
+
+enum Gender {
+  female
+  male
+  other
+  unknown
+}
+
+/// No names, contacts or anything else identifying a person (PRD-0009 §2).
+model Incident {
+  id                  String           @id @db.Char(36)
+  occurredOn          DateTime         @db.Date
+  timeOfDay           TimeOfDay        @default(unknown)
+  /// County key (packages/shared/src/geo.ts)
+  county              String           @db.VarChar(20)
+  /// Constituency key; overlaps the county
+  constituency        String           @db.VarChar(40)
+  constituencyVersion String           @db.VarChar(8)
+  /// Town or area, free text; no street addresses
+  area                String?          @db.VarChar(60)
+  placeTypeId         String           @db.Char(36)
+  sourceId            String           @db.Char(36)
+  racistConduct       YesNoUnknown
+  injury              Injury
+  reportedToGarda     YesNoUnknown
+  perpetratorCount    PerpetratorCount
+  perpetratorAge      PerpetratorAge
+  /// Public links only: string[]
+  sourceLinks         Json
+  /// AES-256-GCM, "v1:" + base64 (SPEC-0007 §3)
+  narrativeEncrypted  String           @db.Text
+  /// Optimistic lock
+  version             Int              @default(1)
+  createdById         String           @db.Char(36)
+  updatedById         String           @db.Char(36)
+  createdAt           DateTime         @default(now()) @db.DateTime(3)
+  updatedAt           DateTime         @updatedAt @db.DateTime(3)
+
+  placeType IncidentCategory   @relation("IncidentPlaceType", fields: [placeTypeId], references: [id], onDelete: Restrict)
+  source    IncidentCategory   @relation("IncidentSource", fields: [sourceId], references: [id], onDelete: Restrict)
+  createdBy User               @relation("IncidentCreatedBy", fields: [createdById], references: [id])
+  updatedBy User               @relation("IncidentUpdatedBy", fields: [updatedById], references: [id])
+  types     IncidentTypeLink[]
+  victims   IncidentVictim[]
+
+  @@index([occurredOn])
+  @@index([county, occurredOn])
+  @@index([constituency, occurredOn])
+  @@map("incident")
+}
+
+model IncidentTypeLink {
+  incidentId String           @db.Char(36)
+  categoryId String           @db.Char(36)
+  incident   Incident         @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  category   IncidentCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([incidentId, categoryId])
+  @@index([categoryId])
+  @@map("incident_type_link")
+}
+
+model IncidentVictim {
+  id         String   @id @db.Char(36)
+  incidentId String   @db.Char(36)
+  position   Int
+  ageBand    AgeBand
+  gender     Gender
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+  @@map("incident_victim")
 }

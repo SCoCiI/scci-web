@@ -44,13 +44,25 @@ export type AuditAction =
   | "push.updated"
   | "push.deleted"
   | "push.test_sent"
-  | "push.sent";
+  | "push.sent"
+  | "incident.created"
+  | "incident.updated"
+  | "incident.deleted"
+  | "incident.exported"
+  | "incident_category.created"
+  | "incident_category.renamed"
+  | "incident_category.reordered"
+  | "incident_category.deactivated"
+  | "incident_category.activated"
+  | "incident_category.merged"
+  | "incident_category.deleted";
 
 export interface AuditEntry {
   action: AuditAction;
   actorId?: string | null;
   actorLabel: string;
-  targetType?: "user" | "invitation" | "audit_log" | "event" | "flag" | "push";
+  targetType?:
+    "user" | "invitation" | "audit_log" | "event" | "flag" | "push" | "incident" | "incident_category";
   targetId?: string | null;
   /** Field names only, never values (ADR-0004 §6). */
   changedFields?: string[];

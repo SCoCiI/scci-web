@@ -13,6 +13,9 @@ import { createLocalStore, createR2Store, type MediaStore } from "./media/store.
 import { auditRoutes } from "./routes/admin/audit-logs.js";
 import { eventsRoutes } from "./routes/admin/events.js";
 import { flagsRoutes } from "./routes/admin/flags.js";
+import { incidentCategoriesRoutes } from "./routes/admin/incident-categories.js";
+import { incidentsRoutes } from "./routes/admin/incidents.js";
+import { narrativeKey } from "./incidents/crypto.js";
 import { pushesRoutes } from "./routes/admin/pushes.js";
 import { createBulkMailer } from "./mail/mailer.js";
 import { meRoutes } from "./routes/admin/me.js";
@@ -127,6 +130,10 @@ export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; a
       previewSecret: config.PREVIEW_SECRET,
       publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),
     });
+  }
+  await app.register(incidentCategoriesRoutes, { db, auth });
+  if (config.INCIDENT_SECRET) {
+    await app.register(incidentsRoutes, { db, auth, key: narrativeKey(config.INCIDENT_SECRET) });
   }
   if (config.MEDIA_DRIVER === "local") await app.register(devMediaRoutes, { root: config.MEDIA_DIR });
 
