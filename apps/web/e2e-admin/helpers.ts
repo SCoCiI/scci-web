@@ -47,6 +47,15 @@ export async function fromMail(to: string, pattern: RegExp, after = 0): Promise<
 export const PASSWORD = "a long and memorable sentence";
 
 /** Runs a maintenance script (apps/api/scripts) with the e2e operator. */
+/** Loads the CSO sections of the public data tab from the API's test fixtures (SPEC-0009 §10). */
+export function seedCso() {
+  execFileSync(
+    "pnpm",
+    ["--filter", "@scci/api", "exec", "tsx", "--env-file-if-exists=../../.env", "test/seed-cso.ts"],
+    { env: process.env, stdio: "pipe" },
+  );
+}
+
 export function script(name: string, ...args: string[]) {
   execFileSync(
     "pnpm",

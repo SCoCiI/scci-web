@@ -174,11 +174,12 @@
   },
   "data": {
     "title": "数据",
-    "description": "SCCI 志愿者记录的、发生在爱尔兰的针对华人的歧视、骚扰、仇恨与暴力事件，按郡和国会选区统计。",
+    "description": "爱尔兰针对华人的歧视、骚扰与暴力相关数据：SCCI 志愿者的记录，以及爱尔兰中央统计局（CSO）的公开统计。",
     "intro": "这里统计的是 SCCI 志愿者了解并记录的、发生在爱尔兰的针对华人的歧视、骚扰、仇恨与暴力事件。很多事件没有被报告，因此这些数字不代表全部事件。",
     "helpLink": "遇到这类事件？向我们报告",
     "tabs": {
-      "records": "我们的记录"
+      "records": "我们的记录",
+      "public": "公开数据"
     },
     "year": "年份",
     "allYears": "全部年份",
@@ -214,6 +215,101 @@
       "county": "郡",
       "constituency": "国会选区",
       "count": "事件数量"
+    },
+    "public": {
+      "intro": "以下数据来自爱尔兰中央统计局（CSO），每月自动更新。",
+      "caveatEthnicity": "CSO 的犯罪统计不区分受害者的族裔，因此不能说明针对华人或亚裔的犯罪有多少；关于族裔的数据来自 CSO 的歧视调查。",
+      "caveatReported": "犯罪统计只包括向警方报案并被记录的犯罪。很多犯罪没有报警，实际数量会更高；数字也可能随警方调查进展而修订。",
+      "unavailable": "暂时无法获取数据。",
+      "source": "来源：CSO 表",
+      "updated": "{date} 更新",
+      "licence": "数据来自<cso>爱尔兰中央统计局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 许可发布。本网站每月获取一次最新数据，最近一次：{date}。",
+      "showTable": "查看数据表",
+      "series": {
+        "asian": "亚裔",
+        "all": "所有人"
+      },
+      "ethnicity": {
+        "all": "所有人",
+        "white-irish": "白人爱尔兰人",
+        "traveller-roma": "爱尔兰 Traveller 与罗姆人",
+        "other-white": "其他白人",
+        "asian": "亚裔（含华人）",
+        "black": "黑人",
+        "other": "其他族裔"
+      },
+      "setting": {
+        "workplace": "工作场所",
+        "job-seeking": "找工作",
+        "social": "商店、酒吧、餐馆与休闲场所",
+        "financial": "银行与金融服务",
+        "education": "教育",
+        "housing": "住房",
+        "health": "医疗服务",
+        "transport": "交通",
+        "public-services": "其他公共服务",
+        "garda": "与警方打交道"
+      },
+      "action": {
+        "verbal": "当面提出",
+        "written": "书面提出",
+        "complaint": "正式投诉",
+        "garda": "联系警方",
+        "legal": "采取法律行动",
+        "none": "没有采取行动"
+      },
+      "discrimination": {
+        "title": "遭受歧视的比例",
+        "overallTitle": "按族裔",
+        "lead": "{year} 年调查中，18 岁及以上居民在调查前两年内遭受过歧视的比例。",
+        "share": "比例",
+        "ethnicityHeader": "族裔",
+        "asianNote": "这项调查把华人与印度裔等其他亚裔合为「亚裔」一类，没有单独列出华人。",
+        "settingsTitle": "按场景：亚裔与所有人",
+        "settingsBase": "以全部受访者为分母，包括与该场景无关的人（例如没有工作的人）。",
+        "settingHeader": "场景",
+        "actionsTitle": "遭受歧视后采取的行动",
+        "actionsBase": "以遭受过歧视的人为分母。",
+        "actionHeader": "行动"
+      },
+      "crime": {
+        "title": "袭击、骚扰与威胁类犯罪",
+        "lead": "全国每年由警方记录的数量（CSO 记录犯罪统计）。",
+        "category": "类别",
+        "partial": "截至第 {quarters} 季度",
+        "partialNote": "空心点与虚线：{year} 年的数据尚不完整（截至第 {quarters} 季度）。",
+        "yearHeader": "年份",
+        "countHeader": "数量",
+        "categories": {
+          "all": "全部袭击、骚扰与威胁",
+          "assault-harm": "伤害他人",
+          "assault-other": "其他袭击",
+          "harassment": "骚扰",
+          "threats": "威胁杀人或造成严重伤害"
+        }
+      },
+      "divisions": {
+        "title": "按警区分布",
+        "lead": "所选年份各 Garda 警区记录的数量。",
+        "partialYear": "{year}（截至第 {quarters} 季度）",
+        "region": "各警区数量地图",
+        "legend": "数量",
+        "approx": "警区边界为近似：CSO 没有发布现行警区的边界，地图由旧警区边界合并而成。",
+        "gap": "全国总数比各警区之和略多，因为部分事件没有归入任何警区。",
+        "noRate": "人口多的警区数量自然较多，这些数字不能用来比较各地的安全程度。",
+        "caption": "{year} 年各警区数量：{category}",
+        "divisionHeader": "警区"
+      },
+      "population": {
+        "title": "亚裔人口分布",
+        "national": "{year} 年人口普查中，爱尔兰共有亚裔 {asian} 人，其中华裔 {chinese} 人。",
+        "note": "作为理解本页数字的人口背景，不据此计算任何比率。",
+        "region": "各郡亚裔人口地图",
+        "legend": "人数",
+        "caption": "{year} 年人口普查各郡亚裔人口",
+        "asianHeader": "亚裔人数",
+        "shareHeader": "占当地人口"
+      }
     }
   },
   "counties": {
@@ -243,5 +339,15 @@
     "westmeath": "西米斯",
     "wexford": "韦克斯福德",
     "wicklow": "威克洛"
+  },
+  "garda": {
+    "cork-city": "科克市",
+    "cork-county": "科克郡",
+    "dmr-north": "都柏林北区",
+    "dmr-north-central": "都柏林北中区",
+    "dmr-south": "都柏林南区",
+    "dmr-south-central": "都柏林南中区",
+    "dmr-east": "都柏林东区",
+    "dmr-west": "都柏林西区"
   }
 }

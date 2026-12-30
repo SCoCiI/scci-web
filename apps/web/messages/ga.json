@@ -174,11 +174,12 @@
   },
   "data": {
     "title": "Sonraí",
-    "description": "Eachtraí idirdhealaithe, ciaptha, fuatha agus foréigin in aghaidh daoine Síneacha in Éirinn a thaifead oibrithe deonacha SCCI, de réir contae agus dáilcheantair.",
+    "description": "Sonraí faoi idirdhealú, ciapadh agus foréigean a théann i bhfeidhm ar mhuintir na Síne in Éirinn: taifid SCCI agus staitisticí poiblí ón bPríomh-Oifig Staidrimh (CSO).",
     "intro": "Áirítear sna figiúirí seo eachtraí idirdhealaithe, ciaptha, fuatha agus foréigin in aghaidh daoine Síneacha in Éirinn a chuala oibrithe deonacha SCCI fúthu agus a thaifead siad. Ní thuairiscítear go leor eachtraí, mar sin ní léiríonn na figiúirí gach eachtra.",
     "helpLink": "Ar tharla eachtra mar seo duit? Tuairiscigh dúinn é",
     "tabs": {
-      "records": "Ár dtaifid"
+      "records": "Ár dtaifid",
+      "public": "Sonraí poiblí"
     },
     "year": "Bliain",
     "allYears": "Gach bliain",
@@ -214,6 +215,101 @@
       "county": "Contae",
       "constituency": "Dáilcheantar",
       "count": "Eachtraí"
+    },
+    "public": {
+      "intro": "Is ón bPríomh-Oifig Staidrimh (CSO) na figiúirí thíos, agus nuashonraítear iad gach mí.",
+      "caveatEthnicity": "Ní thaifeadann staitisticí coireachta an CSO eitneacht na n-íospartach, mar sin ní féidir leo a thaispeáint cé mhéad coireanna a dhírítear ar dhaoine Síneacha nó Áiseacha. Is ó shuirbhé an CSO ar idirdhealú na figiúirí ar eitneacht.",
+      "caveatReported": "Ní chuimsíonn staitisticí coireachta ach coireanna a tuairiscíodh don Gharda Síochána agus a thaifead siad. Ní thuairiscítear go leor coireanna riamh, mar sin tá na fíoruimhreacha níos airde. D'fhéadfaí figiúirí a athbhreithniú de réir mar a théann imscrúduithe ar aghaidh.",
+      "unavailable": "Níl na figiúirí seo ar fáil faoi láthair.",
+      "source": "Foinse: táblaí CSO",
+      "updated": "nuashonraithe {date}",
+      "licence": "Sonraí ón <cso>bPríomh-Oifig Staidrimh (CSO)</cso>, foilsithe faoin gceadúnas <licence>CC BY 4.0</licence>. Faigheann an suíomh seo na figiúirí is déanaí gach mí; an uair dheireanach: {date}.",
+      "showTable": "Taispeáin tábla sonraí",
+      "series": {
+        "asian": "Áiseach",
+        "all": "Gach duine"
+      },
+      "ethnicity": {
+        "all": "Gach duine",
+        "white-irish": "Éireannach bán",
+        "traveller-roma": "Lucht Siúil agus Romaigh",
+        "other-white": "Daoine bána eile",
+        "asian": "Áiseach (Síneach san áireamh)",
+        "black": "Dubh",
+        "other": "Cúlraí eitneacha eile"
+      },
+      "setting": {
+        "workplace": "Ag an obair",
+        "job-seeking": "Ag lorg oibre",
+        "social": "Siopaí, tithe tábhairne, bialanna agus fóillíocht",
+        "financial": "Bainc agus seirbhísí airgeadais",
+        "education": "Oideachas",
+        "housing": "Tithíocht",
+        "health": "Seirbhísí sláinte",
+        "transport": "Iompar",
+        "public-services": "Seirbhísí poiblí eile",
+        "garda": "Ag déileáil leis na Gardaí"
+      },
+      "action": {
+        "verbal": "Labhair amach",
+        "written": "Rinne gearán i scríbhinn",
+        "complaint": "Rinne gearán oifigiúil",
+        "garda": "Chuaigh i dteagmháil leis na Gardaí",
+        "legal": "Thóg caingean dlí",
+        "none": "Ní dhearna aon rud"
+      },
+      "discrimination": {
+        "title": "Taithí ar idirdhealú",
+        "overallTitle": "De réir eitneachta",
+        "lead": "Cion na ndaoine 18 mbliana d'aois agus os a chionn a d'fhulaing idirdhealú sa dá bhliain roimh shuirbhé {year}.",
+        "share": "Cion",
+        "ethnicityHeader": "Eitneacht",
+        "asianNote": "Cuireann an suirbhé daoine Síneacha i dteannta cúlraí Áiseacha eile (mar Indiaigh); ní thaispeántar daoine Síneacha ar leith.",
+        "settingsTitle": "De réir suímh: daoine Áiseacha agus gach duine",
+        "settingsBase": "As gach freagróir, lena n-áirítear iad siúd nach mbaineann an suíomh leo (mar shampla, daoine nach bhfuil ag obair).",
+        "settingHeader": "Suíomh",
+        "actionsTitle": "Cad a rinne daoine tar éis idirdhealú a fhulaingt",
+        "actionsBase": "As na daoine a d'fhulaing idirdhealú.",
+        "actionHeader": "Gníomh"
+      },
+      "crime": {
+        "title": "Ionsaithe, ciapadh agus bagairtí",
+        "lead": "Teagmhais a thaifead na Gardaí ar fud na tíre gach bliain (staitisticí coireachta taifeadta an CSO).",
+        "category": "Cineál",
+        "partial": "go dtí ráithe {quarters}",
+        "partialNote": "An pointe folamh agus an líne bhriste: níl {year} críochnaithe fós (go dtí ráithe {quarters}).",
+        "yearHeader": "Bliain",
+        "countHeader": "Teagmhais",
+        "categories": {
+          "all": "Gach ionsaí, ciapadh agus bagairt",
+          "assault-harm": "Ionsaí a dhéanann díobháil",
+          "assault-other": "Ionsaí eile",
+          "harassment": "Ciapadh",
+          "threats": "Bagairt marú nó díobháil thromchúiseach"
+        }
+      },
+      "divisions": {
+        "title": "De réir rannán Garda",
+        "lead": "Teagmhais a taifeadadh i ngach rannán Garda sa bhliain roghnaithe.",
+        "partialYear": "{year} (go dtí ráithe {quarters})",
+        "region": "Léarscáil de theagmhais de réir rannán Garda",
+        "legend": "Teagmhais",
+        "approx": "Is garbh-theorainneacha iad teorainneacha na rannán: níor fhoilsigh an CSO na teorainneacha reatha, mar sin ceanglaíonn an léarscáil na seanteorainneacha.",
+        "gap": "Tá an t-iomlán náisiúnta beagán níos airde ná suim na rannán, mar nach sanntar teagmhais áirithe d'aon rannán.",
+        "noRate": "Is nádúrtha go mbíonn níos mó teagmhas i rannáin le níos mó daoine; ní chuireann na huimhreacha sábháilteacht áiteanna i gcomparáid.",
+        "caption": "Teagmhais de réir rannán Garda, {year}: {category}",
+        "divisionHeader": "Rannán Garda"
+      },
+      "population": {
+        "title": "Cá gcónaíonn daoine Áiseacha",
+        "national": "I ndaonáireamh {year}, bhí {asian} duine in Éirinn de chúlra Áiseach, {chinese} díobh de chúlra Síneach.",
+        "note": "Taispeántar é mar chúlra do na huimhreacha ar an leathanach seo; ní ríomhtar rátaí uaidh.",
+        "region": "Léarscáil den daonra Áiseach de réir contae",
+        "legend": "Daoine",
+        "caption": "Daonra Áiseach de réir contae, daonáireamh {year}",
+        "asianHeader": "Daonra Áiseach",
+        "shareHeader": "Cion den daonra"
+      }
     }
   },
   "counties": {
@@ -243,5 +339,15 @@
     "westmeath": "An Iarmhí",
     "wexford": "Loch Garman",
     "wicklow": "Cill Mhantáin"
+  },
+  "garda": {
+    "cork-city": "Cathair Chorcaí",
+    "cork-county": "Contae Chorcaí",
+    "dmr-north": "Baile Átha Cliath Thuaidh",
+    "dmr-north-central": "Lár-Thuaisceart Bhaile Átha Cliath",
+    "dmr-south": "Baile Átha Cliath Theas",
+    "dmr-south-central": "Lár-Dheisceart Bhaile Átha Cliath",
+    "dmr-east": "Baile Átha Cliath Thoir",
+    "dmr-west": "Baile Átha Cliath Thiar"
   }
 }

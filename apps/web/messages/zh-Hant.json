@@ -174,11 +174,12 @@
   },
   "data": {
     "title": "數據",
-    "description": "SCCI 志願者記錄的、發生在愛爾蘭的針對華人的歧視、騷擾、仇恨與暴力事件，按郡和國會選區統計。",
+    "description": "愛爾蘭針對華人的歧視、騷擾與暴力相關資料：SCCI 志工的紀錄，以及愛爾蘭中央統計局（CSO）的公開統計。",
     "intro": "這裡統計的是 SCCI 志願者了解並記錄的、發生在愛爾蘭的針對華人的歧視、騷擾、仇恨與暴力事件。很多事件沒有被報告，因此這些數字不代表全部事件。",
     "helpLink": "遇到這類事件？向我們報告",
     "tabs": {
-      "records": "我們的記錄"
+      "records": "我們的記錄",
+      "public": "公開資料"
     },
     "year": "年份",
     "allYears": "全部年份",
@@ -214,6 +215,101 @@
       "county": "郡",
       "constituency": "國會選區",
       "count": "事件數量"
+    },
+    "public": {
+      "intro": "以下資料來自愛爾蘭中央統計局（CSO），每月自動更新。",
+      "caveatEthnicity": "CSO 的犯罪統計不區分受害者的族裔，因此無法說明針對華人或亞裔的犯罪有多少；關於族裔的資料來自 CSO 的歧視調查。",
+      "caveatReported": "犯罪統計只包括向警方報案並被記錄的犯罪。許多犯罪沒有報警，實際數量會更高；數字也可能隨警方調查進展而修訂。",
+      "unavailable": "暫時無法取得資料。",
+      "source": "來源：CSO 表",
+      "updated": "{date} 更新",
+      "licence": "資料來自<cso>愛爾蘭中央統計局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 授權發布。本網站每月取得一次最新資料，最近一次：{date}。",
+      "showTable": "查看資料表",
+      "series": {
+        "asian": "亞裔",
+        "all": "所有人"
+      },
+      "ethnicity": {
+        "all": "所有人",
+        "white-irish": "白人愛爾蘭人",
+        "traveller-roma": "愛爾蘭 Traveller 與羅姆人",
+        "other-white": "其他白人",
+        "asian": "亞裔（含華人）",
+        "black": "黑人",
+        "other": "其他族裔"
+      },
+      "setting": {
+        "workplace": "工作場所",
+        "job-seeking": "找工作",
+        "social": "商店、酒吧、餐廳與休閒場所",
+        "financial": "銀行與金融服務",
+        "education": "教育",
+        "housing": "住房",
+        "health": "醫療服務",
+        "transport": "交通",
+        "public-services": "其他公共服務",
+        "garda": "與警方打交道"
+      },
+      "action": {
+        "verbal": "當面提出",
+        "written": "書面提出",
+        "complaint": "正式投訴",
+        "garda": "聯絡警方",
+        "legal": "採取法律行動",
+        "none": "沒有採取行動"
+      },
+      "discrimination": {
+        "title": "遭受歧視的比例",
+        "overallTitle": "依族裔",
+        "lead": "{year} 年調查中，18 歲以上居民在調查前兩年內遭受過歧視的比例。",
+        "share": "比例",
+        "ethnicityHeader": "族裔",
+        "asianNote": "這項調查把華人與印度裔等其他亞裔合為「亞裔」一類，沒有單獨列出華人。",
+        "settingsTitle": "依場景：亞裔與所有人",
+        "settingsBase": "以全部受訪者為分母，包括與該場景無關的人（例如沒有工作的人）。",
+        "settingHeader": "場景",
+        "actionsTitle": "遭受歧視後採取的行動",
+        "actionsBase": "以遭受過歧視的人為分母。",
+        "actionHeader": "行動"
+      },
+      "crime": {
+        "title": "攻擊、騷擾與威脅類犯罪",
+        "lead": "全國每年由警方記錄的數量（CSO 記錄犯罪統計）。",
+        "category": "類別",
+        "partial": "截至第 {quarters} 季",
+        "partialNote": "空心點與虛線：{year} 年的資料尚不完整（截至第 {quarters} 季）。",
+        "yearHeader": "年份",
+        "countHeader": "數量",
+        "categories": {
+          "all": "全部攻擊、騷擾與威脅",
+          "assault-harm": "傷害他人",
+          "assault-other": "其他攻擊",
+          "harassment": "騷擾",
+          "threats": "威脅殺人或造成嚴重傷害"
+        }
+      },
+      "divisions": {
+        "title": "依警區分布",
+        "lead": "所選年份各 Garda 警區記錄的數量。",
+        "partialYear": "{year}（截至第 {quarters} 季）",
+        "region": "各警區數量地圖",
+        "legend": "數量",
+        "approx": "警區邊界為近似：CSO 沒有發布現行警區的邊界，地圖由舊警區邊界合併而成。",
+        "gap": "全國總數比各警區加總略多，因為部分事件沒有歸入任何警區。",
+        "noRate": "人口多的警區數量自然較多，這些數字不能用來比較各地的安全程度。",
+        "caption": "{year} 年各警區數量：{category}",
+        "divisionHeader": "警區"
+      },
+      "population": {
+        "title": "亞裔人口分布",
+        "national": "{year} 年人口普查中，愛爾蘭共有亞裔 {asian} 人，其中華裔 {chinese} 人。",
+        "note": "作為理解本頁數字的人口背景，不據此計算任何比率。",
+        "region": "各郡亞裔人口地圖",
+        "legend": "人數",
+        "caption": "{year} 年人口普查各郡亞裔人口",
+        "asianHeader": "亞裔人數",
+        "shareHeader": "占當地人口"
+      }
     }
   },
   "counties": {
@@ -243,5 +339,15 @@
     "westmeath": "西米斯",
     "wexford": "韋克斯福德",
     "wicklow": "威克洛"
+  },
+  "garda": {
+    "cork-city": "科克市",
+    "cork-county": "科克郡",
+    "dmr-north": "都柏林北區",
+    "dmr-north-central": "都柏林北中區",
+    "dmr-south": "都柏林南區",
+    "dmr-south-central": "都柏林南中區",
+    "dmr-east": "都柏林東區",
+    "dmr-west": "都柏林西區"
   }
 }

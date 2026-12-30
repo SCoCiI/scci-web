@@ -174,11 +174,12 @@
   },
   "data": {
     "title": "データ",
-    "description": "SCCI のボランティアが記録した、アイルランドで起きた中国系の人々に対する差別・嫌がらせ・ヘイト・暴力の事件を、県と選挙区ごとに集計しています。",
+    "description": "アイルランドで中国系の人々が受ける差別・嫌がらせ・暴力に関するデータ：SCCI の記録と、アイルランド中央統計局（CSO）の公的統計。",
     "intro": "ここでは、SCCI のボランティアが把握し記録した、アイルランドで起きた中国系の人々に対する差別・嫌がらせ・ヘイト・暴力の事件を集計しています。報告されない事件も多く、この数字はすべての事件を表すものではありません。",
     "helpLink": "このような事件に遭いましたか？私たちに報告する",
     "tabs": {
-      "records": "私たちの記録"
+      "records": "私たちの記録",
+      "public": "公的データ"
     },
     "year": "年",
     "allYears": "すべての年",
@@ -214,6 +215,101 @@
       "county": "県",
       "constituency": "選挙区",
       "count": "事件数"
+    },
+    "public": {
+      "intro": "以下のデータはアイルランド中央統計局（CSO）のもので、毎月更新されます。",
+      "caveatEthnicity": "CSO の犯罪統計は被害者の民族を区別していないため、中国系やアジア系の人々を狙った犯罪の件数はわかりません。民族に関するデータは CSO の差別に関する調査によるものです。",
+      "caveatReported": "犯罪統計には警察に届け出られ記録された犯罪だけが含まれます。届け出られない犯罪も多いため、実際の件数はもっと多くなります。捜査の進展により数字が修正されることもあります。",
+      "unavailable": "現在、このデータを取得できません。",
+      "source": "出典：CSO 表",
+      "updated": "{date} 更新",
+      "licence": "データは<cso>アイルランド中央統計局（CSO）</cso>によるもので、<licence>CC BY 4.0</licence> ライセンスで公開されています。本サイトは毎月最新データを取得しています。前回：{date}。",
+      "showTable": "データ表を見る",
+      "series": {
+        "asian": "アジア系",
+        "all": "全体"
+      },
+      "ethnicity": {
+        "all": "全体",
+        "white-irish": "白人アイルランド人",
+        "traveller-roma": "アイリッシュ・トラベラーとロマ",
+        "other-white": "その他の白人",
+        "asian": "アジア系（中国系を含む）",
+        "black": "黒人",
+        "other": "その他の民族"
+      },
+      "setting": {
+        "workplace": "職場",
+        "job-seeking": "求職",
+        "social": "店舗・パブ・飲食店・レジャー施設",
+        "financial": "銀行・金融サービス",
+        "education": "教育",
+        "housing": "住宅",
+        "health": "医療サービス",
+        "transport": "交通",
+        "public-services": "その他の公共サービス",
+        "garda": "警察とのやり取り"
+      },
+      "action": {
+        "verbal": "口頭で抗議した",
+        "written": "書面で抗議した",
+        "complaint": "正式に苦情を申し立てた",
+        "garda": "警察に連絡した",
+        "legal": "法的措置をとった",
+        "none": "何もしなかった"
+      },
+      "discrimination": {
+        "title": "差別を受けた割合",
+        "overallTitle": "民族別",
+        "lead": "{year} 年の調査で、調査前の 2 年間に差別を受けた 18 歳以上の人の割合。",
+        "share": "割合",
+        "ethnicityHeader": "民族",
+        "asianNote": "この調査では中国系はインド系などほかのアジア系と同じ「アジア系」に分類され、中国系だけの数字はありません。",
+        "settingsTitle": "場面別：アジア系と全体",
+        "settingsBase": "すべての回答者を分母とし、その場面に関係のない人（例：働いていない人）も含みます。",
+        "settingHeader": "場面",
+        "actionsTitle": "差別を受けたあとにとった行動",
+        "actionsBase": "差別を受けた人を分母とします。",
+        "actionHeader": "行動"
+      },
+      "crime": {
+        "title": "暴行・嫌がらせ・脅迫",
+        "lead": "全国で毎年警察が記録した件数（CSO 記録犯罪統計）。",
+        "category": "種類",
+        "partial": "第 {quarters} 四半期まで",
+        "partialNote": "白抜きの点と破線：{year} 年のデータはまだそろっていません（第 {quarters} 四半期まで）。",
+        "yearHeader": "年",
+        "countHeader": "件数",
+        "categories": {
+          "all": "暴行・嫌がらせ・脅迫の合計",
+          "assault-harm": "傷害を伴う暴行",
+          "assault-other": "その他の暴行",
+          "harassment": "嫌がらせ",
+          "threats": "殺害や重傷を負わせるという脅迫"
+        }
+      },
+      "divisions": {
+        "title": "警察管区別",
+        "lead": "選んだ年に各 Garda 管区で記録された件数。",
+        "partialYear": "{year}（第 {quarters} 四半期まで）",
+        "region": "警察管区別件数の地図",
+        "legend": "件数",
+        "approx": "管区の境界はおおよそのものです。CSO は現在の管区境界を公表していないため、旧管区の境界を合わせて作成しています。",
+        "gap": "一部の事件はどの管区にも分類されていないため、全国の合計は各管区の合計よりやや多くなります。",
+        "noRate": "人口の多い管区ほど件数は多くなるため、この数字で地域の安全性を比べることはできません。",
+        "caption": "{year} 年の警察管区別件数：{category}",
+        "divisionHeader": "警察管区"
+      },
+      "population": {
+        "title": "アジア系住民の分布",
+        "national": "{year} 年の国勢調査では、アイルランドのアジア系住民は {asian} 人で、そのうち中国系は {chinese} 人でした。",
+        "note": "このページの数字を理解するための背景として示しており、ここから比率は計算していません。",
+        "region": "県別アジア系人口の地図",
+        "legend": "人数",
+        "caption": "{year} 年国勢調査の県別アジア系人口",
+        "asianHeader": "アジア系人口",
+        "shareHeader": "人口に占める割合"
+      }
     }
   },
   "counties": {
@@ -243,5 +339,15 @@
     "westmeath": "ウェストミース",
     "wexford": "ウェックスフォード",
     "wicklow": "ウィックロー"
+  },
+  "garda": {
+    "cork-city": "コーク市",
+    "cork-county": "コーク県",
+    "dmr-north": "ダブリン北",
+    "dmr-north-central": "ダブリン北中央",
+    "dmr-south": "ダブリン南",
+    "dmr-south-central": "ダブリン南中央",
+    "dmr-east": "ダブリン東",
+    "dmr-west": "ダブリン西"
   }
 }

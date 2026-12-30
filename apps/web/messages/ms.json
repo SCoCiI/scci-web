@@ -174,11 +174,12 @@
   },
   "data": {
     "title": "Data",
-    "description": "Insiden diskriminasi, gangguan, kebencian dan keganasan terhadap orang Cina di Ireland yang direkodkan oleh sukarelawan SCCI, mengikut daerah (county) dan kawasan pilihan raya.",
+    "description": "Data tentang diskriminasi, gangguan dan keganasan terhadap orang Cina di Ireland: rekod SCCI dan statistik awam daripada Pejabat Statistik Pusat (CSO).",
     "intro": "Angka-angka ini mengira insiden diskriminasi, gangguan, kebencian dan keganasan terhadap orang Cina di Ireland yang diketahui dan direkodkan oleh sukarelawan SCCI. Banyak insiden tidak pernah dilaporkan, jadi angka ini tidak menunjukkan semua insiden.",
     "helpLink": "Mengalami insiden seperti ini? Laporkan kepada kami",
     "tabs": {
-      "records": "Rekod kami"
+      "records": "Rekod kami",
+      "public": "Data awam"
     },
     "year": "Tahun",
     "allYears": "Semua tahun",
@@ -214,6 +215,101 @@
       "county": "Daerah",
       "constituency": "Kawasan pilihan raya",
       "count": "Insiden"
+    },
+    "public": {
+      "intro": "Angka di bawah diambil daripada Pejabat Statistik Pusat Ireland (CSO) dan dikemas kini setiap bulan.",
+      "caveatEthnicity": "Statistik jenayah CSO tidak merekodkan etnik mangsa, jadi ia tidak dapat menunjukkan berapa banyak jenayah yang menyasarkan orang Cina atau Asia. Angka tentang etnik datang daripada tinjauan diskriminasi CSO.",
+      "caveatReported": "Statistik jenayah hanya merangkumi jenayah yang dilaporkan dan direkodkan oleh polis. Banyak jenayah tidak pernah dilaporkan, jadi angka sebenar lebih tinggi. Angka juga mungkin disemak semula apabila siasatan berjalan.",
+      "unavailable": "Angka ini tidak tersedia buat masa ini.",
+      "source": "Sumber: jadual CSO",
+      "updated": "dikemas kini {date}",
+      "licence": "Data daripada <cso>Pejabat Statistik Pusat Ireland (CSO)</cso>, diterbitkan di bawah lesen <licence>CC BY 4.0</licence>. Laman ini mengambil angka terkini setiap bulan; kali terakhir: {date}.",
+      "showTable": "Lihat jadual data",
+      "series": {
+        "asian": "Orang Asia",
+        "all": "Semua orang"
+      },
+      "ethnicity": {
+        "all": "Semua orang",
+        "white-irish": "Orang Ireland kulit putih",
+        "traveller-roma": "Irish Traveller dan Roma",
+        "other-white": "Kulit putih lain",
+        "asian": "Asia (termasuk Cina)",
+        "black": "Kulit hitam",
+        "other": "Latar belakang etnik lain"
+      },
+      "setting": {
+        "workplace": "Di tempat kerja",
+        "job-seeking": "Semasa mencari kerja",
+        "social": "Kedai, pub, restoran dan tempat riadah",
+        "financial": "Bank dan perkhidmatan kewangan",
+        "education": "Pendidikan",
+        "housing": "Perumahan",
+        "health": "Perkhidmatan kesihatan",
+        "transport": "Pengangkutan",
+        "public-services": "Perkhidmatan awam lain",
+        "garda": "Berurusan dengan polis"
+      },
+      "action": {
+        "verbal": "Menegur secara lisan",
+        "written": "Membantah secara bertulis",
+        "complaint": "Membuat aduan rasmi",
+        "garda": "Menghubungi polis",
+        "legal": "Mengambil tindakan undang-undang",
+        "none": "Tidak berbuat apa-apa"
+      },
+      "discrimination": {
+        "title": "Pengalaman diskriminasi",
+        "overallTitle": "Mengikut etnik",
+        "lead": "Peratusan penduduk berumur 18 tahun ke atas yang mengalami diskriminasi dalam dua tahun sebelum tinjauan {year}.",
+        "share": "Peratusan",
+        "ethnicityHeader": "Etnik",
+        "asianNote": "Tinjauan ini meletakkan orang Cina bersama latar belakang Asia lain (seperti India) dan tidak menunjukkan orang Cina secara berasingan.",
+        "settingsTitle": "Mengikut situasi: orang Asia dan semua orang",
+        "settingsBase": "Daripada semua responden, termasuk yang tidak berkaitan dengan situasi itu (contohnya yang tidak bekerja).",
+        "settingHeader": "Situasi",
+        "actionsTitle": "Tindakan selepas mengalami diskriminasi",
+        "actionsBase": "Daripada orang yang pernah mengalami diskriminasi.",
+        "actionHeader": "Tindakan"
+      },
+      "crime": {
+        "title": "Serangan, gangguan dan ugutan",
+        "lead": "Kejadian yang direkodkan polis di seluruh negara setiap tahun (statistik jenayah direkodkan CSO).",
+        "category": "Jenis",
+        "partial": "hingga suku {quarters}",
+        "partialNote": "Titik kosong dan garis putus-putus: data {year} belum lengkap (hingga suku {quarters}).",
+        "yearHeader": "Tahun",
+        "countHeader": "Kejadian",
+        "categories": {
+          "all": "Semua serangan, gangguan dan ugutan",
+          "assault-harm": "Serangan yang mencederakan",
+          "assault-other": "Serangan lain",
+          "harassment": "Gangguan",
+          "threats": "Ugutan membunuh atau mencederakan dengan teruk"
+        }
+      },
+      "divisions": {
+        "title": "Mengikut bahagian Garda",
+        "lead": "Kejadian yang direkodkan di setiap bahagian Garda pada tahun yang dipilih.",
+        "partialYear": "{year} (hingga suku {quarters})",
+        "region": "Peta kejadian mengikut bahagian Garda",
+        "legend": "Kejadian",
+        "approx": "Sempadan bahagian adalah anggaran: CSO belum menerbitkan sempadan semasa, jadi peta ini menggabungkan sempadan lama.",
+        "gap": "Jumlah kebangsaan lebih tinggi sedikit daripada jumlah semua bahagian kerana sesetengah kejadian tidak diletakkan di bawah mana-mana bahagian.",
+        "noRate": "Bahagian yang lebih ramai penduduk tentu mempunyai lebih banyak kejadian; angka ini tidak membandingkan tahap keselamatan sesuatu tempat.",
+        "caption": "Kejadian mengikut bahagian Garda, {year}: {category}",
+        "divisionHeader": "Bahagian Garda"
+      },
+      "population": {
+        "title": "Tempat tinggal orang Asia",
+        "national": "Dalam banci {year}, terdapat {asian} orang berlatar belakang Asia di Ireland, termasuk {chinese} berlatar belakang Cina.",
+        "note": "Ditunjukkan sebagai latar belakang untuk angka di halaman ini; tiada kadar dikira daripadanya.",
+        "region": "Peta penduduk Asia mengikut county",
+        "legend": "Orang",
+        "caption": "Penduduk Asia mengikut county, banci {year}",
+        "asianHeader": "Penduduk Asia",
+        "shareHeader": "Peratusan penduduk"
+      }
     }
   },
   "counties": {
@@ -243,5 +339,15 @@
     "westmeath": "Westmeath",
     "wexford": "Wexford",
     "wicklow": "Wicklow"
+  },
+  "garda": {
+    "cork-city": "Bandar Cork",
+    "cork-county": "County Cork",
+    "dmr-north": "Dublin Utara",
+    "dmr-north-central": "Dublin Utara Tengah",
+    "dmr-south": "Dublin Selatan",
+    "dmr-south-central": "Dublin Selatan Tengah",
+    "dmr-east": "Dublin Timur",
+    "dmr-west": "Dublin Barat"
   }
 }
