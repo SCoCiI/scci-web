@@ -334,10 +334,16 @@ describe("back-office list", () => {
   it("volunteers see the tabs; the pending count is for admins", async () => {
     const e = await create(volunteer);
     await act(volunteer, e.id, "submit");
-    const pending = (await volunteer.call("GET", "/api/admin/events?tab=pending")).json().items as {
-      id: string;
-    }[];
-    expect(pending.map((x) => x.id)).toContain(e.id);
+    // Earlier runs may have left many events, so look through every page.
+    const ids: string[] = [];
+    for (let page = 1; ; page++) {
+      const res = (
+        await volunteer.call("GET", `/api/admin/events?tab=pending&pageSize=100&page=${page}`)
+      ).json();
+      ids.push(...res.items.map((x: { id: string }) => x.id));
+      if (page * res.pageSize >= res.total) break;
+    }
+    expect(ids).toContain(e.id);
     expect((await volunteer.call("GET", "/api/admin/events/pending-count")).statusCode).toBe(403);
     expect((await admin.call("GET", "/api/admin/events/pending-count")).json().count).toBeGreaterThan(0);
   });
