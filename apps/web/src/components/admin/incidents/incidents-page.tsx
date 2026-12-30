@@ -10,7 +10,7 @@ import {
   type Paged,
   type Permission,
 } from "@scci/shared";
-import { Download, Plus, SlidersHorizontal } from "lucide-react";
+import { Download, Plus, SlidersHorizontal, Tags } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
@@ -118,6 +118,12 @@ export function IncidentsPage({ permissions }: { permissions: readonly Permissio
     <div>
       <PageHeader title={t("title")}>
         <div className="flex flex-wrap gap-2">
+          {permissions.includes("incident:categories") && (
+            <Link href="/incidents/categories" className={secondaryButton}>
+              <Tags className="size-4" aria-hidden />
+              {t("categories")}
+            </Link>
+          )}
           {permissions.includes("incident:export") && (
             <button type="button" className={secondaryButton} onClick={() => setExporting(true)}>
               <Download className="size-4" aria-hidden />

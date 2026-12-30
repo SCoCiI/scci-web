@@ -81,3 +81,56 @@ test("a volunteer records an incident on a phone; an admin exports and deletes i
   await expect(adminPage.getByRole("heading", { name: "袭击事件" })).toBeVisible();
   await expect(adminPage.getByText(area)).toHaveCount(0);
 });
+
+test("an admin adds and deactivates incident types; the form follows", async ({ page: first, browser }) => {
+  const id = Date.now().toString(36);
+  const email = await activatedVolunteer(first, "分类管理员");
+  script("set-super-admin", "grant", email);
+  const page = await browser.newPage();
+  await signIn(page, email);
+
+  await page.goto("/incidents");
+  await page.getByRole("link", { name: "管理分类" }).click();
+  await expect(page.getByRole("heading", { name: "事件分类" })).toBeVisible();
+
+  // Add a type in three languages.
+  await page.getByRole("button", { name: "新增选项" }).click();
+  await page.getByLabel("简体中文名称").fill(`跟踪尾随 ${id}`);
+  await page.getByLabel("繁体中文名称").fill(`跟蹤尾隨 ${id}`);
+  await page.getByLabel("英文名称").fill(`Stalking ${id}`);
+  await page.getByRole("button", { name: "保存" }).click();
+  await expect(page.getByText(`跟踪尾随 ${id}`)).toBeVisible();
+
+  // Add another and deactivate it.
+  await page.getByRole("button", { name: "新增选项" }).click();
+  await page.getByLabel("简体中文名称").fill(`临时 ${id}`);
+  await page.getByLabel("繁体中文名称").fill(`臨時 ${id}`);
+  await page.getByLabel("英文名称").fill(`Temporary ${id}`);
+  await page.getByRole("button", { name: "保存" }).click();
+  await page.getByRole("button", { name: `「临时 ${id}」的操作` }).click();
+  await page.getByRole("menuitem", { name: "停用" }).click();
+  await page.getByRole("button", { name: "确认" }).click();
+  await expect(
+    page
+      .getByRole("listitem")
+      .filter({ hasText: `临时 ${id}` })
+      .getByText("已停用"),
+  ).toBeVisible();
+
+  // "Other" is protected: no deactivate, merge or delete.
+  await page.getByRole("button", { name: "「其他」的操作" }).click();
+  await expect(page.getByRole("menuitem")).toHaveText(["改名"]);
+  await page.keyboard.press("Escape");
+
+  // The form offers the new type, not the inactive one.
+  await page.goto("/incidents/new");
+  await expect(page.getByRole("button", { name: `跟踪尾随 ${id}` })).toBeVisible();
+  await expect(page.getByRole("button", { name: `临时 ${id}` })).toHaveCount(0);
+
+  // Unused options can be deleted.
+  await page.goto("/incidents/categories");
+  await page.getByRole("button", { name: `「临时 ${id}」的操作` }).click();
+  await page.getByRole("menuitem", { name: "删除" }).click();
+  await page.getByRole("button", { name: "确认" }).click();
+  await expect(page.getByText(`临时 ${id}`)).toHaveCount(0);
+});
