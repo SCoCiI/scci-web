@@ -24,3 +24,6 @@ test-results/
 # Generated Prisma client (pnpm --filter @scci/api build / typecheck regenerate it)
 apps/api/src/generated/
 .media/
+
+# Self-hosted basemap for local development (scripts/fetch-basemap.sh, SPEC-0008 §7.1)
+apps/web/public/basemap/

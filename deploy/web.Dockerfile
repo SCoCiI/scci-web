@@ -13,6 +13,9 @@ ENV SCCI_BUILD_ID=$SCCI_BUILD_ID
 # Cloudflare Turnstile site key for the back office (public, inlined into the browser bundle).
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
+# Self-hosted basemap of the data page in the R2 bucket (public URL, SPEC-0008 §7, §11).
+ARG NEXT_PUBLIC_BASEMAP_URL=
+ENV NEXT_PUBLIC_BASEMAP_URL=$NEXT_PUBLIC_BASEMAP_URL
 COPY . .
 RUN pnpm install --frozen-lockfile && pnpm build
 
