@@ -5,6 +5,8 @@ import { ChevronDown, UserPlus } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ADMIN_LOCALES, type AdminLocale, type Permission, type Role } from "@scci/shared";
+import { ADMIN_PAGE_SIZE, type Paged } from "@scci/shared";
+import { Pagination } from "./pagination";
 import { errorKey, getJson, postJson } from "@/lib/admin/api";
 import { ADMIN_LOCALE_LABELS } from "@/lib/admin/locale";
 import { Select } from "@/components/ui/select";
@@ -76,30 +78,25 @@ export function UsersPage({ me }: { me: Me }) {
   const [role, setRole] = useState("");
   const [status, setStatus] = useState("");
   const [rows, setRows] = useState<UserRow[]>([]);
-  const [cursor, setCursor] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [pending, setPending] = useState<{ action: Action; user: UserRow } | null>(null);
   const [emailFor, setEmailFor] = useState<UserRow | null>(null);
 
-  const load = useCallback(
-    async (after?: string) => {
-      setLoading(true);
-      const params = new URLSearchParams();
-      if (role) params.set("role", role);
-      if (status) params.set("status", status);
-      if (after) params.set("cursor", after);
-      const res = await getJson<{ items: UserRow[]; nextCursor: string | null }>(
-        `/api/admin/users?${params}`,
-      );
-      setLoading(false);
-      if (!res.ok) return setNotice({ tone: "error", text: t(`errors.${errorKey(res.code)}`) });
-      setRows((prev) => (after ? [...prev, ...res.data.items] : res.data.items));
-      setCursor(res.data.nextCursor);
-    },
-    [role, status, t],
-  );
+  const load = useCallback(async () => {
+    setLoading(true);
+    const params = new URLSearchParams({ page: String(page) });
+    if (role) params.set("role", role);
+    if (status) params.set("status", status);
+    const res = await getJson<Paged<UserRow>>(`/api/admin/users?${params}`);
+    setLoading(false);
+    if (!res.ok) return setNotice({ tone: "error", text: t(`errors.${errorKey(res.code)}`) });
+    setRows(res.data.items);
+    setTotal(res.data.total);
+  }, [role, status, page, t]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetching on filter change
@@ -137,7 +134,10 @@ export function UsersPage({ me }: { me: Me }) {
           fullWidth
           label={t("users.role")}
           value={role}
-          onValueChange={setRole}
+          onValueChange={(v) => {
+            setRole(v);
+            setPage(1);
+          }}
           options={[
             { value: "", label: t("common.all") },
             ...(["volunteer", "admin", "super_admin"] as const).map((r) => ({
@@ -150,7 +150,10 @@ export function UsersPage({ me }: { me: Me }) {
           fullWidth
           label={t("users.status")}
           value={status}
-          onValueChange={setStatus}
+          onValueChange={(v) => {
+            setStatus(v);
+            setPage(1);
+          }}
           options={[
             { value: "", label: t("common.all") },
             ...(["pending", "active", "disabled"] as const).map((s) => ({
@@ -229,18 +232,7 @@ export function UsersPage({ me }: { me: Me }) {
         )}
       </Card>
 
-      {cursor && (
-        <div className="mt-4 text-center">
-          <button
-            type="button"
-            className={secondaryButton}
-            disabled={loading}
-            onClick={() => void load(cursor)}
-          >
-            {t("common.loadMore")}
-          </button>
-        </div>
-      )}
+      <Pagination page={page} pageSize={ADMIN_PAGE_SIZE} total={total} onPageChange={setPage} />
 
       <InviteDialog
         open={inviteOpen}

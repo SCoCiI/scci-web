@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pageFields } from "./paging";
 import { EVENT_CITIES, EVENT_LIMITS, EVENT_TABS, charLength } from "../events";
 import { PUBLIC_LOCALE_CODES, type PublicLocale } from "../locales";
 
@@ -68,6 +69,5 @@ export const eventVisibilitySchema = eventVersionSchema.extend({ showInPast: z.b
 
 export const listEventsQuery = z.object({
   tab: z.enum(EVENT_TABS).default("upcoming"),
-  cursor: z.coerce.number().int().min(0).optional(),
-  limit: z.coerce.number().int().min(1).max(100).default(50),
+  ...pageFields,
 });

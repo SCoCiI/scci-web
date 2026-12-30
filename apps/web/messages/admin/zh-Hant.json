@@ -17,7 +17,11 @@
     "confirm": "確認",
     "save": "儲存",
     "saved": "已儲存。",
-    "loadMore": "載入更多",
+    "pagination": "分頁",
+    "previousPage": "上一頁",
+    "nextPage": "下一頁",
+    "pageN": "第 {page} 頁",
+    "totalItems": "共 {total} 筆",
     "actions": "操作",
     "all": "全部",
     "never": "從未"
@@ -427,6 +431,7 @@
     }
   },
   "dateTime": {
+    "chooseDate": "選擇日期",
     "choose": "選擇日期和時間",
     "time": "時間",
     "hour": "小時",

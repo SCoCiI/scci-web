@@ -7,9 +7,11 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { getJson } from "@/lib/admin/api";
+import { ADMIN_PAGE_SIZE, type Paged } from "@scci/shared";
+import { Pagination } from "../pagination";
 import { cn } from "@/lib/cn";
 import { Alert } from "../form";
-import { Card, PageHeader, primaryButton, secondaryButton } from "../ui";
+import { Card, PageHeader, primaryButton } from "../ui";
 import { StatusBadge } from "./event-editor";
 
 /** A3 list (PRD-0005 §5.1): one tab per state, newest work first. */
@@ -42,25 +44,23 @@ export function EventsPage({ permissions }: { permissions: Permission[] }) {
     ? (params.get("tab") as EventTab)
     : "upcoming";
 
+  // The page is in the URL, so coming back from an event returns to the same page.
+  const page = Math.max(1, Number(params.get("page")) || 1);
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [cursor, setCursor] = useState<number | null>(null);
+  const [total, setTotal] = useState(0);
   const [failed, setFailed] = useState(false);
   const [pending, setPending] = useState<number | null>(null);
 
-  const fetchPage = useCallback(
-    async (from?: number) => {
-      const qs = new URLSearchParams({ tab });
-      if (from) qs.set("cursor", String(from));
-      const res = await getJson<{ items: Row[]; nextCursor: number | null }>(`/api/admin/events?${qs}`);
-      if (!res.ok) {
-        setFailed(true);
-        return;
-      }
-      setRows((prev) => (from ? [...(prev ?? []), ...res.data.items] : res.data.items));
-      setCursor(res.data.nextCursor);
-    },
-    [tab],
-  );
+  const fetchPage = useCallback(async () => {
+    const qs = new URLSearchParams({ tab, page: String(page) });
+    const res = await getJson<Paged<Row>>(`/api/admin/events?${qs}`);
+    if (!res.ok) {
+      setFailed(true);
+      return;
+    }
+    setRows(res.data.items);
+    setTotal(res.data.total);
+  }, [tab, page]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetching on tab change
@@ -169,13 +169,12 @@ export function EventsPage({ permissions }: { permissions: Permission[] }) {
           ))}
         </ul>
       )}
-      {cursor !== null && (
-        <div className="mt-4 flex justify-center">
-          <button type="button" className={secondaryButton} onClick={() => void fetchPage(cursor)}>
-            {tc("common.loadMore")}
-          </button>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        pageSize={ADMIN_PAGE_SIZE}
+        total={total}
+        onPageChange={(p) => router.replace(`${pathname}?tab=${tab}${p > 1 ? `&page=${p}` : ""}`)}
+      />
     </div>
   );
 }

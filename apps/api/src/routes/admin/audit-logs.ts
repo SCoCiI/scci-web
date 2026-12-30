@@ -24,10 +24,15 @@ export const auditRoutes: FastifyPluginAsync<{ db: Db; auth: Auth }> = async (ap
           ...(q.to ? { lt: new Date(new Date(`${q.to}T00:00:00Z`).getTime() + 24 * 3600 * 1000) } : {}),
         };
       }
-      if (q.cursor) where.id = { lt: q.cursor };
-
-      const rows = await db.auditLog.findMany({ where, orderBy: { id: "desc" }, take: q.limit + 1 });
-      const page = rows.slice(0, q.limit);
+      const [total, page] = await Promise.all([
+        db.auditLog.count({ where }),
+        db.auditLog.findMany({
+          where,
+          orderBy: { id: "desc" },
+          skip: (q.page - 1) * q.pageSize,
+          take: q.pageSize,
+        }),
+      ]);
       // Names of the accounts the records refer to, for display.
       const ids = [
         ...new Set(
@@ -45,6 +50,9 @@ export const auditRoutes: FastifyPluginAsync<{ db: Db; auth: Auth }> = async (ap
         : [];
       const eventSlug = new Map(events.map((e) => [e.id, e.slug]));
       return {
+        total,
+        page: q.page,
+        pageSize: q.pageSize,
         items: page.map((r) => ({
           id: r.id,
           createdAt: r.createdAt,
@@ -67,7 +75,6 @@ export const auditRoutes: FastifyPluginAsync<{ db: Db; auth: Auth }> = async (ap
           changedFields: (r.changedFields as string[] | null) ?? [],
           ip: r.ip,
         })),
-        nextCursor: rows.length > q.limit ? page.at(-1)!.id : null,
       };
     },
   );

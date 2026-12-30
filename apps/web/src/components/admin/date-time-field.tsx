@@ -166,3 +166,108 @@ export function DateTimeField({
     </div>
   );
 }
+
+/**
+ * Date-only picker (YYYY-MM-DD) in the back-office language, replacing the browser's
+ * <input type="date">. Picking a day closes it.
+ */
+export function DateField({
+  label,
+  value,
+  onChange,
+  clearable,
+  min,
+  max,
+  invalid,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  clearable?: boolean;
+  /** Earliest and latest selectable days, YYYY-MM-DD. */
+  min?: string;
+  max?: string;
+  invalid?: boolean;
+}) {
+  const t = useTranslations("dateTime");
+  const locale = useLocale() as keyof typeof LOCALES;
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const toDate = (v: string) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : undefined;
+  };
+  const current = toDate(value);
+  const [month, setMonth] = useState<Date>(current ?? toDate(max ?? "") ?? new Date());
+  const disabledDays = [
+    ...(min && toDate(min) ? [{ before: toDate(min)! }] : []),
+    ...(max && toDate(max) ? [{ after: toDate(max)! }] : []),
+  ];
+
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-sm font-medium text-neutral-700">
+        {label}
+      </label>
+      <div className="flex gap-2">
+        <Popover.Root
+          open={open}
+          onOpenChange={(o) => {
+            if (o && current) setMonth(current);
+            setOpen(o);
+          }}
+        >
+          <Popover.Trigger
+            id={id}
+            aria-invalid={invalid}
+            className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-neutral-300 bg-white px-3 text-start text-[15px] hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-500 aria-[invalid=true]:border-red-500"
+          >
+            <CalendarDays className="size-5 shrink-0 text-brand-500" aria-hidden />
+            <span className={cn("truncate", current ? "text-neutral-900" : "text-neutral-400")}>
+              {current
+                ? new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric" }).format(
+                    current,
+                  )
+                : t("chooseDate")}
+            </span>
+          </Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Content
+              align="start"
+              sideOffset={6}
+              collisionPadding={12}
+              className="z-50 rounded-2xl border border-neutral-200 bg-white p-3 shadow-xl"
+            >
+              <DayPicker
+                mode="single"
+                locale={LOCALES[locale] ?? zhCN}
+                weekStartsOn={1}
+                month={month}
+                onMonthChange={setMonth}
+                selected={current}
+                disabled={disabledDays}
+                onSelect={(date) => {
+                  if (!date) return;
+                  onChange(ymd(date));
+                  setOpen(false);
+                }}
+                className="rdp-scci"
+              />
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
+        {clearable && current && (
+          <button
+            type="button"
+            onClick={() => onChange("")}
+            aria-label={t("clear")}
+            title={t("clear")}
+            className={cn(secondaryButton, "w-11 shrink-0 px-0")}
+          >
+            <X className="size-4" aria-hidden />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

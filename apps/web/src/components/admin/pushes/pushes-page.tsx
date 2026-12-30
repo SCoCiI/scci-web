@@ -4,8 +4,10 @@ import { Mail, Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { errorKey, getJson, postJson } from "@/lib/admin/api";
+import { ADMIN_PAGE_SIZE, type Paged } from "@scci/shared";
+import { Pagination } from "../pagination";
 import { Alert } from "../form";
 import { Badge, Card, PageHeader, primaryButton } from "../ui";
 
@@ -37,15 +39,23 @@ export function PushesPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [stats, setStats] = useState<{ total: number; byLocale: Record<string, number> } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+
+  const load = useCallback(async () => {
+    const r = await getJson<Paged<Row>>(`/api/admin/pushes?page=${page}`);
+    if (!r.ok) return setError(tc(`errors.${errorKey(r.code)}`));
+    setRows(r.data.items);
+    setTotal(r.data.total);
+  }, [page, tc]);
 
   useEffect(() => {
-    void getJson<{ items: Row[] }>("/api/admin/pushes").then((r) =>
-      r.ok ? setRows(r.data.items) : setError(tc(`errors.${errorKey(r.code)}`)),
-    );
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetching on mount
+    void load();
     void getJson<{ total: number; byLocale: Record<string, number> }>("/api/admin/pushes/stats").then(
       (r) => r.ok && setStats(r.data),
     );
-  }, [tc]);
+  }, [load, tc]);
 
   const subjectOf = (r: Row) =>
     (uiLocale === "en" ? r.subjects.en || r.subjects["zh-Hans"] : r.subjects["zh-Hans"] || r.subjects.en) ||
@@ -129,6 +139,7 @@ export function PushesPage() {
           ))}
         </ul>
       )}
+      <Pagination page={page} pageSize={ADMIN_PAGE_SIZE} total={total} onPageChange={setPage} />
     </div>
   );
 }

@@ -71,6 +71,17 @@ describe("push emails", () => {
     expect((await volunteer.call("POST", "/api/admin/pushes", complete)).statusCode).toBe(403);
   });
 
+  it("lists newest first, page by page", async () => {
+    const ids: string[] = [];
+    for (let i = 0; i < 3; i++) ids.push((await admin.call("POST", "/api/admin/pushes", complete)).json().id);
+    const first = (await admin.call("GET", "/api/admin/pushes?pageSize=2")).json();
+    expect(first.items.map((r: { id: string }) => r.id)).toEqual([ids[2], ids[1]]);
+    expect(first).toMatchObject({ page: 1, pageSize: 2 });
+    expect(first.total).toBeGreaterThanOrEqual(3);
+    const second = (await admin.call("GET", "/api/admin/pushes?pageSize=2&page=2")).json();
+    expect(second.items[0].id).toBe(ids[0]);
+  });
+
   it("refuses formatting outside the subset", async () => {
     const res = await admin.call("POST", "/api/admin/pushes", {
       translations: { ...complete.translations, en: { subject: "x", body: "<script>x</script>" } },

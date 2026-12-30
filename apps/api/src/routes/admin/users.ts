@@ -104,18 +104,22 @@ export const usersRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, mai
     if (q.role) where.role = q.role;
     if (q.status === "disabled") where.banned = true;
     else if (q.status) Object.assign(where, { status: q.status, banned: false });
-    if (q.cursor) where.id = { lt: q.cursor };
-
-    const rows = await db.user.findMany({
-      where,
-      orderBy: { id: "desc" }, // UUID v7: newest first
-      take: q.limit + 1,
-      include: {
-        invitations: { where: { usedAt: null, revokedAt: null }, orderBy: { createdAt: "desc" }, take: 1 },
-      },
-    });
-    const page = rows.slice(0, q.limit);
+    const [total, page] = await Promise.all([
+      db.user.count({ where }),
+      db.user.findMany({
+        where,
+        orderBy: { id: "desc" }, // UUID v7: newest first
+        skip: (q.page - 1) * q.pageSize,
+        take: q.pageSize,
+        include: {
+          invitations: { where: { usedAt: null, revokedAt: null }, orderBy: { createdAt: "desc" }, take: 1 },
+        },
+      }),
+    ]);
     return {
+      total,
+      page: q.page,
+      pageSize: q.pageSize,
       items: page.map((u) => ({
         id: u.id,
         name: u.name,
@@ -128,7 +132,6 @@ export const usersRoutes: FastifyPluginAsync<Deps> = async (app, { db, auth, mai
         createdAt: u.createdAt,
         invitationExpiresAt: u.invitations[0]?.expiresAt ?? null,
       })),
-      nextCursor: rows.length > q.limit ? page.at(-1)!.id : null,
     };
   });
 
