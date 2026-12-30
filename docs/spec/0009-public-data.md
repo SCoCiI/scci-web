@@ -29,6 +29,7 @@
 - **按类别名称取值，不按位置。** 同一维度在不同表中的顺序不同（例如 EQA95 的族裔顺序与 EQA04 不同）。维度用标签（如 `Ethnicity`）找，类别用 CSO 的英文标签找。
 - **全国数字与警区之和不同**：CJQ01 的全国数比 CJQ10 各警区之和多约 3.5%（2025 年 25,357 对 24,508），因为部分事件没有归入警区。趋势用 CJQ01，地图用 CJQ10，页面在地图下注明。
 - **歧视比例的分母是全部受访者**（含「不适用」，例如没有工作的人不会在工作场所遭受歧视）；行动类型的分母是遭受过歧视的人。图表标题照此表述。
+- **部分场景表多一层细分**：社交场所（EQA31：商店、酒吧餐馆、健身休闲）、教育（EQA49）、住房（EQA59）、医疗（EQA68）各有一个细分维度和一项「All experiences of …」合计。页面用合计；其他维度中多于一个类别而又没有合计的，视为解析失败。
 - CSO 的百分比为整数，直接显示。
 
 罪名类别（ICCS 第 03 类，CJQ01 与 CJQ10 的罪名维度相同）：
@@ -42,6 +43,8 @@
 | `threats` | Threat to kill or cause serious harm (0313) |
 
 谋杀未遂（0311）数量很少，只计入 `all`，不单列。
+
+按标签末尾括号中的 ICCS 编号匹配，不比较整个标签：两张表的写法不同，CJQ01 写成「Threat to kill or cause serious harm  (0313 )」，括号内多一个空格。
 
 ## 3. 共享定义（`packages/shared/src/cso.ts`）
 
@@ -61,11 +64,11 @@ model CsoView {
   /// One of CSO_VIEWS
   key           String    @id @db.VarChar(40)
   /// Section data in the shape of packages/shared/src/cso.ts
-  data          Json
+  data          Json?
   /// Latest `updated` among the source tables, as CSO reports it
-  sourceUpdated DateTime  @db.DateTime(3)
+  sourceUpdated DateTime? @db.DateTime(3)
   /// Last successful refresh
-  fetchedAt     DateTime  @db.DateTime(3)
+  fetchedAt     DateTime? @db.DateTime(3)
   /// Last failed attempt and why (code only: "network", "http_5xx", "parse:<detail>")
   failedAt      DateTime? @db.DateTime(3)
   error         String?   @db.VarChar(200)
@@ -76,7 +79,9 @@ model CsoView {
 }
 ```
 
-只保存整理后的数据（每部分几 KB 到几十 KB），不保存 CSO 的原始表。
+只保存整理后的数据，不保存 CSO 的原始表。2026-12-30 实测：歧视 0.7 KB、全国趋势 5 KB、警区 50 KB、人口 1 KB。
+
+`data`、`sourceUpdated`、`fetchedAt` 可以为空：某部分第一次获取就失败时也要建一条记录，用来保存 `failedAt`、`error` 与 `alertedAt`，否则无法限制提醒邮件的频率。接口对 `data` 为空的部分返回 `NOT_READY`。
 
 ## 5. 获取与整理（`apps/api/src/cso/`）
 
