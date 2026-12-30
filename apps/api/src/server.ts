@@ -10,6 +10,8 @@ import { startFeedbackPoller } from "./subscribers/feedback.js";
 import { startWorker } from "./jobs/worker.js";
 import { sendPush } from "./pushes/send.js";
 import { deriveKeys } from "./subscribers/crypto.js";
+import { fetchCsoTable } from "./cso/client.js";
+import { startCsoRefresh } from "./cso/refresh.js";
 
 const config = loadConfig();
 const db = createDb(config.DATABASE_URL);
@@ -64,7 +66,12 @@ const feedback =
       })
     : null;
 
+// Public data tab: CSO statistics, refreshed monthly (SPEC-0009 §5.2).
+const csoOn = (config.CSO_REFRESH ?? (config.NODE_ENV === "production" ? "on" : "off")) === "on";
+const cso = csoOn ? startCsoRefresh({ db, fetchTable: fetchCsoTable, mailer, log: app.log }) : null;
+
 const shutdown = async () => {
+  cso?.stop();
   await feedback?.stop();
   await worker?.stop();
   await app.close();
