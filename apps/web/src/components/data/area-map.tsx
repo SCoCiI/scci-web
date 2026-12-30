@@ -1,7 +1,6 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import type { RecordsBy } from "@scci/shared";
 import L from "leaflet";
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -10,8 +9,9 @@ import type { AreaRow } from "@/lib/data/records";
 import { addBasemap, BASEMAP_URL, SEA } from "./basemap";
 
 /**
- * Interactive map of the "Our records" tab (SPEC-0008 §8.5): area outlines coloured by count.
- * Loaded only on the data page, in the browser, over the self-hosted basemap (SPEC-0008 §7).
+ * Interactive map of the data page: area outlines coloured by a count, over the self-hosted
+ * basemap (SPEC-0008 §7, §8.5). Used for our records (counties, constituencies) and for the CSO
+ * sections (Garda divisions, counties; SPEC-0009 §8.4). Loaded only in the browser.
  */
 
 /**
@@ -28,20 +28,16 @@ const MAX_ZOOM = 13;
 /** Width / height of the frame in Web Mercator: 6° of longitude by 51.2°–55.6° of latitude. */
 export const FRAME_ASPECT = "1000 / 1231";
 
-const FILES: Record<RecordsBy, string> = {
-  county: "/geo/counties-2019.json",
-  constituency: "/geo/constituencies-2023.json",
-};
-const geoCache = new Map<RecordsBy, Promise<GeoJSON.FeatureCollection>>();
-const loadGeo = (by: RecordsBy) => {
-  let p = geoCache.get(by);
+const geoCache = new Map<string, Promise<GeoJSON.FeatureCollection>>();
+const loadGeo = (url: string) => {
+  let p = geoCache.get(url);
   if (!p) {
-    p = fetch(FILES[by]).then((r) => {
+    p = fetch(url).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json() as Promise<GeoJSON.FeatureCollection>;
     });
-    p.catch(() => geoCache.delete(by));
-    geoCache.set(by, p);
+    p.catch(() => geoCache.delete(url));
+    geoCache.set(url, p);
   }
   return p;
 };
@@ -69,8 +65,8 @@ const baseStyle = (fill: string): L.PathOptions => ({
 });
 const activeStyle: L.PathOptions = { color: "#0f403b", weight: 2.5 };
 
-export default function RecordsMap({
-  by,
+export default function AreaMap({
+  geo,
   rows,
   classes,
   labels,
@@ -78,7 +74,8 @@ export default function RecordsMap({
   locale,
 }: {
   locale: string;
-  by: RecordsBy;
+  /** Outline file, one of GEO (lib/data/geo-files.ts). */
+  geo: string;
   rows: AreaRow[];
   classes: ColorClass[];
   labels: MapLabels;
@@ -167,10 +164,10 @@ export default function RecordsMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Replace the outlines when switching between counties and constituencies.
+  // Replace the outlines when the area kind changes (e.g. counties → constituencies).
   useEffect(() => {
     let cancelled = false;
-    void loadGeo(by)
+    void loadGeo(geo)
       .then((geo) => {
         const m = map.current;
         if (cancelled || !m) return;
@@ -217,7 +214,7 @@ export default function RecordsMap({
     return () => {
       cancelled = true;
     };
-  }, [by]);
+  }, [geo]);
 
   useEffect(() => {
     latest.current = { rows, classes, labels };
