@@ -230,7 +230,7 @@
       "unavailable": "Hindi pa makuha ang mga numerong ito sa ngayon.",
       "source": "Pinagmulan: mga talahanayan ng CSO",
       "updated": "na-update {date}",
-      "licence": "Datos mula sa <cso>Central Statistics Office (CSO)</cso> ng Ireland, inilathala sa ilalim ng lisensiyang <licence>CC BY 4.0</licence>. Kinukuha ng site na ito ang pinakabagong numero buwan-buwan; huling kuha: {date}.",
+      "licence": "Datos mula sa <cso>Central Statistics Office (CSO)</cso> ng Ireland, inilathala sa ilalim ng lisensiyang <licence>CC BY 4.0</licence>.",
       "showTable": "Tingnan ang talahanayan ng datos",
       "series": {
         "asian": "Asyano",

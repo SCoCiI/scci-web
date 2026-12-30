@@ -230,7 +230,7 @@
       "unavailable": "Hiện chưa lấy được số liệu này.",
       "source": "Nguồn: bảng CSO",
       "updated": "cập nhật {date}",
-      "licence": "Dữ liệu của <cso>Cục Thống kê Trung ương Ireland (CSO)</cso>, công bố theo giấy phép <licence>CC BY 4.0</licence>. Trang này lấy số liệu mới nhất mỗi tháng; lần gần nhất: {date}.",
+      "licence": "Dữ liệu của <cso>Cục Thống kê Trung ương Ireland (CSO)</cso>, công bố theo giấy phép <licence>CC BY 4.0</licence>.",
       "showTable": "Xem bảng số liệu",
       "series": {
         "asian": "Người châu Á",

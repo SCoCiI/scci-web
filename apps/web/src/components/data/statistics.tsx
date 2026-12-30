@@ -80,11 +80,6 @@ export function StatisticsTabContent({
   };
 
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
-  const fetched = Object.values(sections)
-    .map((s) => s?.fetchedAt)
-    .filter((d): d is string => !!d)
-    .sort()
-    .at(-1);
 
   return (
     <div className="space-y-14">
@@ -122,7 +117,6 @@ export function StatisticsTabContent({
 
       <p className="max-w-3xl border-t border-neutral-200 pt-6 text-sm text-neutral-600">
         {t.rich("licence", {
-          date: fetched ? date(fetched) : "–",
           cso: (chunks) => (
             <a href="https://www.cso.ie/" target="_blank" rel="noopener" className="underline">
               {chunks}

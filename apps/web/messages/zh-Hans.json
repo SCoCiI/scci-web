@@ -230,7 +230,7 @@
       "unavailable": "暂时无法获取数据。",
       "source": "来源：CSO 表",
       "updated": "{date} 更新",
-      "licence": "数据来自<cso>爱尔兰中央统计局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 许可发布。本网站每月获取一次最新数据，最近一次：{date}。",
+      "licence": "数据来自<cso>爱尔兰中央统计局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 许可发布。",
       "showTable": "查看数据表",
       "series": {
         "asian": "亚裔",
