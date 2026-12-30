@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { exportEvent } from "../src/events/export.js";
 import { db, signedInUser, testApp } from "./helpers.js";
 
 // docs/prd/0005-upcoming-events.md, docs/spec/0004-upcoming-events.md §4–§7
@@ -346,5 +347,28 @@ describe("back-office list", () => {
     expect(ids).toContain(e.id);
     expect((await volunteer.call("GET", "/api/admin/events/pending-count")).statusCode).toBe(403);
     expect((await admin.call("GET", "/api/admin/events/pending-count")).json().count).toBeGreaterThan(0);
+  });
+});
+
+describe("export for a custom page (SPEC-0004 §12)", () => {
+  it("exports a published event's public fields and every language, and refuses drafts", async () => {
+    const e = await published();
+    const result = await exportEvent(db, e.slug);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.id).toBe(e.id);
+    const out = result.event;
+    expect(out.format).toBe("scci-event/1");
+    expect(out.slug).toBe(e.slug);
+    expect(out.city).toBe("dublin");
+    expect(out.poster).toBeNull();
+    expect(Object.keys(out.translations)).toEqual(["en", "zh-Hans"]);
+    expect(out.translations["zh-Hans"]).toMatchObject({ title: "悼念集会", place: "GPO" });
+    // Nothing internal: no ids, accounts, status or version.
+    expect(JSON.stringify(out)).not.toContain(e.id);
+    expect(out).not.toHaveProperty("status");
+
+    const draft = await create(volunteer);
+    expect(await exportEvent(db, draft.slug)).toEqual({ ok: false, reason: "not_published" });
+    expect(await exportEvent(db, `missing-${uniq()}`)).toEqual({ ok: false, reason: "not_found" });
   });
 });

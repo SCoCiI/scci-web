@@ -230,6 +230,7 @@
       "event_poster_changed": "Changed poster",
       "event_poster_removed": "Removed poster",
       "event_visibility_changed": "Changed past-events visibility",
+      "event_exported": "Exported for a custom page",
       "flag_changed": "Changed feature flag",
       "flag_preview_link_created": "Created preview link",
       "flag_preview_revoked": "Revoked all previews",

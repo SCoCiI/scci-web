@@ -37,6 +37,7 @@ export type AuditAction =
   | "event.poster_changed"
   | "event.poster_removed"
   | "event.visibility_changed"
+  | "event.exported"
   | "flag.changed"
   | "flag.preview_link_created"
   | "flag.preview_revoked"

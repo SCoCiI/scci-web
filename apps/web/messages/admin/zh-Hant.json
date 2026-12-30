@@ -230,6 +230,7 @@
       "event_poster_changed": "更換海報",
       "event_poster_removed": "刪除海報",
       "event_visibility_changed": "修改過往活動顯示",
+      "event_exported": "匯出用於客製頁面",
       "flag_changed": "切換功能開關",
       "flag_preview_link_created": "產生預覽連結",
       "flag_preview_revoked": "作廢全部預覽",
