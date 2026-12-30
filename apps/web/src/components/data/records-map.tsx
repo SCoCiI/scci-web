@@ -186,7 +186,7 @@ export default function RecordsMap({
               node.setAttribute("tabindex", "0");
               node.setAttribute("role", "img");
               node.setAttribute("aria-label", text());
-              node.dataset.area = key;
+              node.setAttribute("data-area", key);
               node.addEventListener("focus", () => {
                 p.setStyle(activeStyle).bringToFront();
                 p.openTooltip((p as L.Polygon).getCenter());
