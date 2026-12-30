@@ -40,11 +40,13 @@
 
 **郡与选区的重叠关系由脚本生成，不手工填写**：
 
-- `scripts/geo/constituency-counties.ts`（开发时运行，不进入运行时）读取 Tailte Éireann 发布的两份公开边界数据：「Constituency Boundaries Ungeneralised – National Electoral Boundaries – 2023」与行政郡边界（均为 CC BY 4.0），计算每个选区与每个郡的相交面积。
-- 相交面积小于选区面积 1% 的视为边界误差，忽略。
-- 输出写入 `packages/shared/src/geo-constituencies-2023.ts`，随代码提交；脚本注释中记下两份数据的下载地址与版本日期。
+- `scripts/gen-constituency-counties.mjs`（开发时手动运行，不进入运行时）从 Tailte Éireann 的公开地图服务读取两份边界数据（均为 CC BY 4.0）：
+  - 「Constituency Boundaries Ungeneralised – National Electoral Boundaries – 2023」：43 个选区。（同一机构 2026 年重新发布的版本缺少 6 个选区，不采用。）
+  - 「Counties – National Statutory Boundaries – 2019 – Generalised 20m」：26 个郡。
+- 在每个选区内均匀取约 6000 个点，统计各点落在哪个郡；占选区不到 1% 的郡视为两份边界精度不同造成的误差，忽略。（实测真实的跨郡重叠最小为 4.1%，误差最大为 0.02%。）
+- 输出写入 `packages/shared/src/geo-constituencies-2023.ts`（含选区名、议席数、重叠的郡），随代码提交；脚本注释中记下数据来源。
 - 边界文件本身不提交（「数据」页的地图在 P14 的 SPEC 中另行处理）。
-- 单元测试校验：43 个选区，每个选区至少属于一个郡，每个郡至少有一个选区。
+- 单元测试校验：43 个选区、议席合计 174，每个选区至少属于一个郡，每个郡至少有一个选区。
 
 ## 5. 数据模型
 
