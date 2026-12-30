@@ -55,7 +55,9 @@ test("a volunteer records an incident on a phone; an admin exports and deletes i
   await page.getByRole("link", { name: "编辑" }).click();
   await choose(page, "受伤情况", "需要就医");
   await page.getByRole("button", { name: "保存" }).click();
-  await expect(page.getByText("需要就医")).toBeVisible();
+  // Back on the detail page (the form also holds the option text in a hidden select).
+  await expect(page.getByRole("heading", { name: "事件记录" })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "需要就医" })).toBeVisible();
 
   // The list filters by county.
   await page.goto("/incidents?county=carlow");
