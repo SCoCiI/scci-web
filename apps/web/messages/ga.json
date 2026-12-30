@@ -16,6 +16,8 @@
     "past": "Imeachtaí roimhe seo",
     "help": "Faigh cabhair",
     "data": "Sonraí",
+    "reports": "Tuairiscí pobail",
+    "statistics": "Staitisticí oifigiúla",
     "joinUs": "Bí linn",
     "contact": "Teagmháil",
     "subscribe": "Liostáil",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "Tuairiscí pobail",
       "public": "Staitisticí oifigiúla"
+    },
+    "statistics": {
+      "discrimination": "Idirdhealú",
+      "crime": "Coireacht",
+      "population": "Aguisín: daonra Áiseach"
     },
     "year": "Bliain",
     "allYears": "Gach bliain",

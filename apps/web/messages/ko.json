@@ -16,6 +16,8 @@
     "past": "지난 행사",
     "help": "도움 받기",
     "data": "데이터",
+    "reports": "커뮤니티 제보",
+    "statistics": "공식 통계",
     "joinUs": "함께하기",
     "contact": "연락처",
     "subscribe": "구독",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "커뮤니티 제보",
       "public": "공식 통계"
+    },
+    "statistics": {
+      "discrimination": "차별",
+      "crime": "범죄",
+      "population": "부록: 아시아계 인구"
     },
     "year": "연도",
     "allYears": "전체 연도",

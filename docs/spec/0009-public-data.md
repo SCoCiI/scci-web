@@ -157,13 +157,19 @@ model CsoView {
 
 ## 8. 页面
 
-### 8.1 标签页与路由
+### 8.1 页面与路由
 
-- `data/page.tsx` 的标签页加入 `public`（「官方统计」），不受功能开关控制。
-- `tab` 参数：`records` / `public`；缺省时，「社区报告」可见则为 `records`，否则为 `public`（PRD-0010 §3.0）。
-- 两个标签页都可见时显示标签栏；只有一个时不显示（SPEC-0008 §8.1 的现有逻辑）。
-- 「官方统计」始终存在，因此数据页不再返回 404，导航中的「数据」也始终显示（`lib/nav-visibility.ts` 不再隐藏它）。
-- 网址参数（PRD-0012 §6）：`setting`（场景）、`crime`（罪名类别）、`year`（警区地图的年份）。无效值回到默认值。
+| 路由 | 说明 |
+|---|---|
+| `/[locale]/data` | 跳转：「社区报告」可见时到 `/data/reports`，否则到 `/data/statistics` |
+| `/[locale]/data/reports` | 社区报告（SPEC-0008 §8），开关关闭时 404 |
+| `/[locale]/data/statistics` | 跳转到 `/data/statistics/discrimination` |
+| `/[locale]/data/statistics/[tab]` | `discrimination`、`crime`、`population`，其他值 404；每个标签页有自己的标题与分享描述 |
+
+- 标签栏 `components/data/data-tabs.tsx`：每个标签是链接（当前标签 `aria-current="page"`），`flex-wrap` 换行。
+- 统计页在请求时渲染（`connection()`），只读取该标签页需要的部分：歧视 1 个、犯罪 2 个、人口 1 个。
+- 导航：`MAIN_NAV` 中「数据」为分组（社区报告、官方统计）；`lib/nav-visibility.ts` 在开关关闭时隐藏 `/data/reports`，`visibleNav` 把只剩一项的分组变成直接链接。
+- 网址参数（PRD-0012 §6）：`crime`（罪名类别，犯罪标签页的两部分共用）、`year`（警区地图的年份）。无效值回到默认值。
 
 ### 8.2 数据获取
 
@@ -198,6 +204,7 @@ model CsoView {
 - 警区名称：由 `counties` 的郡名译名组合（如「劳斯 / 卡文 / 莫纳亨」）；Cork City、Cork County 与都柏林的 6 个警区另有译名（`garda.*`）。
 - 都柏林、爱尔兰按钮、缩放方式与「社区报告」相同；底图同样用自托管的 PMTiles。
 - **分级**：SPEC-0008 §8.7 的分级是为几起到几十起的小数字设计的；警区的数量在几百到两千之间，按那种分级几乎全部落在最高一级。CSO 的两张地图改用 `quantileClasses`：按分位数把地区分成数量大致相等的五组，分界取两位有效数字（2025 年警区为 890、970、1,100、1,500）。图例只在确有数量为 0 的地区时才显示「暂无数据」。
+- **底图配色**：爱尔兰共和国以外的陆地（北爱尔兰、苏格兰等）原来是底图的草地、农田、森林等绿色，容易与品牌绿色的分级混淆；所有地图的陆地、植被与土地覆盖颜色统一改为浅灰 `#ececec`（`basemap.ts` 的 `LAND`），比「暂无数据」的 `#d4d4d4` 更淡。
 - **底图共用**：一页上有两张地图时，各自读取 PMTiles 文件会相互干扰，部分瓦片请求失败；改为整页共用一个底图来源（`basemap.ts` 的 `sharedArchive`），同一段字节也只下载一次。
 
 ### 8.5 来源说明

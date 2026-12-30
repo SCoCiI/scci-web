@@ -45,7 +45,22 @@ const AreaMap = dynamic(() => import("./area-map"), {
 
 const CSO_TABLE = (code: string) => `https://data.cso.ie/table/${code}`;
 
-export function PublicTab({ sections, rtl }: { sections: CsoSections; rtl: boolean }) {
+export type StatisticsTab = "discrimination" | "crime" | "population";
+
+/**
+ * One tab of the official statistics page (SPEC-0009 §8): discrimination, crime (national trend and
+ * Garda divisions under one choice of offence), or the Asian population. `sections` holds the CSO
+ * sections the tab needs.
+ */
+export function StatisticsTabContent({
+  tab,
+  sections,
+  rtl,
+}: {
+  tab: StatisticsTab;
+  sections: Partial<CsoSections>;
+  rtl: boolean;
+}) {
   const t = useTranslations("data.public");
   const format = useFormatter();
   const router = useRouter();
@@ -55,13 +70,13 @@ export function PublicTab({ sections, rtl }: { sections: CsoSections; rtl: boole
 
   const go = (next: Partial<PublicView>) => {
     const q = new URLSearchParams(params);
-    q.set("tab", "public");
     const merged = { ...view, ...next };
     if (merged.crime === "all") q.delete("crime");
     else q.set("crime", merged.crime);
     if (merged.year === null) q.delete("year");
     else q.set("year", String(merged.year));
-    router.replace(`${pathname}?${q}`, { scroll: false });
+    const query = q.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
@@ -73,35 +88,37 @@ export function PublicTab({ sections, rtl }: { sections: CsoSections; rtl: boole
 
   return (
     <div className="space-y-14">
-      <div className="max-w-3xl space-y-3 text-neutral-700">
-        <p>{t("intro")}</p>
-        <p>{t("caveatEthnicity")}</p>
-        <p>{t("caveatReported")}</p>
-      </div>
+      {tab === "discrimination" && (
+        <Section title={t("discrimination.title")} view="discrimination" sections={sections} date={date}>
+          {sections.discrimination && <Discrimination data={sections.discrimination.data} rtl={rtl} />}
+        </Section>
+      )}
 
-      <Section title={t("discrimination.title")} view="discrimination" sections={sections} date={date}>
-        {sections.discrimination && <Discrimination data={sections.discrimination.data} rtl={rtl} />}
-      </Section>
+      {tab === "crime" && (
+        <>
+          <div className="max-w-3xl space-y-3 text-neutral-700">
+            <p>{t("caveatEthnicity")}</p>
+            <p>{t("caveatReported")}</p>
+            <div className="flex pt-2">
+              <CategorySelect value={view.crime} onChange={(crime) => go({ crime })} />
+            </div>
+          </div>
+          <Section title={t("crime.title")} view="crime-trend" sections={sections} date={date}>
+            {sections["crime-trend"] && <CrimeTrend data={sections["crime-trend"].data} crime={view.crime} />}
+          </Section>
+          <Section title={t("divisions.title")} view="crime-divisions" sections={sections} date={date}>
+            {sections["crime-divisions"] && (
+              <Divisions data={sections["crime-divisions"].data} view={view} go={go} />
+            )}
+          </Section>
+        </>
+      )}
 
-      <Section title={t("crime.title")} view="crime-trend" sections={sections} date={date}>
-        {sections["crime-trend"] && (
-          <CrimeTrend
-            data={sections["crime-trend"].data}
-            crime={view.crime}
-            onCrime={(crime) => go({ crime })}
-          />
-        )}
-      </Section>
-
-      <Section title={t("divisions.title")} view="crime-divisions" sections={sections} date={date}>
-        {sections["crime-divisions"] && (
-          <Divisions data={sections["crime-divisions"].data} view={view} go={go} />
-        )}
-      </Section>
-
-      <Section title={t("population.title")} view="asian-population" sections={sections} date={date}>
-        {sections["asian-population"] && <Population data={sections["asian-population"].data} />}
-      </Section>
+      {tab === "population" && (
+        <Section title={t("population.title")} view="asian-population" sections={sections} date={date}>
+          {sections["asian-population"] && <Population data={sections["asian-population"].data} />}
+        </Section>
+      )}
 
       <p className="max-w-3xl border-t border-neutral-200 pt-6 text-sm text-neutral-600">
         {t.rich("licence", {
@@ -136,7 +153,7 @@ function Section({
 }: {
   title: string;
   view: CsoView;
-  sections: CsoSections;
+  sections: Partial<CsoSections>;
   date: (iso: string) => string;
   children: ReactNode;
 }) {
@@ -263,11 +280,9 @@ function CategorySelect({ value, onChange }: { value: CrimeCategory; onChange: (
 function CrimeTrend({
   data,
   crime,
-  onCrime,
 }: {
   data: NonNullable<CsoSections["crime-trend"]>["data"];
   crime: CrimeCategory;
-  onCrime: (c: CrimeCategory) => void;
 }) {
   const t = useTranslations("data.public");
   const format = useFormatter();
@@ -277,9 +292,6 @@ function CrimeTrend({
   return (
     <div className="mt-3">
       <p className="max-w-3xl text-neutral-700">{t("crime.lead")}</p>
-      <div className="mt-4 flex">
-        <CategorySelect value={crime} onChange={onCrime} />
-      </div>
       <LineChart
         label={`${t("crime.title")}: ${t(`crime.categories.${crime}`)}`}
         points={points}
@@ -380,7 +392,6 @@ function Divisions({
           onValueChange={(v) => go({ year: Number(v) })}
           options={[...data.years].reverse().map((y) => ({ value: String(y.year), label: yearText(y) }))}
         />
-        <CategorySelect value={view.crime} onChange={(crime) => go({ crime })} />
       </div>
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] lg:items-start">
         <div className="w-full max-w-lg">

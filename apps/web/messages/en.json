@@ -16,6 +16,8 @@
     "past": "Past events",
     "help": "Get help",
     "data": "Data",
+    "reports": "Community reports",
+    "statistics": "Official statistics",
     "joinUs": "Join us",
     "contact": "Contact",
     "subscribe": "Subscribe",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "Community reports",
       "public": "Official statistics"
+    },
+    "statistics": {
+      "discrimination": "Discrimination",
+      "crime": "Crime",
+      "population": "Appendix: Asian population"
     },
     "year": "Year",
     "allYears": "All years",

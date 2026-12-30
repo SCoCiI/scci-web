@@ -1,15 +1,8 @@
 import type { CsoCrimeDivisions } from "@scci/shared";
 import { describe, expect, it } from "vitest";
-import { divisionName, divisionYear, niceScale, parsePublicView, parseTab, sortDesc } from "./public-view";
+import { divisionName, divisionYear, niceScale, parsePublicView, sortDesc } from "./public-view";
 
 describe("public data tab (SPEC-0009 §8)", () => {
-  it("picks the tab", () => {
-    expect(parseTab(null, true)).toBe("records");
-    expect(parseTab("public", true)).toBe("public");
-    expect(parseTab("records", false)).toBe("public");
-    expect(parseTab(undefined, false)).toBe("public");
-  });
-
   it("reads the view from the address, falling back on bad values", () => {
     expect(parsePublicView(new URLSearchParams("crime=harassment&year=2024"))).toEqual({
       crime: "harassment",

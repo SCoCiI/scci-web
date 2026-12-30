@@ -1,5 +1,5 @@
 import "server-only";
-import { CSO_VIEWS, type CsoView, type CsoViewResponse } from "@scci/shared";
+import type { CsoView, CsoViewResponse } from "@scci/shared";
 
 /**
  * CSO sections of the public data tab, read from the API (SPEC-0009 §6, §8.2) through the Next.js
@@ -26,8 +26,3 @@ export async function getCsoView<V extends CsoView>(view: V): Promise<CsoViewRes
 }
 
 export type CsoSections = { [V in CsoView]: CsoViewResponse<V> | null };
-
-export async function getCsoSections(): Promise<CsoSections> {
-  const entries = await Promise.all(CSO_VIEWS.map(async (v) => [v, await getCsoView(v)] as const));
-  return Object.fromEntries(entries) as CsoSections;
-}

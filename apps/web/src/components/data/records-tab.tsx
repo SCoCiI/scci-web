@@ -69,8 +69,10 @@ export function RecordsTab() {
     return () => controller.abort();
   }, [view.year, view.by, request]);
 
-  const go = (next: Partial<RecordsView>) =>
-    router.replace(`${pathname}?${viewQuery({ ...view, ...next })}`, { scroll: false });
+  const go = (next: Partial<RecordsView>) => {
+    const query = viewQuery({ ...view, ...next });
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  };
 
   // Numbers of the view on screen: the loaded ones if they match, otherwise none yet.
   const stats = shown && shown.by === view.by ? shown : null;

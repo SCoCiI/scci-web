@@ -9,14 +9,6 @@ import {
 
 /** Pure helpers of the "Public data" tab (SPEC-0009 §8), unit-tested. */
 
-export type DataTab = "records" | "public";
-
-/** `?tab=`: our records when visible and not asked otherwise; the public tab is always there. */
-export function parseTab(value: string | null | undefined, recordsVisible: boolean): DataTab {
-  if (value === "public" || !recordsVisible) return "public";
-  return "records";
-}
-
 export interface PublicView {
   crime: CrimeCategory;
   /** Year of the division map; null = the latest complete year. */

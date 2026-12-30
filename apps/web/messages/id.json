@@ -16,6 +16,8 @@
     "past": "Acara sebelumnya",
     "help": "Cari bantuan",
     "data": "Data",
+    "reports": "Laporan komunitas",
+    "statistics": "Statistik resmi",
     "joinUs": "Bergabung",
     "contact": "Kontak",
     "subscribe": "Berlangganan",
@@ -180,6 +182,11 @@
     "tabs": {
       "records": "Laporan komunitas",
       "public": "Statistik resmi"
+    },
+    "statistics": {
+      "discrimination": "Diskriminasi",
+      "crime": "Kejahatan",
+      "population": "Lampiran: penduduk Asia"
     },
     "year": "Tahun",
     "allYears": "Semua tahun",
