@@ -19,7 +19,14 @@ interface Entry {
   action: string;
   actor: { id: string; name: string } | null;
   actorLabel: string;
-  target: { type: string; id: string | null; name?: string | null; email?: string | null } | null;
+  target: {
+    type: string;
+    id: string | null;
+    name?: string | null;
+    email?: string | null;
+    /** Incidents: false once the record was deleted. */
+    exists?: boolean;
+  } | null;
   changedFields: string[];
   ip: string | null;
 }
@@ -32,6 +39,7 @@ const ACTION_FILTERS = [
   "auth.password",
   "user.",
   "event.",
+  "incident",
   "flag.",
   "push.",
 ] as const;
@@ -85,6 +93,7 @@ export function AuditPage() {
     "auth.password": t("settings.password"),
     "user.": t("nav.users"),
     "event.": t("nav.events"),
+    incident: t("nav.incidents"),
     "flag.": t("nav.flags"),
     "push.": t("nav.pushes"),
   };
@@ -164,6 +173,24 @@ export function AuditPage() {
                             ? t(`flags.items.${e.target.id}.name`)
                             : e.target.id}
                         </span>
+                      </>
+                    )}
+                    {e.target?.type === "incident" && e.target.id && (
+                      <>
+                        <span className="mx-1.5 text-neutral-400">→</span>
+                        {e.target.exists ? (
+                          <Link href={`/incidents/${e.target.id}`} className="text-brand-700 hover:underline">
+                            {t("nav.incidents")}
+                          </Link>
+                        ) : (
+                          <span className="text-neutral-500">{t("audit.deletedIncident")}</span>
+                        )}
+                      </>
+                    )}
+                    {e.target?.type === "incident_category" && (
+                      <>
+                        <span className="mx-1.5 text-neutral-400">→</span>
+                        <span>{t("audit.categoryTarget")}</span>
                       </>
                     )}
                     {e.target?.type === "push" && e.target.id && (

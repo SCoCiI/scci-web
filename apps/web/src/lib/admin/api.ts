@@ -116,6 +116,12 @@ export const KNOWN_ERRORS = new Set([
   "IMAGE_TOO_LARGE",
   "NO_FILE",
   "PREVIEW_UNAVAILABLE",
+  "INCIDENT_CONFLICT",
+  "INVALID_CATEGORY",
+  "EXPORT_TOO_LARGE",
+  "CATEGORY_NAME_TAKEN",
+  "CATEGORY_IN_USE",
+  "CATEGORY_PROTECTED",
 ]);
 
 export const errorKey = (code: string) => (KNOWN_ERRORS.has(code) ? code : "generic");

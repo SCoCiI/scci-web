@@ -35,7 +35,8 @@
     "events": "未來活動",
     "pendingCount": "{count} 個活動待審核",
     "flags": "功能開關",
-    "pushes": "郵件推送"
+    "pushes": "郵件推送",
+    "incidents": "襲擊事件"
   },
   "roles": {
     "volunteer": "志工",
@@ -130,7 +131,13 @@
     "UNSUPPORTED_IMAGE": "請選擇 JPG、PNG 或 WebP 格式的圖片。",
     "IMAGE_TOO_LARGE": "圖片不能超過 10 MB。",
     "NO_FILE": "請選擇一張圖片。",
-    "PREVIEW_UNAVAILABLE": "預覽連結暫不可用：伺服器缺少預覽金鑰。"
+    "PREVIEW_UNAVAILABLE": "預覽連結暫不可用：伺服器缺少預覽金鑰。",
+    "INCIDENT_CONFLICT": "這筆紀錄已被其他人修改，請重新整理頁面後再編輯。",
+    "INVALID_CATEGORY": "所選分類已停用或不存在，請重新選擇。",
+    "EXPORT_TOO_LARGE": "紀錄超過 1 萬筆，請縮小篩選範圍後再匯出。",
+    "CATEGORY_NAME_TAKEN": "同一分類中已有這個名稱。",
+    "CATEGORY_IN_USE": "已有紀錄使用這個選項，不能刪除，可以停用或合併。",
+    "CATEGORY_PROTECTED": "「其他」不能刪除、停用或合併。"
   },
   "status": {
     "pending": "待啟用",
@@ -228,9 +235,22 @@
       "push_updated": "修改推送",
       "push_deleted": "刪除推送",
       "push_test_sent": "寄送測試郵件",
-      "push_sent": "群發推送"
+      "push_sent": "群發推送",
+      "incident_created": "新增襲擊事件紀錄",
+      "incident_updated": "修改襲擊事件紀錄",
+      "incident_deleted": "刪除襲擊事件紀錄",
+      "incident_exported": "匯出襲擊事件",
+      "incident_category_created": "新增事件分類",
+      "incident_category_renamed": "修改分類名稱",
+      "incident_category_reordered": "調整分類順序",
+      "incident_category_deactivated": "停用分類",
+      "incident_category_activated": "啟用分類",
+      "incident_category_merged": "合併分類",
+      "incident_category_deleted": "刪除分類"
     },
-    "deletedEvent": "已刪除的活動"
+    "deletedEvent": "已刪除的活動",
+    "deletedIncident": "已刪除的紀錄",
+    "categoryTarget": "事件分類"
   },
   "settings": {
     "title": "使用者設定",
@@ -530,5 +550,90 @@
       "sending": "已開始寄送",
       "deleted": "草稿已刪除"
     }
+  },
+  "incidents": {
+    "title": "襲擊事件",
+    "new": "新增紀錄",
+    "export": "匯出",
+    "categories": "管理分類",
+    "empty": "沒有符合條件的紀錄。",
+    "notFound": "紀錄不存在或已被刪除。",
+    "back": "返回襲擊事件",
+    "filters": {
+      "toggle": "篩選",
+      "from": "發生日期從",
+      "to": "發生日期至",
+      "all": "全部",
+      "clear": "清除篩選"
+    },
+    "sections": {
+      "when": "時間與地點",
+      "what": "事件",
+      "who": "當事人（匿名）",
+      "source": "來源與經過"
+    },
+    "fields": {
+      "occurredOn": "發生日期",
+      "occurredOnHint": "只知道大概時間時，選最接近的日期，並在「事件經過」中說明。",
+      "timeOfDay": "時段",
+      "county": "郡",
+      "constituency": "國會選區",
+      "constituencyHint": "拿不準時，用選舉委員會的地圖依地址或 Eircode 查詢。查詢用的地址不要填進紀錄。",
+      "lookUp": "查詢選區",
+      "chooseCountyFirst": "請先選擇郡",
+      "area": "城鎮 / 區域",
+      "areaHint": "例如「Dublin 15」「Athlone」。不要填街道名或門牌。",
+      "placeType": "場所類型",
+      "types": "事件類型",
+      "typesHint": "可多選。沒有合適的類型？請聯絡管理員新增。",
+      "racistConduct": "種族歧視言行",
+      "racistConductHint": "加害者是否有明確的種族歧視言行，例如辱罵性稱呼。",
+      "injury": "受傷情況",
+      "reportedToGarda": "是否報警",
+      "victims": "受害者",
+      "victimN": "受害者 {n}",
+      "ageBand": "年齡層",
+      "gender": "性別",
+      "addVictim": "新增受害者",
+      "removeVictim": "刪除受害者 {n}",
+      "perpetratorCount": "加害者人數",
+      "perpetratorAge": "加害者年齡",
+      "source": "資訊來源",
+      "sourceLinks": "來源連結",
+      "sourceLinksHint": "只填新聞報導或公開貼文的網址，每行一個，最多 5 個。不要填私人聊天的連結。",
+      "narrative": "事件經過",
+      "narrativeWarning": "不要寫姓名、電話、住址、車牌、社群媒體帳號等能識別具體某個人的資訊，包括加害者。用「受害者」「一名男子」等稱呼代替。",
+      "choose": "請選擇"
+    },
+    "errors": {
+      "required": "必填",
+      "futureDate": "不能晚於今天",
+      "constituency": "這個選區不在所選的郡",
+      "link": "請填寫以 http:// 或 https:// 開頭的網址，最多 5 個",
+      "tooLong": "超出字數上限",
+      "invalid": "請檢查標出的欄位。"
+    },
+    "newTitle": "新增紀錄",
+    "editTitle": "編輯紀錄",
+    "detailTitle": "事件紀錄",
+    "save": "儲存",
+    "cancel": "取消",
+    "edit": "編輯",
+    "delete": "刪除",
+    "created": "已新增紀錄",
+    "saved": "已儲存",
+    "deleted": "已刪除",
+    "deleteConfirm": "刪除後無法復原。確定刪除這筆紀錄嗎？",
+    "conflict": "這筆紀錄已被其他人修改，請重新整理頁面後再編輯。",
+    "leaveConfirm": "有未儲存的修改，確定離開嗎？",
+    "inactive": "已停用",
+    "recordedBy": "由 {name} 錄入於 {time}",
+    "updatedBy": "最後由 {name} 修改於 {time}",
+    "exportTitle": "匯出 CSV",
+    "exportConfirm": "將匯出目前篩選條件下的 {count} 筆紀錄。檔案包含敏感資訊：只保存在需要的地方，用完刪除，不要透過群組聊天轉傳。",
+    "exportTooLarge": "紀錄超過 1 萬筆，請縮小篩選範圍後再匯出。",
+    "victimsCount": "{count} 名受害者",
+    "rowInjury": "受傷情況：{value}",
+    "victimLine": "受害者 {n}：{label}"
   }
 }

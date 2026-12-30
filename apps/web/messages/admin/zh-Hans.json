@@ -35,7 +35,8 @@
     "events": "未来活动",
     "pendingCount": "{count} 个活动待审核",
     "flags": "功能开关",
-    "pushes": "邮件推送"
+    "pushes": "邮件推送",
+    "incidents": "袭击事件"
   },
   "roles": {
     "volunteer": "志愿者",
@@ -130,7 +131,13 @@
     "UNSUPPORTED_IMAGE": "请选择 JPG、PNG 或 WebP 格式的图片。",
     "IMAGE_TOO_LARGE": "图片不能超过 10 MB。",
     "NO_FILE": "请选择一张图片。",
-    "PREVIEW_UNAVAILABLE": "预览链接暂不可用：服务器缺少预览密钥。"
+    "PREVIEW_UNAVAILABLE": "预览链接暂不可用：服务器缺少预览密钥。",
+    "INCIDENT_CONFLICT": "这条记录已被其他人修改，请刷新页面后重新编辑。",
+    "INVALID_CATEGORY": "所选分类已停用或不存在，请重新选择。",
+    "EXPORT_TOO_LARGE": "记录超过 1 万条，请缩小筛选范围后再导出。",
+    "CATEGORY_NAME_TAKEN": "同一分类中已有这个名称。",
+    "CATEGORY_IN_USE": "已有记录使用这个选项，不能删除，可以停用或合并。",
+    "CATEGORY_PROTECTED": "「其他」不能删除、停用或合并。"
   },
   "status": {
     "pending": "待激活",
@@ -228,9 +235,22 @@
       "push_updated": "修改推送",
       "push_deleted": "删除推送",
       "push_test_sent": "发送测试邮件",
-      "push_sent": "群发推送"
+      "push_sent": "群发推送",
+      "incident_created": "新建袭击事件记录",
+      "incident_updated": "修改袭击事件记录",
+      "incident_deleted": "删除袭击事件记录",
+      "incident_exported": "导出袭击事件",
+      "incident_category_created": "新增事件分类",
+      "incident_category_renamed": "修改分类名称",
+      "incident_category_reordered": "调整分类顺序",
+      "incident_category_deactivated": "停用分类",
+      "incident_category_activated": "启用分类",
+      "incident_category_merged": "合并分类",
+      "incident_category_deleted": "删除分类"
     },
-    "deletedEvent": "已删除的活动"
+    "deletedEvent": "已删除的活动",
+    "deletedIncident": "已删除的记录",
+    "categoryTarget": "事件分类"
   },
   "settings": {
     "title": "用户设置",
@@ -530,5 +550,90 @@
       "sending": "已开始发送",
       "deleted": "草稿已删除"
     }
+  },
+  "incidents": {
+    "title": "袭击事件",
+    "new": "新建记录",
+    "export": "导出",
+    "categories": "管理分类",
+    "empty": "没有符合条件的记录。",
+    "notFound": "记录不存在或已被删除。",
+    "back": "返回袭击事件",
+    "filters": {
+      "toggle": "筛选",
+      "from": "发生日期从",
+      "to": "发生日期至",
+      "all": "全部",
+      "clear": "清除筛选"
+    },
+    "sections": {
+      "when": "时间与地点",
+      "what": "事件",
+      "who": "当事人（匿名）",
+      "source": "来源与经过"
+    },
+    "fields": {
+      "occurredOn": "发生日期",
+      "occurredOnHint": "只知道大概时间时，选最接近的日期，并在「事件经过」中说明。",
+      "timeOfDay": "时段",
+      "county": "郡",
+      "constituency": "国会选区",
+      "constituencyHint": "拿不准时，用选举委员会的地图按地址或 Eircode 查询。查询用的地址不要填进记录。",
+      "lookUp": "查询选区",
+      "chooseCountyFirst": "请先选择郡",
+      "area": "城镇 / 区域",
+      "areaHint": "例如「Dublin 15」「Athlone」。不要填街道名或门牌。",
+      "placeType": "场所类型",
+      "types": "事件类型",
+      "typesHint": "可多选。没有合适的类型？请联系管理员添加。",
+      "racistConduct": "种族歧视言行",
+      "racistConductHint": "加害者是否有明确的种族歧视言行，例如辱骂性称呼。",
+      "injury": "受伤情况",
+      "reportedToGarda": "是否报警",
+      "victims": "受害者",
+      "victimN": "受害者 {n}",
+      "ageBand": "年龄段",
+      "gender": "性别",
+      "addVictim": "添加受害者",
+      "removeVictim": "删除受害者 {n}",
+      "perpetratorCount": "加害者人数",
+      "perpetratorAge": "加害者年龄",
+      "source": "信息来源",
+      "sourceLinks": "来源链接",
+      "sourceLinksHint": "只填新闻报道或公开帖子的网址，每行一个，最多 5 个。不要填私人聊天的链接。",
+      "narrative": "事件经过",
+      "narrativeWarning": "不要写姓名、电话、住址、车牌、社交媒体账号等能识别具体某个人的信息，包括加害者。用「受害者」「一名男子」等称呼代替。",
+      "choose": "请选择"
+    },
+    "errors": {
+      "required": "必填",
+      "futureDate": "不能晚于今天",
+      "constituency": "这个选区不在所选的郡",
+      "link": "请填写以 http:// 或 https:// 开头的网址，最多 5 个",
+      "tooLong": "超出字数上限",
+      "invalid": "请检查标出的字段。"
+    },
+    "newTitle": "新建记录",
+    "editTitle": "编辑记录",
+    "detailTitle": "事件记录",
+    "save": "保存",
+    "cancel": "取消",
+    "edit": "编辑",
+    "delete": "删除",
+    "created": "已新建记录",
+    "saved": "已保存",
+    "deleted": "已删除",
+    "deleteConfirm": "删除后无法恢复。确定删除这条记录吗？",
+    "conflict": "这条记录已被其他人修改，请刷新页面后重新编辑。",
+    "leaveConfirm": "有未保存的修改，确定离开吗？",
+    "inactive": "已停用",
+    "recordedBy": "由 {name} 录入于 {time}",
+    "updatedBy": "最后由 {name} 修改于 {time}",
+    "exportTitle": "导出 CSV",
+    "exportConfirm": "将导出当前筛选条件下的 {count} 条记录。文件包含敏感信息：只保存在需要的地方，用完删除，不要通过群聊转发。",
+    "exportTooLarge": "记录超过 1 万条，请缩小筛选范围后再导出。",
+    "victimsCount": "{count} 名受害者",
+    "rowInjury": "受伤情况：{value}",
+    "victimLine": "受害者 {n}：{label}"
   }
 }

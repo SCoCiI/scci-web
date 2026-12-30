@@ -35,7 +35,8 @@
     "events": "Upcoming events",
     "pendingCount": "{count} events waiting for review",
     "flags": "Feature flags",
-    "pushes": "Email updates"
+    "pushes": "Email updates",
+    "incidents": "Incidents"
   },
   "roles": {
     "volunteer": "Volunteer",
@@ -130,7 +131,13 @@
     "UNSUPPORTED_IMAGE": "Please choose a JPG, PNG or WebP image.",
     "IMAGE_TOO_LARGE": "Images can be at most 10 MB.",
     "NO_FILE": "Please choose an image.",
-    "PREVIEW_UNAVAILABLE": "Preview links are unavailable: the server has no preview secret."
+    "PREVIEW_UNAVAILABLE": "Preview links are unavailable: the server has no preview secret.",
+    "INCIDENT_CONFLICT": "Someone else changed this record. Reload the page and edit again.",
+    "INVALID_CATEGORY": "A chosen category is inactive or gone. Please choose again.",
+    "EXPORT_TOO_LARGE": "More than 10,000 records. Narrow the filters and export again.",
+    "CATEGORY_NAME_TAKEN": "This category already has an option with that name.",
+    "CATEGORY_IN_USE": "Records use this option, so it cannot be deleted. Deactivate or merge it instead.",
+    "CATEGORY_PROTECTED": "\"Other\" cannot be deleted, deactivated or merged."
   },
   "status": {
     "pending": "Pending",
@@ -228,9 +235,22 @@
       "push_updated": "Edited email",
       "push_deleted": "Deleted email",
       "push_test_sent": "Sent test email",
-      "push_sent": "Sent email to subscribers"
+      "push_sent": "Sent email to subscribers",
+      "incident_created": "Created incident record",
+      "incident_updated": "Edited incident record",
+      "incident_deleted": "Deleted incident record",
+      "incident_exported": "Exported incidents",
+      "incident_category_created": "Added category",
+      "incident_category_renamed": "Renamed category",
+      "incident_category_reordered": "Reordered categories",
+      "incident_category_deactivated": "Deactivated category",
+      "incident_category_activated": "Activated category",
+      "incident_category_merged": "Merged category",
+      "incident_category_deleted": "Deleted category"
     },
-    "deletedEvent": "deleted event"
+    "deletedEvent": "deleted event",
+    "deletedIncident": "deleted record",
+    "categoryTarget": "Incident category"
   },
   "settings": {
     "title": "Settings",
@@ -530,5 +550,90 @@
       "sending": "Sending started",
       "deleted": "Draft deleted"
     }
+  },
+  "incidents": {
+    "title": "Incidents",
+    "new": "New record",
+    "export": "Export",
+    "categories": "Manage categories",
+    "empty": "No records match.",
+    "notFound": "This record does not exist or was deleted.",
+    "back": "Back to incidents",
+    "filters": {
+      "toggle": "Filters",
+      "from": "From",
+      "to": "To",
+      "all": "All",
+      "clear": "Clear filters"
+    },
+    "sections": {
+      "when": "Time and place",
+      "what": "Incident",
+      "who": "People involved (anonymous)",
+      "source": "Source and account"
+    },
+    "fields": {
+      "occurredOn": "Date",
+      "occurredOnHint": "If you only know roughly when, pick the closest date and say so in the account.",
+      "timeOfDay": "Time of day",
+      "county": "County",
+      "constituency": "Dáil constituency",
+      "constituencyHint": "If unsure, look it up by address or Eircode on the Electoral Commission's map. Do not put the address in the record.",
+      "lookUp": "Look up constituency",
+      "chooseCountyFirst": "Choose a county first",
+      "area": "Town / area",
+      "areaHint": "For example \"Dublin 15\" or \"Athlone\". No street names or house numbers.",
+      "placeType": "Place",
+      "types": "Incident type",
+      "typesHint": "Choose all that apply. Missing a type? Ask an admin to add it.",
+      "racistConduct": "Racist conduct",
+      "racistConductHint": "Did the perpetrator clearly act or speak in a racist way, e.g. slurs?",
+      "injury": "Injury",
+      "reportedToGarda": "Reported to Garda",
+      "victims": "Victims",
+      "victimN": "Victim {n}",
+      "ageBand": "Age",
+      "gender": "Gender",
+      "addVictim": "Add victim",
+      "removeVictim": "Remove victim {n}",
+      "perpetratorCount": "Number of perpetrators",
+      "perpetratorAge": "Perpetrator age",
+      "source": "Source",
+      "sourceLinks": "Source links",
+      "sourceLinksHint": "Only links to news reports or public posts, one per line, up to 5. No links to private chats.",
+      "narrative": "Account",
+      "narrativeWarning": "Do not write names, phone numbers, addresses, number plates, social media accounts or anything else that identifies a person, including perpetrators. Write \"the victim\", \"a man\" and so on instead.",
+      "choose": "Choose"
+    },
+    "errors": {
+      "required": "Required",
+      "futureDate": "Cannot be after today",
+      "constituency": "This constituency is not in the chosen county",
+      "link": "Use links starting with http:// or https://, up to 5",
+      "tooLong": "Too long",
+      "invalid": "Please check the marked fields."
+    },
+    "newTitle": "New record",
+    "editTitle": "Edit record",
+    "detailTitle": "Incident record",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "created": "Record created",
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "deleteConfirm": "This cannot be undone. Delete this record?",
+    "conflict": "Someone else changed this record. Reload the page and edit again.",
+    "leaveConfirm": "You have unsaved changes. Leave anyway?",
+    "inactive": "inactive",
+    "recordedBy": "Recorded by {name} on {time}",
+    "updatedBy": "Last changed by {name} on {time}",
+    "exportTitle": "Export CSV",
+    "exportConfirm": "This exports the {count} records matching the current filters. The file contains sensitive information: keep it only where needed, delete it afterwards, and do not forward it in group chats.",
+    "exportTooLarge": "More than 10,000 records. Narrow the filters and export again.",
+    "victimsCount": "{count, plural, one {# victim} other {# victims}}",
+    "rowInjury": "Injury: {value}",
+    "victimLine": "Victim {n}: {label}"
   }
 }
