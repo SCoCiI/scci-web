@@ -224,7 +224,7 @@
       "count": "Incidents"
     },
     "public": {
-      "intro": "The figures below come from the Central Statistics Office (CSO) and are updated every month.",
+      "intro": "The figures below come from the Central Statistics Office (CSO).",
       "caveatEthnicity": "CSO crime statistics do not record the ethnicity of victims, so they cannot show how many crimes target Chinese or Asian people. Figures on ethnicity come from the CSO's survey on discrimination.",
       "caveatReported": "Crime statistics only include crimes reported to and recorded by the Gardaí. Many crimes are never reported, so the real numbers are higher. Figures may also be revised as investigations progress.",
       "unavailable": "These figures are not available at the moment.",

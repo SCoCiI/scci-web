@@ -224,7 +224,7 @@
       "count": "Số vụ"
     },
     "public": {
-      "intro": "Số liệu dưới đây lấy từ Cục Thống kê Trung ương Ireland (CSO) và được cập nhật hằng tháng.",
+      "intro": "Số liệu dưới đây lấy từ Cục Thống kê Trung ương Ireland (CSO).",
       "caveatEthnicity": "Thống kê tội phạm của CSO không ghi nhận sắc tộc của nạn nhân, nên không thể cho biết có bao nhiêu vụ nhắm vào người Hoa hay người châu Á. Số liệu về sắc tộc lấy từ khảo sát về phân biệt đối xử của CSO.",
       "caveatReported": "Thống kê tội phạm chỉ gồm những vụ đã được trình báo và cảnh sát ghi nhận. Nhiều vụ không được trình báo nên con số thực tế cao hơn. Số liệu cũng có thể được điều chỉnh khi điều tra tiến triển.",
       "unavailable": "Hiện chưa lấy được số liệu này.",
