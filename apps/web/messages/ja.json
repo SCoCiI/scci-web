@@ -230,7 +230,7 @@
       "unavailable": "現在、このデータを取得できません。",
       "source": "出典：CSO 表",
       "updated": "{date} 更新",
-      "licence": "データは<cso>アイルランド中央統計局（CSO）</cso>によるもので、<licence>CC BY 4.0</licence> ライセンスで公開されています。本サイトは毎月最新データを取得しています。前回：{date}。",
+      "licence": "データは<cso>アイルランド中央統計局（CSO）</cso>によるもので、<licence>CC BY 4.0</licence> ライセンスで公開されています。",
       "showTable": "データ表を見る",
       "series": {
         "asian": "アジア系",

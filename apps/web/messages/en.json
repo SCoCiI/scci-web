@@ -230,7 +230,7 @@
       "unavailable": "These figures are not available at the moment.",
       "source": "Source: CSO tables",
       "updated": "updated {date}",
-      "licence": "Data from the <cso>Central Statistics Office (CSO)</cso>, published under the <licence>CC BY 4.0</licence> licence. This site fetches the latest figures every month; last fetched {date}.",
+      "licence": "Data from the <cso>Central Statistics Office (CSO)</cso>, published under the <licence>CC BY 4.0</licence> licence.",
       "showTable": "Show data table",
       "series": {
         "asian": "Asian",

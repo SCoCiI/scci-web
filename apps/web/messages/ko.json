@@ -230,7 +230,7 @@
       "unavailable": "지금은 이 수치를 가져올 수 없습니다.",
       "source": "출처: CSO 표",
       "updated": "{date} 갱신",
-      "licence": "<cso>아일랜드 중앙통계청(CSO)</cso>의 데이터로, <licence>CC BY 4.0</licence> 라이선스로 공개되어 있습니다. 이 사이트는 매달 최신 데이터를 가져옵니다. 마지막: {date}.",
+      "licence": "<cso>아일랜드 중앙통계청(CSO)</cso>의 데이터로, <licence>CC BY 4.0</licence> 라이선스로 공개되어 있습니다.",
       "showTable": "데이터 표 보기",
       "series": {
         "asian": "아시아계",

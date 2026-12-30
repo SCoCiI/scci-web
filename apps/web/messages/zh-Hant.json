@@ -230,7 +230,7 @@
       "unavailable": "暫時無法取得數據。",
       "source": "來源：CSO 表",
       "updated": "{date} 更新",
-      "licence": "數據來自<cso>愛爾蘭中央統計局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 授權發布。本網站每月取得一次最新數據，最近一次：{date}。",
+      "licence": "數據來自<cso>愛爾蘭中央統計局（CSO）</cso>，以 <licence>CC BY 4.0</licence> 授權發布。",
       "showTable": "查看數據表",
       "series": {
         "asian": "亞裔",

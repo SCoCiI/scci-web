@@ -230,7 +230,7 @@
       "unavailable": "Angka ini tidak tersedia buat masa ini.",
       "source": "Sumber: jadual CSO",
       "updated": "dikemas kini {date}",
-      "licence": "Data daripada <cso>Pejabat Statistik Pusat Ireland (CSO)</cso>, diterbitkan di bawah lesen <licence>CC BY 4.0</licence>. Laman ini mengambil angka terkini setiap bulan; kali terakhir: {date}.",
+      "licence": "Data daripada <cso>Pejabat Statistik Pusat Ireland (CSO)</cso>, diterbitkan di bawah lesen <licence>CC BY 4.0</licence>.",
       "showTable": "Lihat jadual data",
       "series": {
         "asian": "Orang Asia",
