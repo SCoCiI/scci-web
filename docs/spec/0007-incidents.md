@@ -79,7 +79,7 @@
 | `placeTypeId` | `CHAR(36)` | → `incident_category`（`place_type`），`ON DELETE RESTRICT` |
 | `sourceId` | `CHAR(36)` | → `incident_category`（`source`），`ON DELETE RESTRICT` |
 | `racistConduct` | 枚举 `yes` / `no` / `unknown` | 种族歧视言行 |
-| `injury` | 枚举 `none` / `minor` / `medical` / `unknown` | 受伤情况 |
+| `injury` | 枚举 `none` / `superficial` / `self_treated` / `medical` / `hospitalised` / `unknown` | 受伤情况（PRD-0009 §4.2） |
 | `reportedToGarda` | 枚举 `yes` / `no` / `unknown` | 是否报警 |
 | `perpetratorCount` | 枚举 `one` / `two_three` / `four_plus` / `unknown` | |
 | `perpetratorAge` | 枚举 `adult` / `minor` / `both` / `unknown` | |

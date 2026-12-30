@@ -9,7 +9,15 @@ export type CategoryKind = (typeof CATEGORY_KINDS)[number];
 
 export const TIMES_OF_DAY = ["morning", "afternoon", "evening", "night", "unknown"] as const;
 export const YES_NO_UNKNOWN = ["yes", "no", "unknown"] as const;
-export const INJURIES = ["none", "minor", "medical", "unknown"] as const;
+/** From least to most serious (PRD-0009 §4.2). */
+export const INJURIES = [
+  "none",
+  "superficial",
+  "self_treated",
+  "medical",
+  "hospitalised",
+  "unknown",
+] as const;
 export const PERPETRATOR_COUNTS = ["one", "two_three", "four_plus", "unknown"] as const;
 export const PERPETRATOR_AGES = ["adult", "minor", "both", "unknown"] as const;
 export const AGE_BANDS = ["0_12", "13_17", "18_25", "26_35", "36_50", "51_67", "68_plus", "unknown"] as const;

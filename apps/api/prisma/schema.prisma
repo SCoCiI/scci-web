@@ -438,8 +438,10 @@ enum YesNoUnknown {
 
 enum Injury {
   none
-  minor
+  superficial
+  self_treated
   medical
+  hospitalised
   unknown
 }
 

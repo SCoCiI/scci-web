@@ -24,7 +24,9 @@
     "totalItems": "共 {total} 条",
     "actions": "操作",
     "all": "全部",
-    "never": "从未"
+    "never": "从未",
+    "search": "搜索",
+    "noResults": "没有匹配的选项"
   },
   "nav": {
     "menu": "菜单",

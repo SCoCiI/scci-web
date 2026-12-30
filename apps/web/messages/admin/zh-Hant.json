@@ -24,7 +24,9 @@
     "totalItems": "共 {total} 筆",
     "actions": "操作",
     "all": "全部",
-    "never": "從未"
+    "never": "從未",
+    "search": "搜尋",
+    "noResults": "沒有符合的選項"
   },
   "nav": {
     "menu": "選單",

@@ -24,7 +24,9 @@
     "totalItems": "{total, plural, one {# item} other {# items}}",
     "actions": "Actions",
     "all": "All",
-    "never": "Never"
+    "never": "Never",
+    "search": "Search",
+    "noResults": "No matches"
   },
   "nav": {
     "menu": "Menu",

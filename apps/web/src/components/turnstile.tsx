@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { turnstileLanguage } from "@/lib/turnstile-language";
 
 /**
  * Cloudflare Turnstile widget (ADR-0005 §4). Used on the back-office sign-in pages and the subscription form. Without a site
@@ -72,7 +73,7 @@ export function Turnstile({
         if (cancelled || !container.current || !window.turnstile) return;
         widgetId.current = window.turnstile.render(container.current, {
           sitekey: SITE_KEY,
-          language,
+          language: turnstileLanguage(language),
           appearance: "interaction-only",
           callback: (token: string) => onTokenRef.current(token),
           "expired-callback": () => onTokenRef.current(undefined),
