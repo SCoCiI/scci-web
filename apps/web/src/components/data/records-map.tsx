@@ -7,10 +7,11 @@ import { Home, Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { colorOf, type ColorClass } from "@/lib/data/color-scale";
 import type { AreaRow } from "@/lib/data/records";
+import { addBasemap, BASEMAP_URL, SEA } from "./basemap";
 
 /**
  * Interactive map of the "Our records" tab (SPEC-0008 §8.5): area outlines coloured by count.
- * Loaded only on the data page, in the browser. The basemap is added in step 3 (SPEC-0008 §7).
+ * Loaded only on the data page, in the browser, over the self-hosted basemap (SPEC-0008 §7).
  */
 
 /** Square-ish frame around the whole island; the map cannot be dragged outside it (PRD-0010 §3.4). */
@@ -57,7 +58,8 @@ const baseStyle = (fill: string): L.PathOptions => ({
   color: "#ffffff",
   weight: 1,
   fillColor: fill,
-  fillOpacity: 0.85,
+  // Lighter over the basemap, so roads and coast still show through.
+  fillOpacity: BASEMAP_URL ? 0.7 : 0.85,
 });
 const activeStyle: L.PathOptions = { color: "#0f403b", weight: 2.5 };
 
@@ -67,7 +69,9 @@ export default function RecordsMap({
   classes,
   labels,
   tableId,
+  locale,
 }: {
+  locale: string;
   by: RecordsBy;
   rows: AreaRow[];
   classes: ColorClass[];
@@ -126,6 +130,8 @@ export default function RecordsMap({
     m.fitBounds(IRELAND);
     fit();
     m.on("resize", fit);
+    let alive = true;
+    void addBasemap(m, MAX_BOUNDS, MAX_ZOOM, locale, () => alive);
 
     const container = el.current;
     const onWheel = (e: WheelEvent) => {
@@ -144,6 +150,7 @@ export default function RecordsMap({
     if (touch) container.addEventListener("touchmove", onTouchMove, { passive: true });
     map.current = m;
     return () => {
+      alive = false;
       container.removeEventListener("wheel", onWheel);
       container.removeEventListener("touchmove", onTouchMove);
       window.clearTimeout(hintTimer.current);
@@ -223,7 +230,7 @@ export default function RecordsMap({
         aria-label={labels.region}
         aria-describedby={`${tableId}-hint`}
         // Leaflet's own stylesheet sets a grey background, too close to "no data"; sea blue instead.
-        style={{ background: "#e6eff3" }}
+        style={{ background: SEA }}
         className="h-[70svh] max-h-[640px] min-h-80 w-full overflow-hidden rounded-2xl sm:h-[560px]"
       />
       <div className="absolute end-3 top-3 z-[1000] flex flex-col gap-2">

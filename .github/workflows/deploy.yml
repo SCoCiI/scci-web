@@ -21,6 +21,8 @@ env:
   SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
   # Public value (rendered in the browser), so it lives in the workflow rather than in secrets.
   TURNSTILE_SITE_KEY: 0x4AAAAAAHB3Ee1xeROANFqQ
+  # Self-hosted basemap of the data page in the scci-media R2 bucket (SPEC-0008 §7, §11).
+  BASEMAP_URL: https://media.scci.ie/basemap/ireland-z13-20261229.pmtiles
 
 jobs:
   build:
@@ -45,7 +47,8 @@ jobs:
           src="org.opencontainers.image.source=https://github.com/${{ github.repository }}"
           docker build -f deploy/web.Dockerfile --label "$src" --build-arg SCCI_SITE_ENV=staging \
             --build-arg SCCI_BUILD_ID="$SHA" \
-            --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="$TURNSTILE_SITE_KEY" -t "ghcr.io/scocii/scci-web:$SHA" .
+            --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="$TURNSTILE_SITE_KEY" \
+            --build-arg NEXT_PUBLIC_BASEMAP_URL="$BASEMAP_URL" -t "ghcr.io/scocii/scci-web:$SHA" .
           docker build -f deploy/api.Dockerfile --label "$src" -t "ghcr.io/scocii/scci-api:$SHA" .
           docker build -f deploy/nginx.Dockerfile --label "$src" -t "ghcr.io/scocii/scci-nginx:$SHA" deploy
           docker push "ghcr.io/scocii/scci-web:$SHA"

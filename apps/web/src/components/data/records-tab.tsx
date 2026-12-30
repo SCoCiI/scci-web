@@ -25,7 +25,7 @@ import type { MapLabels } from "./records-map";
 
 const RecordsMap = dynamic(() => import("./records-map"), {
   ssr: false,
-  loading: () => <div className="h-[70svh] max-h-[640px] min-h-80 rounded-2xl bg-[#e6eff3] sm:h-[560px]" />,
+  loading: () => <div className="h-[70svh] max-h-[640px] min-h-80 rounded-2xl bg-[#d5e7ee] sm:h-[560px]" />,
 });
 
 export function RecordsTab() {
@@ -179,7 +179,14 @@ export function RecordsTab() {
       </div>
 
       <div className="mt-4">
-        <RecordsMap by={view.by} rows={rows} classes={classes} labels={labels} tableId={tableId} />
+        <RecordsMap
+          locale={locale}
+          by={view.by}
+          rows={rows}
+          classes={classes}
+          labels={labels}
+          tableId={tableId}
+        />
         <Legend classes={classes} noData={t("noData")} title={t("legend")} />
       </div>
 
