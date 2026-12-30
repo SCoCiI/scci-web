@@ -26,6 +26,7 @@ import { healthRoutes } from "./routes/health.js";
 import { devMediaRoutes } from "./routes/dev-media.js";
 import { publicEventsRoutes } from "./routes/public/events.js";
 import { publicFlagsRoutes } from "./routes/public/flags.js";
+import { recordsStatsRoutes } from "./routes/public/records-stats.js";
 import { subscriptionRoutes } from "./routes/public/subscription.js";
 import { deriveKeys } from "./subscribers/crypto.js";
 
@@ -111,6 +112,7 @@ export async function buildApp(deps: AppDeps): Promise<{ app: FastifyInstance; a
     publicOrigin: config.PUBLIC_ORIGIN.replace(/\/+$/, ""),
   });
   await app.register(publicFlagsRoutes, { db });
+  await app.register(recordsStatsRoutes, { db, previewSecret: config.PREVIEW_SECRET });
   if (config.SUBSCRIBER_SECRET) {
     const keys = deriveKeys(config.SUBSCRIBER_SECRET);
     await app.register(pushesRoutes, {

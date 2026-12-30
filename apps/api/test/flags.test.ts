@@ -1,4 +1,4 @@
-import { PREVIEW_COOKIE, signPreviewToken, verifyPreviewToken } from "@scci/shared";
+import { FEATURE_FLAGS, PREVIEW_COOKIE, signPreviewToken, verifyPreviewToken } from "@scci/shared";
 import Fastify from "fastify";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
@@ -48,7 +48,7 @@ describe("feature flags", () => {
       403,
     );
     const list = (await admin.call("GET", "/api/admin/flags")).json();
-    expect(list.items.map((f: { key: string }) => f.key)).toEqual(["subscription"]);
+    expect(list.items.map((f: { key: string }) => f.key)).toEqual([...FEATURE_FLAGS]);
   });
 
   it("unknown keys and states are refused", async () => {
