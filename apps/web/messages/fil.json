@@ -171,5 +171,77 @@
     "done": "Na-unsubscribe ka na at hindi ka na makakatanggap ng email mula sa amin.",
     "resubscribe": "Mag-subscribe muli",
     "invalid": "Hindi valid ang unsubscribe link na ito."
+  },
+  "data": {
+    "title": "Datos",
+    "description": "Mga insidente ng diskriminasyon, panliligalig, pagkamuhi at karahasan laban sa mga Tsino sa Ireland na itinala ng mga boluntaryo ng SCCI, ayon sa county at constituency.",
+    "intro": "Binibilang ng mga numerong ito ang mga insidente ng diskriminasyon, panliligalig, pagkamuhi at karahasan laban sa mga Tsino sa Ireland na nalaman at itinala ng mga boluntaryo ng SCCI. Maraming insidente ang hindi naiuulat, kaya hindi ipinapakita ng mga numero ang lahat ng insidente. Hindi pa independiyenteng napatunayan ang mga tala.",
+    "helpLink": "Naranasan mo ba ang ganitong insidente? Makipag-ugnayan sa amin",
+    "tabs": {
+      "records": "Ang aming mga tala"
+    },
+    "year": "Taon",
+    "allYears": "Lahat ng taon",
+    "yearLabel": "{year}",
+    "byLabel": "Mga lugar",
+    "by": {
+      "county": "Ayon sa county",
+      "constituency": "Ayon sa constituency"
+    },
+    "total": "{total, plural, one {# insidente} other {# insidente}} ang naitala noong {year}",
+    "totalAll": "{total, plural, one {# insidente} other {# insidente}} ang naitala sa kabuuan",
+    "count": "{count, plural, one {# insidente} other {# insidente}}",
+    "noData": "Walang datos",
+    "loading": "Naglo-load…",
+    "error": "Hindi ma-load ang mga numero. Pakisubukang muli mamaya.",
+    "retry": "Subukang muli",
+    "legend": "Mga insidente",
+    "map": {
+      "region": "Mapa ng mga insidente",
+      "seeTable": "Nasa talahanayan sa ibaba rin ang mga numero sa mapa.",
+      "zoomIn": "Palakihin",
+      "zoomOut": "Paliitin",
+      "dublin": "Dublin",
+      "ireland": "Buong bansa",
+      "wheelHint": "Pindutin nang matagal ang Ctrl at mag-scroll para i-zoom ang mapa",
+      "wheelHintMac": "Pindutin nang matagal ang ⌘ at mag-scroll para i-zoom ang mapa",
+      "touchHint": "Gumamit ng dalawang daliri para igalaw ang mapa",
+      "boundaries": "Mga hangganan"
+    },
+    "table": {
+      "captionCounty": "Mga insidente ayon sa county, {period}",
+      "captionConstituency": "Mga insidente ayon sa constituency, {period}",
+      "county": "County",
+      "constituency": "Constituency",
+      "count": "Mga insidente"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

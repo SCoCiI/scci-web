@@ -171,5 +171,77 @@
     "done": "Langganan Anda telah dihentikan dan Anda tidak akan menerima email dari kami lagi.",
     "resubscribe": "Berlangganan lagi",
     "invalid": "Tautan berhenti berlangganan ini tidak valid."
+  },
+  "data": {
+    "title": "Data",
+    "description": "Insiden diskriminasi, pelecehan, kebencian, dan kekerasan terhadap orang Tionghoa di Irlandia yang dicatat oleh relawan SCCI, menurut county dan daerah pemilihan.",
+    "intro": "Angka-angka ini menghitung insiden diskriminasi, pelecehan, kebencian, dan kekerasan terhadap orang Tionghoa di Irlandia yang diketahui dan dicatat oleh relawan SCCI. Banyak insiden tidak pernah dilaporkan, sehingga angka ini tidak menunjukkan semua insiden. Catatan tidak diverifikasi secara independen.",
+    "helpLink": "Mengalami insiden seperti ini? Hubungi kami",
+    "tabs": {
+      "records": "Catatan kami"
+    },
+    "year": "Tahun",
+    "allYears": "Semua tahun",
+    "yearLabel": "{year}",
+    "byLabel": "Wilayah",
+    "by": {
+      "county": "Per county",
+      "constituency": "Per daerah pemilihan"
+    },
+    "total": "{total, plural, other {# insiden}} tercatat pada {year}",
+    "totalAll": "Total {total, plural, other {# insiden}} tercatat",
+    "count": "{count, plural, other {# insiden}}",
+    "noData": "Tidak ada data",
+    "loading": "Memuat…",
+    "error": "Angka tidak dapat dimuat. Silakan coba lagi nanti.",
+    "retry": "Coba lagi",
+    "legend": "Insiden",
+    "map": {
+      "region": "Peta insiden",
+      "seeTable": "Angka di peta juga tercantum dalam tabel di bawah.",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "dublin": "Dublin",
+      "ireland": "Seluruh negeri",
+      "wheelHint": "Tahan Ctrl dan gulir untuk memperbesar peta",
+      "wheelHintMac": "Tahan ⌘ dan gulir untuk memperbesar peta",
+      "touchHint": "Gunakan dua jari untuk menggeser peta",
+      "boundaries": "Batas wilayah"
+    },
+    "table": {
+      "captionCounty": "Insiden per county, {period}",
+      "captionConstituency": "Insiden per daerah pemilihan, {period}",
+      "county": "County",
+      "constituency": "Daerah pemilihan",
+      "count": "Insiden"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

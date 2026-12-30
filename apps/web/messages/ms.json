@@ -171,5 +171,77 @@
     "done": "Langganan anda telah dihentikan dan anda tidak akan menerima e-mel daripada kami lagi.",
     "resubscribe": "Langgan semula",
     "invalid": "Pautan berhenti melanggan ini tidak sah."
+  },
+  "data": {
+    "title": "Data",
+    "description": "Insiden diskriminasi, gangguan, kebencian dan keganasan terhadap orang Cina di Ireland yang direkodkan oleh sukarelawan SCCI, mengikut daerah (county) dan kawasan pilihan raya.",
+    "intro": "Angka-angka ini mengira insiden diskriminasi, gangguan, kebencian dan keganasan terhadap orang Cina di Ireland yang diketahui dan direkodkan oleh sukarelawan SCCI. Banyak insiden tidak pernah dilaporkan, jadi angka ini tidak menunjukkan semua insiden. Rekod tidak disahkan secara bebas.",
+    "helpLink": "Mengalami insiden seperti ini? Hubungi kami",
+    "tabs": {
+      "records": "Rekod kami"
+    },
+    "year": "Tahun",
+    "allYears": "Semua tahun",
+    "yearLabel": "{year}",
+    "byLabel": "Kawasan",
+    "by": {
+      "county": "Mengikut daerah",
+      "constituency": "Mengikut kawasan pilihan raya"
+    },
+    "total": "{total, plural, other {# insiden}} direkodkan pada {year}",
+    "totalAll": "Sejumlah {total, plural, other {# insiden}} direkodkan",
+    "count": "{count, plural, other {# insiden}}",
+    "noData": "Tiada data",
+    "loading": "Memuatkan…",
+    "error": "Angka tidak dapat dimuatkan. Sila cuba lagi kemudian.",
+    "retry": "Cuba lagi",
+    "legend": "Insiden",
+    "map": {
+      "region": "Peta insiden",
+      "seeTable": "Angka pada peta juga terdapat dalam jadual di bawah.",
+      "zoomIn": "Zum masuk",
+      "zoomOut": "Zum keluar",
+      "dublin": "Dublin",
+      "ireland": "Seluruh negara",
+      "wheelHint": "Tahan Ctrl dan tatal untuk mengezum peta",
+      "wheelHintMac": "Tahan ⌘ dan tatal untuk mengezum peta",
+      "touchHint": "Gunakan dua jari untuk menggerakkan peta",
+      "boundaries": "Sempadan"
+    },
+    "table": {
+      "captionCounty": "Insiden mengikut daerah, {period}",
+      "captionConstituency": "Insiden mengikut kawasan pilihan raya, {period}",
+      "county": "Daerah",
+      "constituency": "Kawasan pilihan raya",
+      "count": "Insiden"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

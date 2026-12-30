@@ -171,5 +171,77 @@
     "done": "You have been unsubscribed and will not receive any more emails from us.",
     "resubscribe": "Subscribe again",
     "invalid": "This unsubscribe link is not valid."
+  },
+  "data": {
+    "title": "Data",
+    "description": "Incidents of discrimination, harassment, hate and violence against Chinese people in Ireland recorded by SCCI volunteers, by county and constituency.",
+    "intro": "These figures count incidents of discrimination, harassment, hate and violence against Chinese people in Ireland that SCCI volunteers have learned of and recorded. Many incidents are never reported, so the figures do not show every incident. Records are not independently verified.",
+    "helpLink": "Experienced an incident like this? Contact us",
+    "tabs": {
+      "records": "Our records"
+    },
+    "year": "Year",
+    "allYears": "All years",
+    "yearLabel": "{year}",
+    "byLabel": "Areas",
+    "by": {
+      "county": "By county",
+      "constituency": "By constituency"
+    },
+    "total": "{total, plural, one {# incident} other {# incidents}} recorded in {year}",
+    "totalAll": "{total, plural, one {# incident} other {# incidents}} recorded in total",
+    "count": "{count, plural, one {# incident} other {# incidents}}",
+    "noData": "No data",
+    "loading": "Loading…",
+    "error": "The figures could not be loaded. Please try again later.",
+    "retry": "Try again",
+    "legend": "Incidents",
+    "map": {
+      "region": "Map of incidents",
+      "seeTable": "The figures on the map are also in the table below.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "dublin": "Dublin",
+      "ireland": "Whole country",
+      "wheelHint": "Hold Ctrl and scroll to zoom the map",
+      "wheelHintMac": "Hold ⌘ and scroll to zoom the map",
+      "touchHint": "Use two fingers to move the map",
+      "boundaries": "Boundaries"
+    },
+    "table": {
+      "captionCounty": "Incidents by county, {period}",
+      "captionConstituency": "Incidents by constituency, {period}",
+      "county": "County",
+      "constituency": "Constituency",
+      "count": "Incidents"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

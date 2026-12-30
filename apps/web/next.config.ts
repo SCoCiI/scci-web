@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
   // have the build argument.
   // SCCI_BUILD_ID (the commit) tells a preview cookie from an earlier deploy (SPEC-0005 §6.3).
   env: { SCCI_SITE_ENV: process.env.SCCI_SITE_ENV ?? "", SCCI_BUILD_ID: process.env.SCCI_BUILD_ID ?? "dev" },
+  // Area outlines of the data page (SPEC-0008 §6): change only when the generator runs again.
+  async headers() {
+    return [{ source: "/geo/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] }];
+  },
 };
 
 export default withNextIntl(withMDX(nextConfig));

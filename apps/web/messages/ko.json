@@ -171,5 +171,77 @@
     "done": "구독이 취소되었습니다. 더 이상 이메일을 보내지 않습니다.",
     "resubscribe": "다시 구독하기",
     "invalid": "이 구독 취소 링크는 유효하지 않습니다."
+  },
+  "data": {
+    "title": "데이터",
+    "description": "SCCI 자원봉사자가 기록한, 아일랜드에서 일어난 중국계 사람들에 대한 차별·괴롭힘·혐오·폭력 사건을 카운티와 선거구별로 집계했습니다.",
+    "intro": "SCCI 자원봉사자가 파악하여 기록한, 아일랜드에서 일어난 중국계 사람들에 대한 차별·괴롭힘·혐오·폭력 사건의 통계입니다. 신고되지 않는 사건이 많으므로 이 숫자가 모든 사건을 나타내지는 않습니다. 기록은 독립적인 검증을 거치지 않았습니다.",
+    "helpLink": "이런 일을 겪으셨나요? 문의하기",
+    "tabs": {
+      "records": "우리의 기록"
+    },
+    "year": "연도",
+    "allYears": "전체 연도",
+    "yearLabel": "{year}년",
+    "byLabel": "지역",
+    "by": {
+      "county": "카운티별",
+      "constituency": "선거구별"
+    },
+    "total": "{year}년 기록 {total}건",
+    "totalAll": "전체 기록 {total}건",
+    "count": "{count}건",
+    "noData": "데이터 없음",
+    "loading": "불러오는 중…",
+    "error": "데이터를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "legend": "사건 수",
+    "map": {
+      "region": "사건 지도",
+      "seeTable": "지도의 숫자는 아래 표에도 나와 있습니다.",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "dublin": "더블린",
+      "ireland": "전국",
+      "wheelHint": "Ctrl 키를 누른 채 스크롤하면 지도를 확대·축소할 수 있습니다",
+      "wheelHintMac": "⌘ 키를 누른 채 스크롤하면 지도를 확대·축소할 수 있습니다",
+      "touchHint": "두 손가락으로 지도를 움직이세요",
+      "boundaries": "경계 데이터"
+    },
+    "table": {
+      "captionCounty": "카운티별 사건 수({period})",
+      "captionConstituency": "선거구별 사건 수({period})",
+      "county": "카운티",
+      "constituency": "선거구",
+      "count": "사건 수"
+    }
+  },
+  "counties": {
+    "carlow": "칼로",
+    "cavan": "캐번",
+    "clare": "클레어",
+    "cork": "코크",
+    "donegal": "도니골",
+    "dublin": "더블린",
+    "galway": "골웨이",
+    "kerry": "케리",
+    "kildare": "킬데어",
+    "kilkenny": "킬케니",
+    "laois": "리시",
+    "leitrim": "리트림",
+    "limerick": "리머릭",
+    "longford": "롱퍼드",
+    "louth": "라우스",
+    "mayo": "메이오",
+    "meath": "미스",
+    "monaghan": "모나핸",
+    "offaly": "오펄리",
+    "roscommon": "로스커먼",
+    "sligo": "슬라이고",
+    "tipperary": "티퍼레리",
+    "waterford": "워터퍼드",
+    "westmeath": "웨스트미스",
+    "wexford": "웩스퍼드",
+    "wicklow": "위클로"
   }
 }

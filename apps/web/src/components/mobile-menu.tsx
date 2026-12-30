@@ -4,10 +4,10 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { MAIN_NAV, isGroup } from "@/lib/nav";
+import { isGroup, type NavItem } from "@/lib/nav";
 
 // Full-screen menu for small screens (docs/prd/0001-site-shell.md §3).
-export function MobileMenu({ showSubscribe }: { showSubscribe: boolean }) {
+export function MobileMenu({ showSubscribe, nav }: { showSubscribe: boolean; nav: NavItem[] }) {
   const t = useTranslations("nav");
 
   const linkClass =
@@ -37,7 +37,7 @@ export function MobileMenu({ showSubscribe }: { showSubscribe: boolean }) {
 
           <nav aria-label="Main" className="flex-1 overflow-y-auto px-4 py-4">
             <ul className="space-y-1">
-              {MAIN_NAV.map((item) =>
+              {nav.map((item) =>
                 isGroup(item) ? (
                   <li key={item.label} className="pt-3 first:pt-0">
                     <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-brand-500 uppercase">

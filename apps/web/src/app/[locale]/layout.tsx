@@ -12,6 +12,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { StagingBanner } from "@/components/staging-banner";
 import { PreviewBanner } from "@/components/preview-banner";
 import { getPreviewStatus, isFeatureVisible } from "@/lib/flags";
+import { visibleNav } from "@/lib/nav";
+import { hiddenNavHrefs } from "@/lib/nav-visibility";
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
@@ -49,9 +51,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   const t = await getTranslations("a11y");
   const dir = getLocaleInfo(locale)?.dir ?? "ltr";
   // Feature flags (SPEC-0005 §6.2): decided on the server, so a hidden feature is not in the HTML.
-  const [previewStatus, showSubscribe] = await Promise.all([
+  const [previewStatus, showSubscribe, hidden] = await Promise.all([
     getPreviewStatus(),
     isFeatureVisible("subscription"),
+    hiddenNavHrefs(),
   ]);
 
   return (
@@ -66,7 +69,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           </a>
           <StagingBanner />
           <PreviewBanner status={previewStatus} />
-          <SiteHeader showSubscribe={showSubscribe} />
+          <SiteHeader showSubscribe={showSubscribe} nav={visibleNav(hidden)} />
           <main id="main" className="flex-1">
             {children}
           </main>

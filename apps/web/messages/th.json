@@ -171,5 +171,77 @@
     "done": "ยกเลิกการรับเรียบร้อยแล้ว คุณจะไม่ได้รับอีเมลจากเราอีก",
     "resubscribe": "สมัครอีกครั้ง",
     "invalid": "ลิงก์ยกเลิกการรับนี้ใช้ไม่ได้"
+  },
+  "data": {
+    "title": "ข้อมูล",
+    "description": "เหตุการณ์การเลือกปฏิบัติ การคุกคาม ความเกลียดชัง และความรุนแรงต่อชาวจีนในไอร์แลนด์ที่อาสาสมัคร SCCI บันทึกไว้ แยกตามเคาน์ตีและเขตเลือกตั้ง",
+    "intro": "ตัวเลขเหล่านี้นับเหตุการณ์การเลือกปฏิบัติ การคุกคาม ความเกลียดชัง และความรุนแรงต่อชาวจีนในไอร์แลนด์ที่อาสาสมัคร SCCI รับรู้และบันทึกไว้ เหตุการณ์จำนวนมากไม่เคยถูกรายงาน ตัวเลขจึงไม่ได้แสดงเหตุการณ์ทั้งหมด บันทึกเหล่านี้ไม่ได้ผ่านการตรวจสอบโดยอิสระ",
+    "helpLink": "เคยเจอเหตุการณ์แบบนี้ไหม? ติดต่อเรา",
+    "tabs": {
+      "records": "บันทึกของเรา"
+    },
+    "year": "ปี",
+    "allYears": "ทุกปี",
+    "yearLabel": "ปี {year}",
+    "byLabel": "พื้นที่",
+    "by": {
+      "county": "ตามเคาน์ตี",
+      "constituency": "ตามเขตเลือกตั้ง"
+    },
+    "total": "ปี {year} บันทึกไว้ {total} เหตุการณ์",
+    "totalAll": "บันทึกไว้ทั้งหมด {total} เหตุการณ์",
+    "count": "{count} เหตุการณ์",
+    "noData": "ไม่มีข้อมูล",
+    "loading": "กำลังโหลด…",
+    "error": "ไม่สามารถโหลดตัวเลขได้ โปรดลองอีกครั้งภายหลัง",
+    "retry": "ลองอีกครั้ง",
+    "legend": "จำนวนเหตุการณ์",
+    "map": {
+      "region": "แผนที่เหตุการณ์",
+      "seeTable": "ตัวเลขบนแผนที่แสดงอยู่ในตารางด้านล่างด้วย",
+      "zoomIn": "ขยาย",
+      "zoomOut": "ย่อ",
+      "dublin": "ดับลิน",
+      "ireland": "ทั้งประเทศ",
+      "wheelHint": "กด Ctrl ค้างไว้แล้วเลื่อนเพื่อซูมแผนที่",
+      "wheelHintMac": "กด ⌘ ค้างไว้แล้วเลื่อนเพื่อซูมแผนที่",
+      "touchHint": "ใช้สองนิ้วเพื่อเลื่อนแผนที่",
+      "boundaries": "ขอบเขตพื้นที่"
+    },
+    "table": {
+      "captionCounty": "จำนวนเหตุการณ์ตามเคาน์ตี {period}",
+      "captionConstituency": "จำนวนเหตุการณ์ตามเขตเลือกตั้ง {period}",
+      "county": "เคาน์ตี",
+      "constituency": "เขตเลือกตั้ง",
+      "count": "จำนวนเหตุการณ์"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

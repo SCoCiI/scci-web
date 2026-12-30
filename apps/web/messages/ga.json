@@ -171,5 +171,77 @@
     "done": "Tá tú díliostáilte agus ní bhfaighidh tú a thuilleadh ríomhphoist uainn.",
     "resubscribe": "Liostáil arís",
     "invalid": "Níl an nasc díliostála seo bailí."
+  },
+  "data": {
+    "title": "Sonraí",
+    "description": "Eachtraí idirdhealaithe, ciaptha, fuatha agus foréigin in aghaidh daoine Síneacha in Éirinn a thaifead oibrithe deonacha SCCI, de réir contae agus dáilcheantair.",
+    "intro": "Áirítear sna figiúirí seo eachtraí idirdhealaithe, ciaptha, fuatha agus foréigin in aghaidh daoine Síneacha in Éirinn a chuala oibrithe deonacha SCCI fúthu agus a thaifead siad. Ní thuairiscítear go leor eachtraí, mar sin ní léiríonn na figiúirí gach eachtra. Níor fíoraíodh na taifid go neamhspleách.",
+    "helpLink": "Ar tharla eachtra mar seo duit? Déan teagmháil linn",
+    "tabs": {
+      "records": "Ár dtaifid"
+    },
+    "year": "Bliain",
+    "allYears": "Gach bliain",
+    "yearLabel": "{year}",
+    "byLabel": "Ceantair",
+    "by": {
+      "county": "De réir contae",
+      "constituency": "De réir dáilcheantair"
+    },
+    "total": "{total, plural, other {# eachtra}} taifeadta in {year}",
+    "totalAll": "{total, plural, other {# eachtra}} taifeadta san iomlán",
+    "count": "{count, plural, other {# eachtra}}",
+    "noData": "Gan sonraí",
+    "loading": "Á lódáil…",
+    "error": "Níorbh fhéidir na figiúirí a lódáil. Bain triail eile as ar ball.",
+    "retry": "Bain triail eile as",
+    "legend": "Eachtraí",
+    "map": {
+      "region": "Léarscáil na n-eachtraí",
+      "seeTable": "Tá na figiúirí ar an léarscáil sa tábla thíos freisin.",
+      "zoomIn": "Zúmáil isteach",
+      "zoomOut": "Zúmáil amach",
+      "dublin": "Baile Átha Cliath",
+      "ireland": "An tír ar fad",
+      "wheelHint": "Coinnigh Ctrl síos agus scrollaigh chun an léarscáil a zúmáil",
+      "wheelHintMac": "Coinnigh ⌘ síos agus scrollaigh chun an léarscáil a zúmáil",
+      "touchHint": "Úsáid dhá mhéar chun an léarscáil a bhogadh",
+      "boundaries": "Teorainneacha"
+    },
+    "table": {
+      "captionCounty": "Eachtraí de réir contae, {period}",
+      "captionConstituency": "Eachtraí de réir dáilcheantair, {period}",
+      "county": "Contae",
+      "constituency": "Dáilcheantar",
+      "count": "Eachtraí"
+    }
+  },
+  "counties": {
+    "carlow": "Ceatharlach",
+    "cavan": "An Cabhán",
+    "clare": "An Clár",
+    "cork": "Corcaigh",
+    "donegal": "Dún na nGall",
+    "dublin": "Baile Átha Cliath",
+    "galway": "Gaillimh",
+    "kerry": "Ciarraí",
+    "kildare": "Cill Dara",
+    "kilkenny": "Cill Chainnigh",
+    "laois": "Laois",
+    "leitrim": "Liatroim",
+    "limerick": "Luimneach",
+    "longford": "An Longfort",
+    "louth": "Lú",
+    "mayo": "Maigh Eo",
+    "meath": "An Mhí",
+    "monaghan": "Muineachán",
+    "offaly": "Uíbh Fhailí",
+    "roscommon": "Ros Comáin",
+    "sligo": "Sligeach",
+    "tipperary": "Tiobraid Árann",
+    "waterford": "Port Láirge",
+    "westmeath": "An Iarmhí",
+    "wexford": "Loch Garman",
+    "wicklow": "Cill Mhantáin"
   }
 }

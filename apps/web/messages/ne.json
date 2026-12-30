@@ -171,5 +171,77 @@
     "done": "तपाईंको सदस्यता हटाइयो, अब हाम्रा इमेल आउने छैनन्।",
     "resubscribe": "फेरि सदस्यता लिनुहोस्",
     "invalid": "यो लिङ्क मान्य छैन।"
+  },
+  "data": {
+    "title": "तथ्याङ्क",
+    "description": "आयरल्यान्डमा चिनियाँ मानिसहरूविरुद्ध भएका भेदभाव, उत्पीडन, घृणा र हिंसाका घटनाहरू, जसलाई SCCI का स्वयंसेवकहरूले अभिलेख गरेका छन्, काउन्टी र निर्वाचन क्षेत्रअनुसार।",
+    "intro": "यी अङ्कहरूले आयरल्यान्डमा चिनियाँ मानिसहरूविरुद्ध भएका भेदभाव, उत्पीडन, घृणा र हिंसाका ती घटनाहरू गन्छन् जसबारे SCCI का स्वयंसेवकहरूले थाहा पाएर अभिलेख गरेका छन्। धेरै घटनाको उजुरी नै हुँदैन, त्यसैले यी अङ्कले सबै घटना देखाउँदैनन्। अभिलेखहरू स्वतन्त्र रूपमा प्रमाणित गरिएका छैनन्।",
+    "helpLink": "यस्तो घटना भोग्नुभयो? हामीलाई सम्पर्क गर्नुहोस्",
+    "tabs": {
+      "records": "हाम्रा अभिलेख"
+    },
+    "year": "वर्ष",
+    "allYears": "सबै वर्ष",
+    "yearLabel": "{year}",
+    "byLabel": "क्षेत्र",
+    "by": {
+      "county": "काउन्टीअनुसार",
+      "constituency": "निर्वाचन क्षेत्रअनुसार"
+    },
+    "total": "{year} मा {total} घटना अभिलेख गरिएको",
+    "totalAll": "जम्मा {total} घटना अभिलेख गरिएको",
+    "count": "{count} घटना",
+    "noData": "डेटा छैन",
+    "loading": "लोड हुँदैछ…",
+    "error": "अङ्कहरू लोड गर्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+    "retry": "फेरि प्रयास गर्नुहोस्",
+    "legend": "घटना सङ्ख्या",
+    "map": {
+      "region": "घटनाहरूको नक्सा",
+      "seeTable": "नक्साका अङ्कहरू तलको तालिकामा पनि छन्।",
+      "zoomIn": "ठूलो पार्नुहोस्",
+      "zoomOut": "सानो पार्नुहोस्",
+      "dublin": "डब्लिन",
+      "ireland": "सम्पूर्ण देश",
+      "wheelHint": "नक्सा जुम गर्न Ctrl थिचेर स्क्रोल गर्नुहोस्",
+      "wheelHintMac": "नक्सा जुम गर्न ⌘ थिचेर स्क्रोल गर्नुहोस्",
+      "touchHint": "नक्सा सार्न दुई औँला प्रयोग गर्नुहोस्",
+      "boundaries": "सिमाना"
+    },
+    "table": {
+      "captionCounty": "काउन्टीअनुसार घटना, {period}",
+      "captionConstituency": "निर्वाचन क्षेत्रअनुसार घटना, {period}",
+      "county": "काउन्टी",
+      "constituency": "निर्वाचन क्षेत्र",
+      "count": "घटना सङ्ख्या"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

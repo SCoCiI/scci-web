@@ -171,5 +171,77 @@
     "done": "配信を停止しました。今後メールは届きません。",
     "resubscribe": "もう一度登録する",
     "invalid": "この配信停止リンクは無効です。"
+  },
+  "data": {
+    "title": "データ",
+    "description": "SCCI のボランティアが記録した、アイルランドで起きた中国系の人々に対する差別・嫌がらせ・ヘイト・暴力の事件を、県と選挙区ごとに集計しています。",
+    "intro": "ここでは、SCCI のボランティアが把握し記録した、アイルランドで起きた中国系の人々に対する差別・嫌がらせ・ヘイト・暴力の事件を集計しています。報告されない事件も多く、この数字はすべての事件を表すものではありません。記録は独立した検証を受けていません。",
+    "helpLink": "このような事件に遭いましたか？お問い合わせ",
+    "tabs": {
+      "records": "私たちの記録"
+    },
+    "year": "年",
+    "allYears": "すべての年",
+    "yearLabel": "{year}年",
+    "byLabel": "地域",
+    "by": {
+      "county": "県別",
+      "constituency": "選挙区別"
+    },
+    "total": "{year}年の記録：{total}件",
+    "totalAll": "記録の合計：{total}件",
+    "count": "{count}件",
+    "noData": "データなし",
+    "loading": "読み込み中…",
+    "error": "データを読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "retry": "再試行",
+    "legend": "事件数",
+    "map": {
+      "region": "事件の地図",
+      "seeTable": "地図の数字は下の表にも掲載しています。",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "dublin": "ダブリン",
+      "ireland": "全国",
+      "wheelHint": "Ctrl キーを押しながらスクロールすると地図を拡大・縮小できます",
+      "wheelHintMac": "⌘ キーを押しながらスクロールすると地図を拡大・縮小できます",
+      "touchHint": "地図は2本の指で動かせます",
+      "boundaries": "境界データ"
+    },
+    "table": {
+      "captionCounty": "県別の事件数（{period}）",
+      "captionConstituency": "選挙区別の事件数（{period}）",
+      "county": "県",
+      "constituency": "選挙区",
+      "count": "事件数"
+    }
+  },
+  "counties": {
+    "carlow": "カーロウ",
+    "cavan": "キャバン",
+    "clare": "クレア",
+    "cork": "コーク",
+    "donegal": "ドニゴール",
+    "dublin": "ダブリン",
+    "galway": "ゴールウェイ",
+    "kerry": "ケリー",
+    "kildare": "キルデア",
+    "kilkenny": "キルケニー",
+    "laois": "リーシュ",
+    "leitrim": "リートリム",
+    "limerick": "リムリック",
+    "longford": "ロングフォード",
+    "louth": "ラウス",
+    "mayo": "メイヨー",
+    "meath": "ミース",
+    "monaghan": "モナハン",
+    "offaly": "オファリー",
+    "roscommon": "ロスコモン",
+    "sligo": "スライゴ",
+    "tipperary": "ティペラリー",
+    "waterford": "ウォーターフォード",
+    "westmeath": "ウェストミース",
+    "wexford": "ウェックスフォード",
+    "wicklow": "ウィックロー"
   }
 }
