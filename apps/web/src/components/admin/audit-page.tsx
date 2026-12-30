@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { errorKey, getJson } from "@/lib/admin/api";
+import { ADMIN_PAGE_SIZE, type Paged } from "@scci/shared";
+import { Pagination } from "./pagination";
 import { Select } from "@/components/ui/select";
 import { DateField } from "./date-time-field";
 import { Alert } from "./form";
-import { Card, PageHeader, secondaryButton } from "./ui";
+import { Card, PageHeader } from "./ui";
 
 /** A6 audit log (PRD-0004 §11): read-only, newest first. */
 
@@ -43,29 +45,24 @@ export function AuditPage() {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [items, setItems] = useState<Entry[]>([]);
-  const [cursor, setCursor] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(
-    async (after?: string) => {
-      setLoading(true);
-      const params = new URLSearchParams();
-      if (action) params.set("action", action);
-      if (from) params.set("from", from);
-      if (to) params.set("to", to);
-      if (after) params.set("cursor", after);
-      const res = await getJson<{ items: Entry[]; nextCursor: string | null }>(
-        `/api/admin/audit-logs?${params}`,
-      );
-      setLoading(false);
-      if (!res.ok) return setError(t(`errors.${errorKey(res.code)}`));
-      setError(null);
-      setItems((prev) => (after ? [...prev, ...res.data.items] : res.data.items));
-      setCursor(res.data.nextCursor);
-    },
-    [action, from, to, t],
-  );
+  const load = useCallback(async () => {
+    setLoading(true);
+    const params = new URLSearchParams({ page: String(page) });
+    if (action) params.set("action", action);
+    if (from) params.set("from", from);
+    if (to) params.set("to", to);
+    const res = await getJson<Paged<Entry>>(`/api/admin/audit-logs?${params}`);
+    setLoading(false);
+    if (!res.ok) return setError(t(`errors.${errorKey(res.code)}`));
+    setError(null);
+    setItems(res.data.items);
+    setTotal(res.data.total);
+  }, [action, from, to, page, t]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetching on filter change
@@ -100,14 +97,36 @@ export function AuditPage() {
           fullWidth
           label={t("audit.action")}
           value={action}
-          onValueChange={setAction}
+          onValueChange={(v) => {
+            setAction(v);
+            setPage(1);
+          }}
           options={[
             { value: "", label: t("common.all") },
             ...ACTION_FILTERS.map((a) => ({ value: a, label: filterLabel[a] })),
           ]}
         />
-        <DateField label={t("audit.from")} value={from} onChange={setFrom} clearable max={to || today} />
-        <DateField label={t("audit.to")} value={to} onChange={setTo} clearable min={from} max={today} />
+        <DateField
+          label={t("audit.from")}
+          value={from}
+          onChange={(v) => {
+            setFrom(v);
+            setPage(1);
+          }}
+          clearable
+          max={to || today}
+        />
+        <DateField
+          label={t("audit.to")}
+          value={to}
+          onChange={(v) => {
+            setTo(v);
+            setPage(1);
+          }}
+          clearable
+          min={from}
+          max={today}
+        />
       </div>
 
       {error && (
@@ -186,18 +205,7 @@ export function AuditPage() {
         )}
       </Card>
 
-      {cursor && (
-        <div className="mt-4 text-center">
-          <button
-            type="button"
-            className={secondaryButton}
-            disabled={loading}
-            onClick={() => void load(cursor)}
-          >
-            {t("common.loadMore")}
-          </button>
-        </div>
-      )}
+      <Pagination page={page} pageSize={ADMIN_PAGE_SIZE} total={total} onPageChange={setPage} />
     </div>
   );
 }

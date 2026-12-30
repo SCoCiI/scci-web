@@ -284,21 +284,25 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (
     const q = parse(reply, listEventsQuery, request.query);
     if (!q) return;
     const { where, orderBy } = TAB_QUERY[q.tab];
-    const skip = q.cursor ?? 0;
-    const rows = await db.event.findMany({
-      where: where(),
-      orderBy: [orderBy, { id: "asc" }],
-      skip,
-      take: q.limit + 1,
-      include: {
-        translations: { select: { locale: true, title: true, place: true } },
-        updatedBy: { select: { id: true, name: true } },
-        createdBy: { select: { id: true, name: true } },
-      },
-    });
-    const page = rows.slice(0, q.limit);
+    const [total, rows] = await Promise.all([
+      db.event.count({ where: where() }),
+      db.event.findMany({
+        where: where(),
+        orderBy: [orderBy, { id: "asc" }],
+        skip: (q.page - 1) * q.pageSize,
+        take: q.pageSize,
+        include: {
+          translations: { select: { locale: true, title: true, place: true } },
+          updatedBy: { select: { id: true, name: true } },
+          createdBy: { select: { id: true, name: true } },
+        },
+      }),
+    ]);
     return {
-      items: page.map((e) => ({
+      total,
+      page: q.page,
+      pageSize: q.pageSize,
+      items: rows.map((e) => ({
         id: e.id,
         slug: e.slug,
         status: e.status,
@@ -316,7 +320,6 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (
         updatedBy: e.updatedBy,
         updatedAt: e.updatedAt,
       })),
-      nextCursor: rows.length > q.limit ? skip + q.limit : null,
     };
   });
 

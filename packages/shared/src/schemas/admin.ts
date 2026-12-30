@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pageFields } from "./paging";
 import { ADMIN_LOCALES } from "../locales";
 
 /** Request bodies of the back-office API, shared by the forms and the API (ADR-0004 §4). */
@@ -28,8 +29,7 @@ export type UserStatusFilter = (typeof USER_STATUSES)[number];
 export const listUsersQuery = z.object({
   role: z.enum(["volunteer", "admin", "super_admin"]).optional(),
   status: z.enum(USER_STATUSES).optional(),
-  cursor: z.string().max(36).optional(),
-  limit: z.coerce.number().int().min(1).max(100).default(50),
+  ...pageFields,
 });
 
 export const listAuditQuery = z.object({
@@ -38,6 +38,5 @@ export const listAuditQuery = z.object({
   targetId: z.string().max(36).optional(),
   from: z.iso.date().optional(),
   to: z.iso.date().optional(),
-  cursor: z.string().max(36).optional(),
-  limit: z.coerce.number().int().min(1).max(100).default(50),
+  ...pageFields,
 });

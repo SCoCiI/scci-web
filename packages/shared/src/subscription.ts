@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pageFields } from "./schemas/paging";
 
 /**
  * Email subscription (docs/prd/0007-email-subscription.md, docs/spec/0006-email-subscription.md).
@@ -53,11 +54,8 @@ export const pushFieldsSchema = z.object({
 export const savePushSchema = pushFieldsSchema.extend({ version: z.number().int().positive() });
 export const sendPushSchema = z.object({ version: z.number().int().positive() });
 export const testPushSchema = z.object({ locale: z.enum(SUBSCRIPTION_LOCALES) });
-/** Push list paging: newest first, by ID (UUID v7, so in creation order). */
-export const listPushesQuery = z.object({
-  cursor: z.string().max(36).optional(),
-  limit: z.coerce.number().int().min(1).max(100).default(50),
-});
+/** Push list: newest first, paged by page number. */
+export const listPushesQuery = z.object({ ...pageFields });
 
 export const previewPushSchema = z.object({
   locale: z.enum(SUBSCRIPTION_LOCALES),

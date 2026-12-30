@@ -17,7 +17,11 @@
     "confirm": "确认",
     "save": "保存",
     "saved": "已保存。",
-    "loadMore": "加载更多",
+    "pagination": "分页",
+    "previousPage": "上一页",
+    "nextPage": "下一页",
+    "pageN": "第 {page} 页",
+    "totalItems": "共 {total} 条",
     "actions": "操作",
     "all": "全部",
     "never": "从未"

@@ -6,8 +6,10 @@ import { useRouter } from "next/navigation";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { errorKey, getJson, postJson } from "@/lib/admin/api";
+import { ADMIN_PAGE_SIZE, type Paged } from "@scci/shared";
+import { Pagination } from "../pagination";
 import { Alert } from "../form";
-import { Badge, Card, PageHeader, primaryButton, secondaryButton } from "../ui";
+import { Badge, Card, PageHeader, primaryButton } from "../ui";
 
 /** A5 list (PRD-0007 §4.7–§4.8): subscriber numbers on top, then the pushes. */
 
@@ -37,22 +39,15 @@ export function PushesPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [stats, setStats] = useState<{ total: number; byLocale: Record<string, number> } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [cursor, setCursor] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
 
-  const load = useCallback(
-    async (after?: string) => {
-      setLoading(true);
-      const r = await getJson<{ items: Row[]; nextCursor: string | null }>(
-        `/api/admin/pushes${after ? `?cursor=${encodeURIComponent(after)}` : ""}`,
-      );
-      setLoading(false);
-      if (!r.ok) return setError(tc(`errors.${errorKey(r.code)}`));
-      setRows((prev) => (after && prev ? [...prev, ...r.data.items] : r.data.items));
-      setCursor(r.data.nextCursor);
-    },
-    [tc],
-  );
+  const load = useCallback(async () => {
+    const r = await getJson<Paged<Row>>(`/api/admin/pushes?page=${page}`);
+    if (!r.ok) return setError(tc(`errors.${errorKey(r.code)}`));
+    setRows(r.data.items);
+    setTotal(r.data.total);
+  }, [page, tc]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- fetching on mount
@@ -144,18 +139,7 @@ export function PushesPage() {
           ))}
         </ul>
       )}
-      {cursor && (
-        <div className="text-center">
-          <button
-            type="button"
-            className={secondaryButton}
-            disabled={loading}
-            onClick={() => void load(cursor)}
-          >
-            {tc("common.loadMore")}
-          </button>
-        </div>
-      )}
+      <Pagination page={page} pageSize={ADMIN_PAGE_SIZE} total={total} onPageChange={setPage} />
     </div>
   );
 }

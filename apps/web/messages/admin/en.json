@@ -17,7 +17,11 @@
     "confirm": "Confirm",
     "save": "Save",
     "saved": "Saved.",
-    "loadMore": "Load more",
+    "pagination": "Pagination",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageN": "Page {page}",
+    "totalItems": "{total, plural, one {# item} other {# items}}",
     "actions": "Actions",
     "all": "All",
     "never": "Never"
