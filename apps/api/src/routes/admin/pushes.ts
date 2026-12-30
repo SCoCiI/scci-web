@@ -1,4 +1,5 @@
 import {
+  listPushesQuery,
   missingPushFields,
   previewPushSchema,
   pushFieldsSchema,
@@ -132,17 +133,22 @@ export const pushesRoutes: FastifyPluginAsync<Deps> = async (
 
   app.get("/api/admin/pushes/stats", async () => subscriberCounts());
 
-  app.get("/api/admin/pushes", async () => {
+  app.get("/api/admin/pushes", async (request, reply) => {
+    const q = parse(reply, listPushesQuery, request.query);
+    if (!q) return;
     const rows = await db.push.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 200,
+      where: q.cursor ? { id: { lt: q.cursor } } : undefined,
+      orderBy: { id: "desc" },
+      take: q.limit + 1,
       include: {
         translations: { select: { locale: true, subject: true } },
         sentBy: { select: { id: true, name: true } },
       },
     });
+    const page = rows.slice(0, q.limit);
     return {
-      items: rows.map((p) => ({
+      nextCursor: rows.length > q.limit ? page.at(-1)!.id : null,
+      items: page.map((p) => ({
         id: p.id,
         status: p.status,
         subjects: Object.fromEntries(p.translations.map((t) => [t.locale, t.subject])),

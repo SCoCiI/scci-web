@@ -4,10 +4,10 @@ import { Mail, Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { errorKey, getJson, postJson } from "@/lib/admin/api";
 import { Alert } from "../form";
-import { Badge, Card, PageHeader, primaryButton } from "../ui";
+import { Badge, Card, PageHeader, primaryButton, secondaryButton } from "../ui";
 
 /** A5 list (PRD-0007 §4.7–§4.8): subscriber numbers on top, then the pushes. */
 
@@ -37,15 +37,30 @@ export function PushesPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [stats, setStats] = useState<{ total: number; byLocale: Record<string, number> } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [cursor, setCursor] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const load = useCallback(
+    async (after?: string) => {
+      setLoading(true);
+      const r = await getJson<{ items: Row[]; nextCursor: string | null }>(
+        `/api/admin/pushes${after ? `?cursor=${encodeURIComponent(after)}` : ""}`,
+      );
+      setLoading(false);
+      if (!r.ok) return setError(tc(`errors.${errorKey(r.code)}`));
+      setRows((prev) => (after && prev ? [...prev, ...r.data.items] : r.data.items));
+      setCursor(r.data.nextCursor);
+    },
+    [tc],
+  );
 
   useEffect(() => {
-    void getJson<{ items: Row[] }>("/api/admin/pushes").then((r) =>
-      r.ok ? setRows(r.data.items) : setError(tc(`errors.${errorKey(r.code)}`)),
-    );
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetching on mount
+    void load();
     void getJson<{ total: number; byLocale: Record<string, number> }>("/api/admin/pushes/stats").then(
       (r) => r.ok && setStats(r.data),
     );
-  }, [tc]);
+  }, [load, tc]);
 
   const subjectOf = (r: Row) =>
     (uiLocale === "en" ? r.subjects.en || r.subjects["zh-Hans"] : r.subjects["zh-Hans"] || r.subjects.en) ||
@@ -128,6 +143,18 @@ export function PushesPage() {
             </li>
           ))}
         </ul>
+      )}
+      {cursor && (
+        <div className="text-center">
+          <button
+            type="button"
+            className={secondaryButton}
+            disabled={loading}
+            onClick={() => void load(cursor)}
+          >
+            {tc("common.loadMore")}
+          </button>
+        </div>
       )}
     </div>
   );

@@ -427,6 +427,7 @@
     }
   },
   "dateTime": {
+    "chooseDate": "选择日期",
     "choose": "选择日期和时间",
     "time": "时间",
     "hour": "小时",

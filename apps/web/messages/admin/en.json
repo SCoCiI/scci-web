@@ -427,6 +427,7 @@
     }
   },
   "dateTime": {
+    "chooseDate": "Choose a date",
     "choose": "Choose date and time",
     "time": "Time",
     "hour": "Hour",
