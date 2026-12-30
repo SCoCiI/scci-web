@@ -171,5 +171,77 @@
     "done": "ਤੁਹਾਡੀ ਗਾਹਕੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ, ਹੁਣ ਤੁਹਾਨੂੰ ਸਾਡੀਆਂ ਈਮੇਲਾਂ ਨਹੀਂ ਮਿਲਣਗੀਆਂ।",
     "resubscribe": "ਦੁਬਾਰਾ ਗਾਹਕ ਬਣੋ",
     "invalid": "ਇਹ ਲਿੰਕ ਵੈਧ ਨਹੀਂ ਹੈ।"
+  },
+  "data": {
+    "title": "ਅੰਕੜੇ",
+    "description": "ਆਇਰਲੈਂਡ ਵਿੱਚ ਚੀਨੀ ਲੋਕਾਂ ਵਿਰੁੱਧ ਵਿਤਕਰੇ, ਪਰੇਸ਼ਾਨੀ, ਨਫ਼ਰਤ ਅਤੇ ਹਿੰਸਾ ਦੀਆਂ ਘਟਨਾਵਾਂ, ਜੋ SCCI ਦੇ ਵਲੰਟੀਅਰਾਂ ਨੇ ਦਰਜ ਕੀਤੀਆਂ, ਕਾਊਂਟੀ ਅਤੇ ਚੋਣ ਹਲਕੇ ਅਨੁਸਾਰ।",
+    "intro": "ਇਹ ਅੰਕੜੇ ਆਇਰਲੈਂਡ ਵਿੱਚ ਚੀਨੀ ਲੋਕਾਂ ਵਿਰੁੱਧ ਵਿਤਕਰੇ, ਪਰੇਸ਼ਾਨੀ, ਨਫ਼ਰਤ ਅਤੇ ਹਿੰਸਾ ਦੀਆਂ ਉਹਨਾਂ ਘਟਨਾਵਾਂ ਦੀ ਗਿਣਤੀ ਹਨ ਜਿਨ੍ਹਾਂ ਬਾਰੇ SCCI ਦੇ ਵਲੰਟੀਅਰਾਂ ਨੂੰ ਪਤਾ ਲੱਗਿਆ ਅਤੇ ਉਹਨਾਂ ਨੇ ਦਰਜ ਕੀਤੀਆਂ। ਬਹੁਤ ਸਾਰੀਆਂ ਘਟਨਾਵਾਂ ਦੀ ਕਦੇ ਰਿਪੋਰਟ ਨਹੀਂ ਹੁੰਦੀ, ਇਸ ਲਈ ਇਹ ਅੰਕੜੇ ਸਾਰੀਆਂ ਘਟਨਾਵਾਂ ਨਹੀਂ ਦਿਖਾਉਂਦੇ। ਰਿਕਾਰਡਾਂ ਦੀ ਸੁਤੰਤਰ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ।",
+    "helpLink": "ਕੀ ਤੁਹਾਡੇ ਨਾਲ ਅਜਿਹੀ ਘਟਨਾ ਵਾਪਰੀ ਹੈ? ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+    "tabs": {
+      "records": "ਸਾਡੇ ਰਿਕਾਰਡ"
+    },
+    "year": "ਸਾਲ",
+    "allYears": "ਸਾਰੇ ਸਾਲ",
+    "yearLabel": "{year}",
+    "byLabel": "ਖੇਤਰ",
+    "by": {
+      "county": "ਕਾਊਂਟੀ ਅਨੁਸਾਰ",
+      "constituency": "ਚੋਣ ਹਲਕੇ ਅਨੁਸਾਰ"
+    },
+    "total": "{year} ਵਿੱਚ {total, plural, one {# ਘਟਨਾ} other {# ਘਟਨਾਵਾਂ}} ਦਰਜ",
+    "totalAll": "ਕੁੱਲ {total, plural, one {# ਘਟਨਾ} other {# ਘਟਨਾਵਾਂ}} ਦਰਜ",
+    "count": "{count, plural, one {# ਘਟਨਾ} other {# ਘਟਨਾਵਾਂ}}",
+    "noData": "ਕੋਈ ਡਾਟਾ ਨਹੀਂ",
+    "loading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+    "error": "ਅੰਕੜੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+    "legend": "ਘਟਨਾਵਾਂ",
+    "map": {
+      "region": "ਘਟਨਾਵਾਂ ਦਾ ਨਕਸ਼ਾ",
+      "seeTable": "ਨਕਸ਼ੇ ਦੇ ਅੰਕੜੇ ਹੇਠਾਂ ਦਿੱਤੀ ਸਾਰਣੀ ਵਿੱਚ ਵੀ ਹਨ।",
+      "zoomIn": "ਵੱਡਾ ਕਰੋ",
+      "zoomOut": "ਛੋਟਾ ਕਰੋ",
+      "dublin": "ਡਬਲਿਨ",
+      "ireland": "ਪੂਰਾ ਦੇਸ਼",
+      "wheelHint": "ਨਕਸ਼ਾ ਜ਼ੂਮ ਕਰਨ ਲਈ Ctrl ਦਬਾ ਕੇ ਸਕ੍ਰੋਲ ਕਰੋ",
+      "wheelHintMac": "ਨਕਸ਼ਾ ਜ਼ੂਮ ਕਰਨ ਲਈ ⌘ ਦਬਾ ਕੇ ਸਕ੍ਰੋਲ ਕਰੋ",
+      "touchHint": "ਨਕਸ਼ਾ ਹਿਲਾਉਣ ਲਈ ਦੋ ਉਂਗਲਾਂ ਵਰਤੋ",
+      "boundaries": "ਹੱਦਾਂ"
+    },
+    "table": {
+      "captionCounty": "ਕਾਊਂਟੀ ਅਨੁਸਾਰ ਘਟਨਾਵਾਂ, {period}",
+      "captionConstituency": "ਚੋਣ ਹਲਕੇ ਅਨੁਸਾਰ ਘਟਨਾਵਾਂ, {period}",
+      "county": "ਕਾਊਂਟੀ",
+      "constituency": "ਚੋਣ ਹਲਕਾ",
+      "count": "ਘਟਨਾਵਾਂ"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

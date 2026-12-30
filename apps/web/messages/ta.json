@@ -171,5 +171,77 @@
     "done": "நீங்கள் விலகிவிட்டீர்கள்; இனி எங்கள் மின்னஞ்சல்கள் வராது.",
     "resubscribe": "மீண்டும் பதிவு செய்",
     "invalid": "இந்த விலகல் இணைப்பு செல்லாது."
+  },
+  "data": {
+    "title": "தரவு",
+    "description": "அயர்லாந்தில் சீன மக்களுக்கு எதிரான பாகுபாடு, துன்புறுத்தல், வெறுப்பு மற்றும் வன்முறைச் சம்பவங்கள் — SCCI தன்னார்வலர்கள் பதிவு செய்தவை, கவுண்டி மற்றும் தொகுதி வாரியாக.",
+    "intro": "அயர்லாந்தில் சீன மக்களுக்கு எதிரான பாகுபாடு, துன்புறுத்தல், வெறுப்பு மற்றும் வன்முறைச் சம்பவங்களில் SCCI தன்னார்வலர்கள் அறிந்து பதிவு செய்தவற்றை இந்த எண்ணிக்கைகள் கணக்கிடுகின்றன. பல சம்பவங்கள் ஒருபோதும் புகாரளிக்கப்படுவதில்லை, எனவே இந்த எண்ணிக்கைகள் எல்லாச் சம்பவங்களையும் காட்டுவதில்லை. பதிவுகள் சுயாதீனமாகச் சரிபார்க்கப்படவில்லை.",
+    "helpLink": "இப்படி ஒரு சம்பவத்தை எதிர்கொண்டீர்களா? எங்களைத் தொடர்புகொள்ளுங்கள்",
+    "tabs": {
+      "records": "எங்கள் பதிவுகள்"
+    },
+    "year": "ஆண்டு",
+    "allYears": "அனைத்து ஆண்டுகள்",
+    "yearLabel": "{year}",
+    "byLabel": "பகுதிகள்",
+    "by": {
+      "county": "கவுண்டி வாரியாக",
+      "constituency": "தொகுதி வாரியாக"
+    },
+    "total": "{year} இல் {total, plural, one {# சம்பவம்} other {# சம்பவங்கள்}} பதிவு",
+    "totalAll": "மொத்தம் {total, plural, one {# சம்பவம்} other {# சம்பவங்கள்}} பதிவு",
+    "count": "{count, plural, one {# சம்பவம்} other {# சம்பவங்கள்}}",
+    "noData": "தரவு இல்லை",
+    "loading": "ஏற்றுகிறது…",
+    "error": "எண்ணிக்கைகளை ஏற்ற முடியவில்லை. பிறகு மீண்டும் முயலவும்.",
+    "retry": "மீண்டும் முயல்க",
+    "legend": "சம்பவங்கள்",
+    "map": {
+      "region": "சம்பவங்களின் வரைபடம்",
+      "seeTable": "வரைபடத்தில் உள்ள எண்ணிக்கைகள் கீழே உள்ள அட்டவணையிலும் உள்ளன.",
+      "zoomIn": "பெரிதாக்கு",
+      "zoomOut": "சிறிதாக்கு",
+      "dublin": "டப்ளின்",
+      "ireland": "நாடு முழுவதும்",
+      "wheelHint": "வரைபடத்தைப் பெரிதாக்க Ctrl ஐ அழுத்தியபடி உருட்டவும்",
+      "wheelHintMac": "வரைபடத்தைப் பெரிதாக்க ⌘ ஐ அழுத்தியபடி உருட்டவும்",
+      "touchHint": "வரைபடத்தை நகர்த்த இரண்டு விரல்களைப் பயன்படுத்தவும்",
+      "boundaries": "எல்லைகள்"
+    },
+    "table": {
+      "captionCounty": "கவுண்டி வாரியாகச் சம்பவங்கள், {period}",
+      "captionConstituency": "தொகுதி வாரியாகச் சம்பவங்கள், {period}",
+      "county": "கவுண்டி",
+      "constituency": "தொகுதி",
+      "count": "சம்பவங்கள்"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

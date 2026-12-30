@@ -9,3 +9,5 @@ chat_history/
 LICENSE
 apps/web/content/**/*.mdx
 packages/shared/src/generated/
+# Generated area outlines (scripts/gen-boundaries.mjs), kept compact.
+apps/web/public/geo/

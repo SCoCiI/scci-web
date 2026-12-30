@@ -171,5 +171,77 @@
     "done": "आपकी सदस्यता समाप्त हो गई है। अब आपको हमारे ईमेल नहीं मिलेंगे।",
     "resubscribe": "फिर से सदस्यता लें",
     "invalid": "यह सदस्यता छोड़ने का लिंक मान्य नहीं है।"
+  },
+  "data": {
+    "title": "आँकड़े",
+    "description": "आयरलैंड में चीनी लोगों के विरुद्ध भेदभाव, उत्पीड़न, नफ़रत और हिंसा की घटनाएँ, जिन्हें SCCI के स्वयंसेवकों ने दर्ज किया है, काउंटी और निर्वाचन क्षेत्र के अनुसार।",
+    "intro": "ये आँकड़े आयरलैंड में चीनी लोगों के विरुद्ध भेदभाव, उत्पीड़न, नफ़रत और हिंसा की उन घटनाओं की गिनती हैं जिनके बारे में SCCI के स्वयंसेवकों को पता चला और जिन्हें उन्होंने दर्ज किया। कई घटनाओं की कभी रिपोर्ट नहीं होती, इसलिए ये आँकड़े सभी घटनाएँ नहीं दिखाते। रिकॉर्ड का स्वतंत्र सत्यापन नहीं हुआ है।",
+    "helpLink": "क्या आपके साथ ऐसी घटना हुई है? हमसे संपर्क करें",
+    "tabs": {
+      "records": "हमारे रिकॉर्ड"
+    },
+    "year": "वर्ष",
+    "allYears": "सभी वर्ष",
+    "yearLabel": "{year}",
+    "byLabel": "क्षेत्र",
+    "by": {
+      "county": "काउंटी के अनुसार",
+      "constituency": "निर्वाचन क्षेत्र के अनुसार"
+    },
+    "total": "{year} में {total, plural, one {# घटना} other {# घटनाएँ}} दर्ज",
+    "totalAll": "कुल {total, plural, one {# घटना} other {# घटनाएँ}} दर्ज",
+    "count": "{count, plural, one {# घटना} other {# घटनाएँ}}",
+    "noData": "कोई डेटा नहीं",
+    "loading": "लोड हो रहा है…",
+    "error": "आँकड़े लोड नहीं हो सके। कृपया बाद में फिर कोशिश करें।",
+    "retry": "फिर कोशिश करें",
+    "legend": "घटनाएँ",
+    "map": {
+      "region": "घटनाओं का नक्शा",
+      "seeTable": "नक्शे के आँकड़े नीचे की तालिका में भी हैं।",
+      "zoomIn": "ज़ूम इन",
+      "zoomOut": "ज़ूम आउट",
+      "dublin": "डबलिन",
+      "ireland": "पूरा देश",
+      "wheelHint": "नक्शा ज़ूम करने के लिए Ctrl दबाकर स्क्रॉल करें",
+      "wheelHintMac": "नक्शा ज़ूम करने के लिए ⌘ दबाकर स्क्रॉल करें",
+      "touchHint": "नक्शा हिलाने के लिए दो उँगलियों का उपयोग करें",
+      "boundaries": "सीमाएँ"
+    },
+    "table": {
+      "captionCounty": "काउंटी के अनुसार घटनाएँ, {period}",
+      "captionConstituency": "निर्वाचन क्षेत्र के अनुसार घटनाएँ, {period}",
+      "county": "काउंटी",
+      "constituency": "निर्वाचन क्षेत्र",
+      "count": "घटनाएँ"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

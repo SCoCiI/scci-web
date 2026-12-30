@@ -171,5 +171,77 @@
     "done": "നിങ്ങൾ അൺസബ്സ്ക്രൈബ് ചെയ്തു. ഇനി ഞങ്ങളുടെ ഇമെയിലുകൾ ലഭിക്കില്ല.",
     "resubscribe": "വീണ്ടും സബ്സ്ക്രൈബ് ചെയ്യുക",
     "invalid": "ഈ അൺസബ്സ്ക്രൈബ് ലിങ്ക് സാധുവല്ല."
+  },
+  "data": {
+    "title": "ഡാറ്റ",
+    "description": "അയർലൻഡിൽ ചൈനീസ് ജനങ്ങൾക്കെതിരായ വിവേചനം, ഉപദ്രവം, വിദ്വേഷം, അക്രമം എന്നിവയുടെ സംഭവങ്ങൾ — SCCI സന്നദ്ധപ്രവർത്തകർ രേഖപ്പെടുത്തിയവ, കൗണ്ടിയും മണ്ഡലവും അനുസരിച്ച്.",
+    "intro": "അയർലൻഡിൽ ചൈനീസ് ജനങ്ങൾക്കെതിരായ വിവേചനം, ഉപദ്രവം, വിദ്വേഷം, അക്രമം എന്നിവയുടെ, SCCI സന്നദ്ധപ്രവർത്തകർ അറിഞ്ഞ് രേഖപ്പെടുത്തിയ സംഭവങ്ങളുടെ എണ്ണമാണിത്. പല സംഭവങ്ങളും ഒരിക്കലും റിപ്പോർട്ട് ചെയ്യപ്പെടുന്നില്ല, അതിനാൽ ഈ കണക്കുകൾ എല്ലാ സംഭവങ്ങളെയും കാണിക്കുന്നില്ല. രേഖകൾ സ്വതന്ത്രമായി പരിശോധിച്ചിട്ടില്ല.",
+    "helpLink": "ഇത്തരമൊരു സംഭവം നേരിട്ടോ? ഞങ്ങളെ ബന്ധപ്പെടുക",
+    "tabs": {
+      "records": "ഞങ്ങളുടെ രേഖകൾ"
+    },
+    "year": "വർഷം",
+    "allYears": "എല്ലാ വർഷവും",
+    "yearLabel": "{year}",
+    "byLabel": "പ്രദേശങ്ങൾ",
+    "by": {
+      "county": "കൗണ്ടി അനുസരിച്ച്",
+      "constituency": "മണ്ഡലം അനുസരിച്ച്"
+    },
+    "total": "{year}-ൽ {total, plural, one {# സംഭവം} other {# സംഭവങ്ങൾ}} രേഖപ്പെടുത്തി",
+    "totalAll": "ആകെ {total, plural, one {# സംഭവം} other {# സംഭവങ്ങൾ}} രേഖപ്പെടുത്തി",
+    "count": "{count, plural, one {# സംഭവം} other {# സംഭവങ്ങൾ}}",
+    "noData": "ഡാറ്റയില്ല",
+    "loading": "ലോഡ് ചെയ്യുന്നു…",
+    "error": "കണക്കുകൾ ലോഡ് ചെയ്യാനായില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
+    "retry": "വീണ്ടും ശ്രമിക്കുക",
+    "legend": "സംഭവങ്ങൾ",
+    "map": {
+      "region": "സംഭവങ്ങളുടെ ഭൂപടം",
+      "seeTable": "ഭൂപടത്തിലെ കണക്കുകൾ താഴെയുള്ള പട്ടികയിലും ഉണ്ട്.",
+      "zoomIn": "വലുതാക്കുക",
+      "zoomOut": "ചെറുതാക്കുക",
+      "dublin": "ഡബ്ലിൻ",
+      "ireland": "രാജ്യം മുഴുവൻ",
+      "wheelHint": "ഭൂപടം സൂം ചെയ്യാൻ Ctrl അമർത്തിപ്പിടിച്ച് സ്ക്രോൾ ചെയ്യുക",
+      "wheelHintMac": "ഭൂപടം സൂം ചെയ്യാൻ ⌘ അമർത്തിപ്പിടിച്ച് സ്ക്രോൾ ചെയ്യുക",
+      "touchHint": "ഭൂപടം നീക്കാൻ രണ്ട് വിരലുകൾ ഉപയോഗിക്കുക",
+      "boundaries": "അതിരുകൾ"
+    },
+    "table": {
+      "captionCounty": "കൗണ്ടി അനുസരിച്ച് സംഭവങ്ങൾ, {period}",
+      "captionConstituency": "മണ്ഡലം അനുസരിച്ച് സംഭവങ്ങൾ, {period}",
+      "county": "കൗണ്ടി",
+      "constituency": "മണ്ഡലം",
+      "count": "സംഭവങ്ങൾ"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

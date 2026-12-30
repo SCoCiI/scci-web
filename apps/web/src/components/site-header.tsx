@@ -1,13 +1,16 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { MAIN_NAV, isGroup } from "@/lib/nav";
+import { isGroup, type NavItem } from "@/lib/nav";
 import { DesktopNavGroup } from "./desktop-nav-group";
 import { LanguageModal } from "./language-modal";
 import { MobileMenu } from "./mobile-menu";
 
-/** `showSubscribe` follows the "subscription" feature flag (PRD-0001 §3, SPEC-0005 §6.2). */
-export function SiteHeader({ showSubscribe }: { showSubscribe: boolean }) {
+/**
+ * `showSubscribe` follows the "subscription" feature flag (PRD-0001 §3, SPEC-0005 §6.2); `nav` leaves
+ * out links to hidden features (SPEC-0008 §8.2).
+ */
+export function SiteHeader({ showSubscribe, nav }: { showSubscribe: boolean; nav: NavItem[] }) {
   const t = useTranslations("nav");
   const meta = useTranslations("meta");
 
@@ -37,7 +40,7 @@ export function SiteHeader({ showSubscribe }: { showSubscribe: boolean }) {
 
         <nav aria-label="Main" className="ms-auto hidden lg:block">
           <ul className="flex items-center gap-1">
-            {MAIN_NAV.map((item) =>
+            {nav.map((item) =>
               isGroup(item) ? (
                 <li key={item.label}>
                   <DesktopNavGroup
@@ -69,7 +72,7 @@ export function SiteHeader({ showSubscribe }: { showSubscribe: boolean }) {
             </Link>
           )}
           <LanguageModal />
-          <MobileMenu showSubscribe={showSubscribe} />
+          <MobileMenu showSubscribe={showSubscribe} nav={nav} />
         </div>
       </div>
       <div className="h-px bg-neutral-200" aria-hidden />

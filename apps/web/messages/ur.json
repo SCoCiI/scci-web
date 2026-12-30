@@ -171,5 +171,77 @@
     "done": "آپ کی رکنیت ختم ہو گئی ہے، اب آپ کو ہماری ای میلز نہیں ملیں گی۔",
     "resubscribe": "دوبارہ رکنیت حاصل کریں",
     "invalid": "یہ لنک درست نہیں ہے۔"
+  },
+  "data": {
+    "title": "اعداد و شمار",
+    "description": "آئرلینڈ میں چینی لوگوں کے خلاف امتیاز، ہراسانی، نفرت اور تشدد کے واقعات، جنہیں SCCI کے رضاکاروں نے درج کیا، کاؤنٹی اور حلقۂ انتخاب کے لحاظ سے۔",
+    "intro": "یہ اعداد آئرلینڈ میں چینی لوگوں کے خلاف امتیاز، ہراسانی، نفرت اور تشدد کے ان واقعات کو گنتے ہیں جن کے بارے میں SCCI کے رضاکاروں کو علم ہوا اور انہوں نے انہیں درج کیا۔ بہت سے واقعات کی کبھی اطلاع نہیں دی جاتی، اس لیے یہ اعداد تمام واقعات نہیں دکھاتے۔ ریکارڈ کی آزادانہ تصدیق نہیں کی گئی۔",
+    "helpLink": "کیا آپ کے ساتھ ایسا واقعہ پیش آیا؟ ہم سے رابطہ کریں",
+    "tabs": {
+      "records": "ہمارے ریکارڈ"
+    },
+    "year": "سال",
+    "allYears": "تمام سال",
+    "yearLabel": "{year}",
+    "byLabel": "علاقے",
+    "by": {
+      "county": "کاؤنٹی کے لحاظ سے",
+      "constituency": "حلقۂ انتخاب کے لحاظ سے"
+    },
+    "total": "{year} میں {total, plural, one {# واقعہ} other {# واقعات}} درج",
+    "totalAll": "کل {total, plural, one {# واقعہ} other {# واقعات}} درج",
+    "count": "{count, plural, one {# واقعہ} other {# واقعات}}",
+    "noData": "کوئی ڈیٹا نہیں",
+    "loading": "لوڈ ہو رہا ہے…",
+    "error": "اعداد لوڈ نہیں ہو سکے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",
+    "retry": "دوبارہ کوشش کریں",
+    "legend": "واقعات",
+    "map": {
+      "region": "واقعات کا نقشہ",
+      "seeTable": "نقشے کے اعداد نیچے دی گئی جدول میں بھی ہیں۔",
+      "zoomIn": "بڑا کریں",
+      "zoomOut": "چھوٹا کریں",
+      "dublin": "ڈبلن",
+      "ireland": "پورا ملک",
+      "wheelHint": "نقشہ زوم کرنے کے لیے Ctrl دبا کر اسکرول کریں",
+      "wheelHintMac": "نقشہ زوم کرنے کے لیے ⌘ دبا کر اسکرول کریں",
+      "touchHint": "نقشہ ہلانے کے لیے دو انگلیاں استعمال کریں",
+      "boundaries": "حدود"
+    },
+    "table": {
+      "captionCounty": "کاؤنٹی کے لحاظ سے واقعات، {period}",
+      "captionConstituency": "حلقۂ انتخاب کے لحاظ سے واقعات، {period}",
+      "county": "کاؤنٹی",
+      "constituency": "حلقۂ انتخاب",
+      "count": "واقعات"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

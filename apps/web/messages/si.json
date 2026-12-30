@@ -171,5 +171,77 @@
     "done": "ඔබගේ දායකත්වය අවලංගු කළා; තවදුරටත් අපගේ ඊමේල් ලැබෙන්නේ නැත.",
     "resubscribe": "නැවත දායක වන්න",
     "invalid": "මෙම සබැඳිය වලංගු නැත."
+  },
+  "data": {
+    "title": "දත්ත",
+    "description": "අයර්ලන්තයේ චීන ජනයාට එරෙහි වෙනස්කම් කිරීම්, හිරිහැර, වෛරය සහ ප්‍රචණ්ඩත්වය පිළිබඳ සිදුවීම් — SCCI ස්වේච්ඡා සේවකයන් වාර්තා කළ, කවුන්ටිය සහ මැතිවරණ කොට්ඨාසය අනුව.",
+    "intro": "මෙම සංඛ්‍යා, අයර්ලන්තයේ චීන ජනයාට එරෙහි වෙනස්කම් කිරීම්, හිරිහැර, වෛරය සහ ප්‍රචණ්ඩත්වය පිළිබඳව SCCI ස්වේච්ඡා සේවකයන් දැනගෙන වාර්තා කළ සිදුවීම් ගණන් කරයි. බොහෝ සිදුවීම් කිසිදා වාර්තා නොවන බැවින් මෙම සංඛ්‍යා සියලු සිදුවීම් පෙන්වන්නේ නැත. වාර්තා ස්වාධීනව තහවුරු කර නැත.",
+    "helpLink": "ඔබට මෙවැනි සිදුවීමකට මුහුණ දීමට සිදු වූවාද? අප අමතන්න",
+    "tabs": {
+      "records": "අපගේ වාර්තා"
+    },
+    "year": "වර්ෂය",
+    "allYears": "සියලු වර්ෂ",
+    "yearLabel": "{year}",
+    "byLabel": "ප්‍රදේශ",
+    "by": {
+      "county": "කවුන්ටිය අනුව",
+      "constituency": "මැතිවරණ කොට්ඨාසය අනුව"
+    },
+    "total": "{year} දී සිදුවීම් {total} ක් වාර්තා විය",
+    "totalAll": "මුළු සිදුවීම් {total} ක් වාර්තා විය",
+    "count": "සිදුවීම් {count}",
+    "noData": "දත්ත නැත",
+    "loading": "පූරණය වෙමින්…",
+    "error": "සංඛ්‍යා පූරණය කළ නොහැකි විය. කරුණාකර පසුව නැවත උත්සාහ කරන්න.",
+    "retry": "නැවත උත්සාහ කරන්න",
+    "legend": "සිදුවීම්",
+    "map": {
+      "region": "සිදුවීම් සිතියම",
+      "seeTable": "සිතියමේ සංඛ්‍යා පහත වගුවේද ඇත.",
+      "zoomIn": "විශාල කරන්න",
+      "zoomOut": "කුඩා කරන්න",
+      "dublin": "ඩබ්ලින්",
+      "ireland": "මුළු රට",
+      "wheelHint": "සිතියම විශාලනය කිරීමට Ctrl ඔබාගෙන අනුචලනය කරන්න",
+      "wheelHintMac": "සිතියම විශාලනය කිරීමට ⌘ ඔබාගෙන අනුචලනය කරන්න",
+      "touchHint": "සිතියම ගෙනයාමට ඇඟිලි දෙකක් භාවිත කරන්න",
+      "boundaries": "මායිම්"
+    },
+    "table": {
+      "captionCounty": "කවුන්ටිය අනුව සිදුවීම්, {period}",
+      "captionConstituency": "මැතිවරණ කොට්ඨාසය අනුව සිදුවීම්, {period}",
+      "county": "කවුන්ටිය",
+      "constituency": "මැතිවරණ කොට්ඨාසය",
+      "count": "සිදුවීම්"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

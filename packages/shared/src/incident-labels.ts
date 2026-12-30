@@ -27,7 +27,8 @@ export interface IncidentLabels {
   gender: Record<Gender, string>;
 }
 
-const COUNTY_EN: Record<County, string> = {
+/** English county names. */
+export const COUNTY_NAMES_EN: Record<County, string> = {
   carlow: "Carlow",
   cavan: "Cavan",
   clare: "Clare",
@@ -58,10 +59,9 @@ const COUNTY_EN: Record<County, string> = {
 
 /** Chinese name with the English one, which volunteers see on maps and signs. */
 const withEnglish = (zh: Record<County, string>) =>
-  Object.fromEntries(Object.entries(zh).map(([k, v]) => [k, `${v}（${COUNTY_EN[k as County]}）`])) as Record<
-    County,
-    string
-  >;
+  Object.fromEntries(
+    Object.entries(zh).map(([k, v]) => [k, `${v}（${COUNTY_NAMES_EN[k as County]}）`]),
+  ) as Record<County, string>;
 
 const AGE_BANDS_TEXT = {
   "0_12": "0–12",
@@ -176,7 +176,7 @@ export const INCIDENT_LABELS: Record<AdminLocale, IncidentLabels> = {
     gender: { female: "女", male: "男", other: "其他", unknown: "性別不詳" },
   },
   en: {
-    counties: COUNTY_EN,
+    counties: COUNTY_NAMES_EN,
     timeOfDay: {
       morning: "Morning (6–12)",
       afternoon: "Afternoon (12–18)",

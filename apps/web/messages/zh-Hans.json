@@ -171,5 +171,77 @@
     "done": "已退订，你不会再收到我们的邮件。",
     "resubscribe": "重新订阅",
     "invalid": "这个退订链接无效。"
+  },
+  "data": {
+    "title": "数据",
+    "description": "SCCI 志愿者记录的、发生在爱尔兰的针对华人的歧视、骚扰、仇恨与暴力事件，按郡和国会选区统计。",
+    "intro": "这里统计的是 SCCI 志愿者了解并记录的、发生在爱尔兰的针对华人的歧视、骚扰、仇恨与暴力事件。很多事件没有被报告，因此这些数字不代表全部事件。记录未经独立核实。",
+    "helpLink": "遇到这类事件？联系我们",
+    "tabs": {
+      "records": "我们的记录"
+    },
+    "year": "年份",
+    "allYears": "全部年份",
+    "yearLabel": "{year} 年",
+    "byLabel": "地区",
+    "by": {
+      "county": "按郡",
+      "constituency": "按国会选区"
+    },
+    "total": "{year} 年共记录 {total} 起",
+    "totalAll": "共记录 {total} 起",
+    "count": "{count} 起",
+    "noData": "暂无数据",
+    "loading": "正在加载…",
+    "error": "数据暂时无法加载，请稍后再试。",
+    "retry": "重试",
+    "legend": "事件数量",
+    "map": {
+      "region": "袭击事件地图",
+      "seeTable": "地图中的数字也列在下方的表格中。",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "dublin": "都柏林",
+      "ireland": "全国",
+      "wheelHint": "按住 Ctrl 滚动以缩放地图",
+      "wheelHintMac": "按住 ⌘ 滚动以缩放地图",
+      "touchHint": "用两根手指移动地图",
+      "boundaries": "边界数据"
+    },
+    "table": {
+      "captionCounty": "{period}各郡事件数量",
+      "captionConstituency": "{period}各国会选区事件数量",
+      "county": "郡",
+      "constituency": "国会选区",
+      "count": "事件数量"
+    }
+  },
+  "counties": {
+    "carlow": "卡洛",
+    "cavan": "卡文",
+    "clare": "克莱尔",
+    "cork": "科克",
+    "donegal": "多尼戈尔",
+    "dublin": "都柏林",
+    "galway": "戈尔韦",
+    "kerry": "凯里",
+    "kildare": "基尔代尔",
+    "kilkenny": "基尔肯尼",
+    "laois": "莱伊什",
+    "leitrim": "利特里姆",
+    "limerick": "利默里克",
+    "longford": "朗福德",
+    "louth": "劳斯",
+    "mayo": "梅奥",
+    "meath": "米斯",
+    "monaghan": "莫纳亨",
+    "offaly": "奥法利",
+    "roscommon": "罗斯康芒",
+    "sligo": "斯莱戈",
+    "tipperary": "蒂珀雷里",
+    "waterford": "沃特福德",
+    "westmeath": "西米斯",
+    "wexford": "韦克斯福德",
+    "wicklow": "威克洛"
   }
 }

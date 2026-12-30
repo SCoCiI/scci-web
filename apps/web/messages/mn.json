@@ -171,5 +171,77 @@
     "done": "Таны бүртгэл цуцлагдлаа. Цаашид бидний имэйл ирэхгүй.",
     "resubscribe": "Дахин бүртгүүлэх",
     "invalid": "Энэ холбоос хүчингүй байна."
+  },
+  "data": {
+    "title": "Мэдээлэл",
+    "description": "SCCI-ийн сайн дурынхны бүртгэсэн, Ирландад хятад хүмүүсийн эсрэг гарсан ялгаварлан гадуурхалт, дарамт, үзэн ядалт, хүчирхийллийн тохиолдлууд, муж болон сонгуулийн тойргоор.",
+    "intro": "Эдгээр тоо нь SCCI-ийн сайн дурынхны мэдэж бүртгэсэн, Ирландад хятад хүмүүсийн эсрэг гарсан ялгаварлан гадуурхалт, дарамт, үзэн ядалт, хүчирхийллийн тохиолдлыг тоолсон болно. Олон тохиолдол мэдээлэгддэггүй тул эдгээр тоо бүх тохиолдлыг харуулахгүй. Бүртгэлийг бие даан баталгаажуулаагүй.",
+    "helpLink": "Ийм явдалтай тулгарсан уу? Бидэнтэй холбогдоно уу",
+    "tabs": {
+      "records": "Бидний бүртгэл"
+    },
+    "year": "Он",
+    "allYears": "Бүх он",
+    "yearLabel": "{year} он",
+    "byLabel": "Бүс нутаг",
+    "by": {
+      "county": "Мужаар",
+      "constituency": "Сонгуулийн тойргоор"
+    },
+    "total": "{year} онд {total} тохиолдол бүртгэгдсэн",
+    "totalAll": "Нийт {total} тохиолдол бүртгэгдсэн",
+    "count": "{count} тохиолдол",
+    "noData": "Мэдээлэл алга",
+    "loading": "Ачаалж байна…",
+    "error": "Тоог ачаалж чадсангүй. Дараа дахин оролдоно уу.",
+    "retry": "Дахин оролдох",
+    "legend": "Тохиолдлын тоо",
+    "map": {
+      "region": "Тохиолдлын газрын зураг",
+      "seeTable": "Газрын зураг дээрх тоо доорх хүснэгтэд мөн байна.",
+      "zoomIn": "Томруулах",
+      "zoomOut": "Жижигрүүлэх",
+      "dublin": "Дублин",
+      "ireland": "Улс даяар",
+      "wheelHint": "Газрын зургийг томруулахын тулд Ctrl дарж байгаад гүйлгэнэ үү",
+      "wheelHintMac": "Газрын зургийг томруулахын тулд ⌘ дарж байгаад гүйлгэнэ үү",
+      "touchHint": "Газрын зургийг хоёр хуруугаар хөдөлгөнө үү",
+      "boundaries": "Хил хязгаар"
+    },
+    "table": {
+      "captionCounty": "Мужаар тохиолдлын тоо, {period}",
+      "captionConstituency": "Сонгуулийн тойргоор тохиолдлын тоо, {period}",
+      "county": "Муж",
+      "constituency": "Сонгуулийн тойрог",
+      "count": "Тохиолдлын тоо"
+    }
+  },
+  "counties": {
+    "carlow": "Carlow",
+    "cavan": "Cavan",
+    "clare": "Clare",
+    "cork": "Cork",
+    "donegal": "Donegal",
+    "dublin": "Dublin",
+    "galway": "Galway",
+    "kerry": "Kerry",
+    "kildare": "Kildare",
+    "kilkenny": "Kilkenny",
+    "laois": "Laois",
+    "leitrim": "Leitrim",
+    "limerick": "Limerick",
+    "longford": "Longford",
+    "louth": "Louth",
+    "mayo": "Mayo",
+    "meath": "Meath",
+    "monaghan": "Monaghan",
+    "offaly": "Offaly",
+    "roscommon": "Roscommon",
+    "sligo": "Sligo",
+    "tipperary": "Tipperary",
+    "waterford": "Waterford",
+    "westmeath": "Westmeath",
+    "wexford": "Wexford",
+    "wicklow": "Wicklow"
   }
 }

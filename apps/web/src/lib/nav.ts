@@ -26,3 +26,12 @@ export const MAIN_NAV: NavItem[] = [
 export function isGroup(item: NavItem): item is { label: string; children: NavLink[] } {
   return "children" in item;
 }
+
+/** The navigation without the links whose features are hidden (SPEC-0008 §8.2). */
+export function visibleNav(hidden: readonly string[]): NavItem[] {
+  return MAIN_NAV.flatMap((item): NavItem[] => {
+    if (!isGroup(item)) return hidden.includes(item.href) ? [] : [item];
+    const children = item.children.filter((c) => !hidden.includes(c.href));
+    return children.length ? [{ ...item, children }] : [];
+  });
+}
