@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { exportEvent } from "../src/events/export.js";
 import { db, signedInUser, testApp } from "./helpers.js";
 
 // docs/prd/0005-upcoming-events.md, docs/spec/0004-upcoming-events.md §4–§7
@@ -351,12 +350,15 @@ describe("back-office list", () => {
 });
 
 describe("export for a custom page (SPEC-0004 §12)", () => {
-  it("exports a published event's public fields and every language, and refuses drafts", async () => {
+  it("downloads a published event's public fields and every language, for Admins only", async () => {
     const e = await published();
-    const result = await exportEvent(db, e.slug);
-    if (!result.ok) throw new Error(result.reason);
-    expect(result.id).toBe(e.id);
-    const out = result.event;
+    const url = `/api/admin/events/${e.id}/export`;
+    expect((await volunteer.call("GET", url)).statusCode).toBe(403);
+
+    const res = await admin.call("GET", url);
+    expect(res.statusCode, res.body).toBe(200);
+    expect(res.headers["content-disposition"]).toBe(`attachment; filename="${e.slug}.json"`);
+    const out = res.json();
     expect(out.format).toBe("scci-event/1");
     expect(out.slug).toBe(e.slug);
     expect(out.city).toBe("dublin");
@@ -364,11 +366,14 @@ describe("export for a custom page (SPEC-0004 §12)", () => {
     expect(Object.keys(out.translations)).toEqual(["en", "zh-Hans"]);
     expect(out.translations["zh-Hans"]).toMatchObject({ title: "悼念集会", place: "GPO" });
     // Nothing internal: no ids, accounts, status or version.
-    expect(JSON.stringify(out)).not.toContain(e.id);
+    expect(res.body).not.toContain(e.id);
     expect(out).not.toHaveProperty("status");
+    const log = await db.auditLog.findFirst({ where: { action: "event.exported" }, orderBy: { id: "desc" } });
+    expect(log?.targetId).toBe(e.id);
+  });
 
+  it("refuses drafts", async () => {
     const draft = await create(volunteer);
-    expect(await exportEvent(db, draft.slug)).toEqual({ ok: false, reason: "not_published" });
-    expect(await exportEvent(db, `missing-${uniq()}`)).toEqual({ ok: false, reason: "not_found" });
+    expect((await admin.call("GET", `/api/admin/events/${draft.id}/export`)).statusCode).toBe(409);
   });
 });

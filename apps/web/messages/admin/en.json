@@ -328,6 +328,11 @@
     "compareWith": "Compare with",
     "showInPast": "Show in past events",
     "hiddenFromPast": "Hidden from past events",
+    "customPage": {
+      "title": "Custom page",
+      "hint": "Download this event's text and poster details as a JSON file, for a developer to build a custom past-event page from.",
+      "download": "Export JSON"
+    },
     "lastEdited": "Edited by {name}, {time}",
     "sections": {
       "shared": "Details (shared by all languages)"

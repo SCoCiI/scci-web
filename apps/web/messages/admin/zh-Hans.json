@@ -328,6 +328,11 @@
     "compareWith": "对照语言",
     "showInPast": "在过往活动中展示",
     "hiddenFromPast": "不在过往活动中展示",
+    "customPage": {
+      "title": "定制页面",
+      "hint": "把活动的文字与海报信息下载为 JSON 文件，交给开发人员制作定制的过往活动页面。",
+      "download": "导出 JSON"
+    },
     "lastEdited": "{name} 修改于 {time}",
     "sections": {
       "shared": "基本信息（所有语言共用）"

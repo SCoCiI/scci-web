@@ -1,7 +1,7 @@
-// Turns an event exported with `export-event` into the skeleton of a custom past-event page
+// Turns an event exported from the back office (the event page, "Export JSON") into the skeleton of a custom past-event page
 // (SPEC-0004 §12, PRD-0005 §7.3): content/events/<path>/event.ts, detail.ts and body/<locale>.mdx,
 // the poster as the cover image, and the entries in content/events/index.ts and details.ts.
-// Usage: pnpm --filter @scci/web event:scaffold <file.json> [--media-base <url>] [--force]
+// Usage: pnpm --filter @scci/web event:scaffold <file.json> [--force]
 // Runs under plain Node 24 (type stripping), so imports name the .ts files.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -23,7 +23,6 @@ const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    "media-base": { type: "string", default: "https://media.scci.ie" },
     force: { type: "boolean", default: false },
   },
 });
@@ -31,7 +30,7 @@ const fail = (message: string): never => {
   console.error(message);
   process.exit(1);
 };
-const file = positionals[0] ?? fail("usage: event:scaffold <file.json> [--media-base <url>] [--force]");
+const file = positionals[0] ?? fail("usage: event:scaffold <file.json> [--force]");
 
 // pnpm --filter runs in apps/web; read the file relative to where the command was typed.
 const path = resolve(process.env.INIT_CWD ?? process.cwd(), file);
@@ -46,7 +45,7 @@ mkdirSync(join(dir, "body"), { recursive: true });
 // The poster becomes the cover and hero image, served from public/ like other custom pages.
 let cover: Cover | null = null;
 if (e.poster) {
-  const url = `${values["media-base"].replace(/\/$/, "")}/${e.poster.key}`;
+  const url = e.poster.url;
   const res = await fetch(url);
   if (!res.ok) fail(`${url}: HTTP ${res.status}`);
   const images = join(web, "public/events", e.slug);

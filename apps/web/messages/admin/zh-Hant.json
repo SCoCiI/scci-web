@@ -328,6 +328,11 @@
     "compareWith": "對照語言",
     "showInPast": "在過往活動中顯示",
     "hiddenFromPast": "不在過往活動中顯示",
+    "customPage": {
+      "title": "客製頁面",
+      "hint": "將活動的文字與海報資訊下載為 JSON 檔案，交給開發人員製作客製的過往活動頁面。",
+      "download": "匯出 JSON"
+    },
     "lastEdited": "{name} 修改於 {time}",
     "sections": {
       "shared": "基本資訊（所有語言共用）"

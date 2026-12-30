@@ -7,7 +7,7 @@
  * workspace packages' TypeScript sources.
  */
 
-/** The JSON printed by `export-event` (apps/api/src/events/export.ts). */
+/** The JSON downloaded from the back office (apps/api/src/events/export.ts). */
 export interface ExportedEvent {
   format: "scci-event/1";
   slug: string;
@@ -17,7 +17,7 @@ export interface ExportedEvent {
   address: string | null;
   mapUrl: string | null;
   registrationUrl: string | null;
-  poster: { key: string; width: number; height: number } | null;
+  poster: { key: string; url: string; width: number; height: number } | null;
   translations: Record<
     string,
     { title: string; place: string; summary: string; body: string; posterAlt: string }
@@ -35,7 +35,7 @@ const SLUG = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Checks the parts the skeleton relies on; returns the first problem, or null. */
 export function checkExport(value: unknown): string | null {
   const e = value as Partial<ExportedEvent> | null;
-  if (!e || typeof e !== "object" || e.format !== "scci-event/1") return "not an export-event file";
+  if (!e || typeof e !== "object" || e.format !== "scci-event/1") return "not an exported event file";
   if (typeof e.slug !== "string" || !SLUG.test(e.slug)) return "invalid path";
   if (typeof e.startsAt !== "string" || Number.isNaN(Date.parse(e.startsAt))) return "invalid start time";
   if (!e.city) return "no city";
