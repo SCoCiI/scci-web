@@ -348,13 +348,33 @@ Cloudflare 账号下的 R2 将来还会存放其他网站的文件，因此按�
 
 `deploy.sh` 读取后写入 `/opt/scci/.env`。
 
-## 12. 维护脚本
+## 12. 定制页面工具
 
-| 脚本 | 作用 |
-|---|---|
-| `export-event <路径>` | 把活动的共用信息与各语言文字输出为 JSON（标准输出），供定制页面使用 |
+### 12.1 后台导出
 
-本地脚本 `pnpm --filter @scci/web event:scaffold <JSON 文件>`：在 `apps/web/content/events/<路径>/` 生成 `event.ts`、`detail.ts` 骨架与 `body/<语言>.mdx`（正文 Markdown 原样写入），并从 `media.scci.ie` 下载海报作为封面；之后运行 `pnpm gen:event-slugs`。
+- 活动编辑页的「定制页面」卡片，按钮「导出 JSON」：Admin 及以上（`event:publish`）可见，只对发布过的活动（已发布或已下线）显示。
+- 接口 `GET /api/admin/events/:id/export`：草稿与待审核的活动返回 409；返回附件 `<路径>.json`（`Cache-Control: no-store`）。
+- 只输出访客本来就能看到的内容：`format`（固定为 `scci-event/1`）、路径、开始与结束时间、城市、地址、地图与报名链接、海报（对象名、公开地址与尺寸）、各语言的标题、地点、简介、正文与海报替代文字。不含 ID、状态、版本号与账号信息。
+- 写入操作日志 `event.exported`（后台显示「导出用于定制页面」）。
+- 实现：`apps/api/src/events/export.ts`。
+
+### 12.2 `event:scaffold`（本地）
+
+```sh
+pnpm --filter @scci/web event:scaffold <路径>.json [--force]
+pnpm gen:event-slugs && pnpm format
+```
+
+- 以 Node 24 直接运行 TypeScript（`apps/web/scripts/event-scaffold.ts`）；生成代码的纯函数在 `apps/web/src/lib/event-scaffold.ts`，有单元测试。
+- 在 `apps/web/content/events/<路径>/` 生成：
+  - `event.ts`：列表信息。日期取爱尔兰时间的开始日期；20 种语言都要填（PRD-0003 §2），活动没有的语言先复制英文并标注 `TODO`。
+  - `detail.ts`：详情页骨架，媒体报道、社交媒体、致谢、照片均为空，只为活动已有的语言生成。
+  - `body/<语言>.mdx`：正文 Markdown 原样写入；MDX 中有特殊含义的 `{`、`}`、`<` 加反斜杠转义（正文是 §5 的子集，没有 HTML 与代码）。
+- 海报从导出文件中的公开地址（生产为 `media.scci.ie`）下载到 `apps/web/public/events/<路径>/cover.webp`，作为封面与头图；没有海报时留下占位路径并标注 `TODO`。
+- 在 `content/events/index.ts` 与 `details.ts` 中登记该活动（已登记则不重复）。
+- 目录已存在时拒绝覆盖，除非加 `--force`。
+- 之后运行 `pnpm gen:event-slugs` 更新保留路径清单（§4.4），再按需补充照片、媒体报道等，通过 PR 发布（PRD-0005 §7.3）。
+- 定制页面的照片都放在代码仓库的 `apps/web/public/events/<路径>/`，随网站镜像部署，不放 R2，无需手动上传（§10.3 的 `past-events/` 目录仍只是预留）。
 
 ## 13. 测试
 
@@ -390,4 +410,4 @@ Cloudflare 账号下的 R2 将来还会存放其他网站的文件，因此按�
 2. **后台页面**：列表、编辑器（Tiptap）、多语言标签、对照、自动保存、预览、审核流程；操作日志文案；端到端测试。
 3. **公开页面**：未来活动列表与详情、`.ics`、失效接口与缓存、城市名称 20 种语言、过往活动合并；端到端测试。
 4. **海报**：媒体存储（本地 / R2）、上传与处理、后台上传组件、公开页面头图、Nginx 与部署配置。
-5. **定制页面工具**：`export-event`、`event:scaffold`。
+5. **定制页面工具**：后台「导出 JSON」、`event:scaffold`。

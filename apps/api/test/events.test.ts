@@ -348,3 +348,32 @@ describe("back-office list", () => {
     expect((await admin.call("GET", "/api/admin/events/pending-count")).json().count).toBeGreaterThan(0);
   });
 });
+
+describe("export for a custom page (SPEC-0004 §12)", () => {
+  it("downloads a published event's public fields and every language, for Admins only", async () => {
+    const e = await published();
+    const url = `/api/admin/events/${e.id}/export`;
+    expect((await volunteer.call("GET", url)).statusCode).toBe(403);
+
+    const res = await admin.call("GET", url);
+    expect(res.statusCode, res.body).toBe(200);
+    expect(res.headers["content-disposition"]).toBe(`attachment; filename="${e.slug}.json"`);
+    const out = res.json();
+    expect(out.format).toBe("scci-event/1");
+    expect(out.slug).toBe(e.slug);
+    expect(out.city).toBe("dublin");
+    expect(out.poster).toBeNull();
+    expect(Object.keys(out.translations)).toEqual(["en", "zh-Hans"]);
+    expect(out.translations["zh-Hans"]).toMatchObject({ title: "悼念集会", place: "GPO" });
+    // Nothing internal: no ids, accounts, status or version.
+    expect(res.body).not.toContain(e.id);
+    expect(out).not.toHaveProperty("status");
+    const log = await db.auditLog.findFirst({ where: { action: "event.exported" }, orderBy: { id: "desc" } });
+    expect(log?.targetId).toBe(e.id);
+  });
+
+  it("refuses drafts", async () => {
+    const draft = await create(volunteer);
+    expect((await admin.call("GET", `/api/admin/events/${draft.id}/export`)).statusCode).toBe(409);
+  });
+});

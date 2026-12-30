@@ -308,7 +308,7 @@ Better Auth 自带的 `haveIBeenPwned` 插件在查询服务不可用时会拒�
 
 ## 12. 维护脚本
 
-在 EC2 上通过 Session Manager 执行：`docker compose run --rm migrate pnpm script <名称> …`
+在 EC2 上通过 Session Manager 执行：`docker compose --profile tools run --rm migrate node dist/scripts/<名称>.js …`
 
 | 脚本 | 作用 |
 |---|---|

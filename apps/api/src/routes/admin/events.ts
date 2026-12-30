@@ -25,6 +25,7 @@ import { randomBytes } from "node:crypto";
 import type { Auth } from "../../auth/auth.js";
 import { requirePermission, requireUser, type CurrentUser } from "../../auth/session.js";
 import { writeAudit, type AuditAction } from "../../audit/audit.js";
+import { canExport, exportEvent } from "../../events/export.js";
 import { checkBody } from "../../events/markdown.js";
 import { POSTER_MAX_BYTES, PosterError, processPoster } from "../../events/poster.js";
 import type { Revalidate } from "../../events/revalidate.js";
@@ -363,6 +364,26 @@ export const eventsRoutes: FastifyPluginAsync<Deps> = async (
     if (!event) return;
     return detail(event);
   });
+
+  /**
+   * Downloads the event as JSON for a custom past-event page (SPEC-0004 §12): an Admin hands the
+   * file to the developer, who runs `pnpm --filter @scci/web event:scaffold <file>`.
+   */
+  app.get(
+    "/api/admin/events/:id/export",
+    { preHandler: requirePermission("event:publish") },
+    async (request, reply) => {
+      const event = await found(request, reply);
+      if (!event) return;
+      if (!canExport(event)) return sendError(reply, 409, "INVALID_STATE");
+      await writeAudit(db, { ...auditBase(request), action: "event.exported", targetId: event.id });
+      return reply
+        .header("content-type", "application/json; charset=utf-8")
+        .header("content-disposition", `attachment; filename="${event.slug}.json"`)
+        .header("cache-control", "no-store")
+        .send(`${JSON.stringify(exportEvent(event, mediaBaseUrl), null, 2)}\n`);
+    },
+  );
 
   // ── Writing ──────────────────────────────────────────────────────────────────────
 

@@ -581,6 +581,21 @@ export function EventEditor({ id, me }: { id: string; me: Me }) {
         </Card>
       )}
 
+      {canPublish && (event.status === "published" || event.status === "unpublished") && (
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="font-medium text-neutral-900">{t("customPage.title")}</p>
+              <p className="text-sm text-neutral-600">{t("customPage.hint")}</p>
+            </div>
+            {/* A same-origin download link sends the session cookie; the API answers with an attachment. */}
+            <a href={`/api/admin/events/${event.id}/export`} download className={secondaryButton}>
+              {t("customPage.download")}
+            </a>
+          </div>
+        </Card>
+      )}
+
       {event.status === "draft" && !event.publishedAt && editable && (
         <div>
           <button
