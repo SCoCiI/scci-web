@@ -29,8 +29,9 @@ export function SiteFooter() {
           <p>{t("emergency")}</p>
         </div>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <div>
+        {/* Names on the left at their own width; the links centred in the space that is left. */}
+        <div className="mt-10 flex flex-col gap-10 md:flex-row md:items-start">
+          <div className="md:shrink-0">
             <p lang="ga" className="font-semibold">
               {ORG.names.ga}
             </p>
@@ -43,8 +44,8 @@ export function SiteFooter() {
           </div>
 
           {/* No visible heading; screen readers still hear the group's name. Two columns everywhere. */}
-          <nav aria-label={t("linksHeading")}>
-            <ul className="grid grid-cols-2 gap-x-4">
+          <nav aria-label={t("linksHeading")} className="md:flex md:flex-1 md:justify-center">
+            <ul className="grid w-fit grid-cols-2 gap-x-12">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="inline-flex min-h-11 items-center hover:underline">
