@@ -286,10 +286,10 @@
         "ethnicityHeader": "Etnik",
         "asianNote": "Tinjauan ini meletakkan orang Cina bersama latar belakang Asia lain (seperti India) dan tidak menunjukkan orang Cina secara berasingan.",
         "settingsTitle": "Mengikut situasi: orang Asia dan semua orang",
-        "settingsBase": "Daripada semua responden, termasuk yang tidak berkaitan dengan situasi itu (contohnya yang tidak bekerja).",
+        "settingsBase": "Dikira daripada semua responden, termasuk yang tidak berkaitan dengan situasi itu (contohnya yang tidak bekerja), jadi angkanya kelihatan rendah.",
         "settingHeader": "Situasi",
         "actionsTitle": "Tindakan selepas mengalami diskriminasi",
-        "actionsBase": "Daripada orang yang pernah mengalami diskriminasi.",
+        "actionsBase": "Dikira hanya dalam kalangan orang yang pernah mengalami diskriminasi.",
         "actionHeader": "Tindakan"
       },
       "crime": {

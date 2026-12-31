@@ -286,10 +286,10 @@
         "ethnicityHeader": "Ethnicity",
         "asianNote": "The survey groups Chinese people with other Asian backgrounds (such as Indian); it does not show Chinese people separately.",
         "settingsTitle": "By setting: Asian people and everyone",
-        "settingsBase": "Out of all respondents, including those to whom a setting does not apply (for example, people not in work).",
+        "settingsBase": "Worked out over all respondents, including people a setting does not apply to (for example, people not in work), so the figures look low.",
         "settingHeader": "Setting",
         "actionsTitle": "What people did after experiencing discrimination",
-        "actionsBase": "Out of the people who experienced discrimination.",
+        "actionsBase": "Worked out only among the people who experienced discrimination.",
         "actionHeader": "Action"
       },
       "crime": {

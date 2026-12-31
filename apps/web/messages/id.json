@@ -286,10 +286,10 @@
         "ethnicityHeader": "Etnis",
         "asianNote": "Survei ini menggolongkan orang Tionghoa bersama latar belakang Asia lain (seperti India) dan tidak menampilkan orang Tionghoa secara terpisah.",
         "settingsTitle": "Menurut situasi: orang Asia dan semua orang",
-        "settingsBase": "Dari seluruh responden, termasuk yang tidak terkait dengan situasi tersebut (misalnya yang tidak bekerja).",
+        "settingsBase": "Dihitung dari seluruh responden, termasuk yang tidak terkait dengan situasi tersebut (misalnya yang tidak bekerja), sehingga angkanya tampak rendah.",
         "settingHeader": "Situasi",
         "actionsTitle": "Tindakan setelah mengalami diskriminasi",
-        "actionsBase": "Dari orang yang pernah mengalami diskriminasi.",
+        "actionsBase": "Dihitung hanya di antara orang yang pernah mengalami diskriminasi.",
         "actionHeader": "Tindakan"
       },
       "crime": {
