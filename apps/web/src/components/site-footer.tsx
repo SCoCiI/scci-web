@@ -1,10 +1,9 @@
 import { useTranslations } from "next-intl";
-import { Mail, Phone } from "lucide-react";
-import { InstagramIcon } from "./icons/instagram-icon";
+import { Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ORG } from "@/lib/site";
 
-// docs/prd/0001-site-shell.md §4
+// docs/prd/0001-site-shell.md §4; the contact details live on the contact page (PRD-0008 §5).
 export function SiteFooter() {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
@@ -30,7 +29,7 @@ export function SiteFooter() {
           <p>{t("emergency")}</p>
         </div>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-3">
+        <div className="mt-10 grid gap-10 md:grid-cols-2">
           <div>
             <p lang="ga" className="font-semibold">
               {ORG.names.ga}
@@ -41,34 +40,6 @@ export function SiteFooter() {
             <p lang="zh-Hans" className="mt-1 text-white/85">
               {ORG.names.zh}
             </p>
-          </div>
-
-          <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">
-              {t("contactHeading")}
-            </h2>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <a
-                  href={`mailto:${ORG.email}`}
-                  className="inline-flex min-h-11 items-center gap-2 break-all hover:underline"
-                >
-                  <Mail className="size-4 shrink-0" aria-hidden />
-                  {ORG.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={ORG.instagram.url}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className="inline-flex min-h-11 items-center gap-2 break-all hover:underline"
-                >
-                  <InstagramIcon className="size-4 shrink-0" />
-                  {ORG.instagram.handle}
-                </a>
-              </li>
-            </ul>
           </div>
 
           <div>

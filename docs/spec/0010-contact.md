@@ -44,6 +44,9 @@
 | WhatsApp 社区 | 「加入 WhatsApp 社区」，新标签页打开 | 「二维码」 |
 
 
+- 邮箱地址、Instagram 账号与弹窗中的链接标为从左往右（`dir="ltr"`），否则在乌尔都语页面上「@」会跑到末尾；链接本身仍靠卡片的起始边（`self-start`）。
+- 简体、繁体中文写作「WhatsApp 社群」，与 WhatsApp 中文界面的用词一致（PRD 中的「社区」指同一事物）。
+
 图标：邮箱用 lucide 的 `Mail`；Instagram 沿用 `components/icons/instagram-icon.tsx`；WhatsApp 新增同样写法的 `whatsapp-icon.tsx`（单色内联 SVG，`aria-hidden`）。
 
 ### 3.3 复制邮箱（`components/contact/copy-button.tsx`，客户端组件）
@@ -59,6 +62,7 @@
 - **弹窗**（`components/contact/qr-dialog.tsx`，客户端组件，`@radix-ui/react-dialog`）：
   - 内容：渠道名称（标题）、二维码（约 240 px，`role="img"`，`aria-label` 为「{渠道} 的二维码」）、链接文字、提示「用手机相机扫描二维码」。
   - 关闭按钮、Esc、点击弹窗外部都可以关闭；打开时焦点移到弹窗，关闭后回到「二维码」按钮（Radix 默认行为）。
+  - 生成的 `<svg>` 带 `aria-hidden`，读屏软件只读外层的「{渠道} 的二维码」，不会把同一个二维码读成两张图片。
   - SVG 字符串由服务器组件作为属性传入，用 `dangerouslySetInnerHTML` 插入：内容只来自站点配置中的链接，经 `qrcode` 生成，不含用户输入。
 
 ### 3.5 分享与搜索

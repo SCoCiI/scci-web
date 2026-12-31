@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "Trong trường hợp khẩn cấp, hãy gọi 999 hoặc 112. Ủy ban không thay thế cảnh sát hay các dịch vụ khẩn cấp.",
-    "contactHeading": "Liên hệ",
     "linksHeading": "Liên kết",
     "privacy": "Chính sách quyền riêng tư",
     "terms": "Điều khoản sử dụng",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "Liên hệ",
+    "intro": "Chúng tôi là một nhóm tình nguyện viên. Chúng tôi sẽ trả lời sớm nhất có thể, nhưng có thể mất vài ngày. Chúng tôi có thể trả lời bằng tiếng Trung hoặc tiếng Anh.",
+    "email": "Email",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Không sao chép được. Vui lòng sao chép thủ công.",
+    "whatsapp": "Cộng đồng WhatsApp",
+    "joinWhatsapp": "Tham gia cộng đồng WhatsApp",
+    "qr": "Mã QR",
+    "qrImage": "Mã QR của {channel}",
+    "qrHint": "Quét mã QR bằng camera điện thoại.",
+    "close": "Đóng"
   },
   "notFound": {
     "title": "Không tìm thấy trang",

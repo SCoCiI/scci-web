@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "In an emergency, call 999 or 112. The Committee does not replace the police or emergency services.",
-    "contactHeading": "Contact",
     "linksHeading": "Links",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "We are a team of volunteers. We reply as soon as we can, but it may take a few days. We can reply in Chinese or English.",
+    "email": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Please copy it by hand.",
+    "whatsapp": "WhatsApp community",
+    "joinWhatsapp": "Join the WhatsApp community",
+    "qr": "QR code",
+    "qrImage": "QR code for {channel}",
+    "qrHint": "Scan the QR code with your phone camera.",
+    "close": "Close"
   },
   "notFound": {
     "title": "Page not found",

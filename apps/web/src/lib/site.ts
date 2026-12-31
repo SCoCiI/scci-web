@@ -10,6 +10,14 @@ export const ORG = {
     handle: "@safetycommitteeofchineseie",
     url: "https://www.instagram.com/safetycommitteeofchineseie",
   },
+  /**
+   * Invite link of the WhatsApp community (PRD-0008 §4, SPEC-0010 §2). New members need an admin's
+   * approval. If an admin resets the link in WhatsApp, change it here; the QR code follows.
+   * Links here never carry share or tracking parameters.
+   */
+  whatsapp: {
+    url: "https://chat.whatsapp.com/BCppUDeAdOIG8P2rHelNNC",
+  },
   siteUrl: "https://scci.ie",
 } as const;
 

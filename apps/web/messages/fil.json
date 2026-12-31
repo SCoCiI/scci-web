@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "Sa emergency, tumawag sa 999 o 112. Hindi pinapalitan ng Komite ang pulisya o mga serbisyong pang-emergency.",
-    "contactHeading": "Makipag-ugnayan",
     "linksHeading": "Mga link",
     "privacy": "Patakaran sa privacy",
     "terms": "Mga tuntunin ng paggamit",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "Makipag-ugnayan sa amin",
+    "intro": "Isa kaming grupo ng mga boluntaryo. Sasagot kami sa lalong madaling panahon, pero maaaring abutin ng ilang araw. Makakasagot kami sa Chinese o Ingles.",
+    "email": "Email",
+    "copy": "Kopyahin",
+    "copied": "Nakopya na",
+    "copyFailed": "Hindi makopya. Pakikopya nang mano-mano.",
+    "whatsapp": "Komunidad sa WhatsApp",
+    "joinWhatsapp": "Sumali sa komunidad sa WhatsApp",
+    "qr": "QR code",
+    "qrImage": "QR code ng {channel}",
+    "qrHint": "I-scan ang QR code gamit ang camera ng iyong telepono.",
+    "close": "Isara"
   },
   "notFound": {
     "title": "Hindi nahanap ang pahina",

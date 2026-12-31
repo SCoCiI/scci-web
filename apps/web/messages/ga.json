@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "I gcás éigeandála, glaoigh ar 999 nó 112. Ní ghlacann an Coiste áit na nGardaí ná na seirbhísí éigeandála.",
-    "contactHeading": "Teagmháil",
     "linksHeading": "Naisc",
     "privacy": "Beartas príobháideachta",
     "terms": "Téarmaí úsáide",
     "copyright": "© {year} Coiste Sábháilteachta na Síneach in Éirinn"
+  },
+  "contact": {
+    "title": "Déan teagmháil linn",
+    "intro": "Is foireann oibrithe deonacha muid. Freagróimid chomh luath agus is féidir, ach d'fhéadfadh cúpla lá a bheith i gceist. Is féidir linn freagairt i Sínis nó i mBéarla.",
+    "email": "Ríomhphost",
+    "copy": "Cóipeáil",
+    "copied": "Cóipeáilte",
+    "copyFailed": "Níorbh fhéidir é a chóipeáil. Cóipeáil de láimh é, le do thoil.",
+    "whatsapp": "Pobal WhatsApp",
+    "joinWhatsapp": "Bí páirteach i bpobal WhatsApp",
+    "qr": "Cód QR",
+    "qrImage": "Cód QR do {channel}",
+    "qrHint": "Scan an cód QR le ceamara do ghutháin.",
+    "close": "Dún"
   },
   "notFound": {
     "title": "Níor aimsíodh an leathanach",

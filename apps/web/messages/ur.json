@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "ہنگامی صورت میں 999 یا 112 پر کال کریں۔ کمیٹی پولیس یا ہنگامی خدمات کی جگہ نہیں لیتی۔",
-    "contactHeading": "رابطہ",
     "linksHeading": "روابط",
     "privacy": "رازداری کی پالیسی",
     "terms": "استعمال کی شرائط",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "ہم سے رابطہ کریں",
+    "intro": "ہم رضاکاروں کی ٹیم ہیں۔ ہم جلد از جلد جواب دیتے ہیں، لیکن اس میں چند دن لگ سکتے ہیں۔ ہم چینی یا انگریزی میں جواب دے سکتے ہیں۔",
+    "email": "ای میل",
+    "copy": "کاپی کریں",
+    "copied": "کاپی ہو گیا",
+    "copyFailed": "کاپی نہیں ہو سکا۔ براہِ کرم خود کاپی کریں۔",
+    "whatsapp": "WhatsApp کمیونٹی",
+    "joinWhatsapp": "WhatsApp کمیونٹی میں شامل ہوں",
+    "qr": "QR کوڈ",
+    "qrImage": "{channel} کا QR کوڈ",
+    "qrHint": "اپنے فون کے کیمرے سے QR کوڈ اسکین کریں۔",
+    "close": "بند کریں"
   },
   "notFound": {
     "title": "صفحہ نہیں ملا",
