@@ -10,7 +10,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   const links = [
-    { href: "/declaration", label: nav("declaration") },
+    { href: "/about", label: nav("aboutUs") },
     { href: "/contact", label: nav("contact") },
     { href: "/privacy", label: t("privacy") },
     { href: "/terms", label: t("terms") },
