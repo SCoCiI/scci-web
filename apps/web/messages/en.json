@@ -16,6 +16,8 @@
     "past": "Past events",
     "help": "Get help",
     "data": "Data",
+    "reports": "Community reports",
+    "statistics": "Official statistics",
     "joinUs": "Join us",
     "contact": "Contact",
     "subscribe": "Subscribe",
@@ -30,11 +32,24 @@
   },
   "footer": {
     "emergency": "In an emergency, call 999 or 112. The Committee does not replace the police or emergency services.",
-    "contactHeading": "Contact",
     "linksHeading": "Links",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "We can reply in Chinese or English.",
+    "email": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Please copy it by hand.",
+    "whatsapp": "WhatsApp community",
+    "joinWhatsapp": "Join the WhatsApp community",
+    "qr": "QR code",
+    "qrImage": "QR code for {channel}",
+    "qrHint": "Scan the QR code with your phone camera.",
+    "close": "Close"
   },
   "notFound": {
     "title": "Page not found",
@@ -174,11 +189,17 @@
   },
   "data": {
     "title": "Data",
-    "description": "Incidents of discrimination, harassment, hate and violence against Chinese people in Ireland recorded by SCCI volunteers, by county and constituency.",
+    "description": "Data on discrimination, harassment and violence affecting Chinese people in Ireland: SCCI's records and public statistics from the Central Statistics Office (CSO).",
     "intro": "These figures count incidents of discrimination, harassment, hate and violence against Chinese people in Ireland that SCCI volunteers have learned of and recorded. Many incidents are never reported, so the figures do not show every incident.",
     "helpLink": "Experienced an incident like this? Report it to us",
     "tabs": {
-      "records": "Our records"
+      "records": "Community reports",
+      "public": "Official statistics"
+    },
+    "statistics": {
+      "discrimination": "Discrimination",
+      "crime": "Crime",
+      "population": "Appendix: Asian population"
     },
     "year": "Year",
     "allYears": "All years",
@@ -214,6 +235,101 @@
       "county": "County",
       "constituency": "Constituency",
       "count": "Incidents"
+    },
+    "public": {
+      "intro": "The figures below come from the Central Statistics Office (CSO).",
+      "caveatEthnicity": "CSO crime statistics do not record the ethnicity of victims, so they cannot show how many crimes target Chinese or Asian people. Figures on ethnicity come from the CSO's survey on discrimination.",
+      "caveatReported": "Crime statistics only include crimes reported to and recorded by the Gardaí. Many crimes are never reported, so the real numbers are higher. Figures may also be revised as investigations progress.",
+      "unavailable": "These figures are not available at the moment.",
+      "source": "Source: CSO tables",
+      "updated": "updated {date}",
+      "licence": "Data from the <cso>Central Statistics Office (CSO)</cso>, published under the <licence>CC BY 4.0</licence> licence.",
+      "showTable": "Show data table",
+      "series": {
+        "asian": "Asian",
+        "all": "Everyone"
+      },
+      "ethnicity": {
+        "all": "Everyone",
+        "white-irish": "White Irish",
+        "traveller-roma": "Irish Travellers and Roma",
+        "other-white": "Other White",
+        "asian": "Asian (incl. Chinese)",
+        "black": "Black",
+        "other": "Other ethnic backgrounds"
+      },
+      "setting": {
+        "workplace": "At work",
+        "job-seeking": "Looking for work",
+        "social": "Shops, pubs, restaurants and leisure",
+        "financial": "Banks and financial services",
+        "education": "Education",
+        "housing": "Housing",
+        "health": "Health services",
+        "transport": "Transport",
+        "public-services": "Other public services",
+        "garda": "Dealing with the Gardaí"
+      },
+      "action": {
+        "verbal": "Spoke up",
+        "written": "Took written action",
+        "complaint": "Made an official complaint",
+        "garda": "Contacted the Gardaí",
+        "legal": "Took legal action",
+        "none": "Took no action"
+      },
+      "discrimination": {
+        "title": "Experience of discrimination",
+        "overallTitle": "By ethnicity",
+        "lead": "Share of people aged 18 and over who experienced discrimination in the two years before the {year} survey.",
+        "share": "Share",
+        "ethnicityHeader": "Ethnicity",
+        "asianNote": "The survey groups Chinese people with other Asian backgrounds (such as Indian); it does not show Chinese people separately.",
+        "settingsTitle": "By setting: Asian people and everyone",
+        "settingsBase": "Worked out over all respondents, including people a setting does not apply to (for example, people not in work).",
+        "settingHeader": "Setting",
+        "actionsTitle": "What people did after experiencing discrimination",
+        "actionsBase": "Worked out only among the people who experienced discrimination.",
+        "actionHeader": "Action"
+      },
+      "crime": {
+        "title": "Assaults, harassment and threats",
+        "lead": "Incidents recorded by the Gardaí in the whole country each year (CSO recorded crime statistics).",
+        "category": "Type",
+        "partial": "up to quarter {quarters}",
+        "partialNote": "The hollow point and dashed line: {year} is not complete yet (up to quarter {quarters}).",
+        "yearHeader": "Year",
+        "countHeader": "Incidents",
+        "categories": {
+          "all": "All assaults, harassment and threats",
+          "assault-harm": "Assault causing harm",
+          "assault-other": "Other assault",
+          "harassment": "Harassment",
+          "threats": "Threats to kill or cause serious harm"
+        }
+      },
+      "divisions": {
+        "title": "By Garda division",
+        "lead": "Incidents recorded in each Garda division in the chosen year.",
+        "partialYear": "{year} (up to quarter {quarters})",
+        "region": "Map of incidents by Garda division",
+        "legend": "Incidents",
+        "approx": "Division boundaries are approximate: the CSO has not published the current boundaries, so the map joins the older ones.",
+        "gap": "The national total is slightly higher than the sum of the divisions, because some incidents are not assigned to a division.",
+        "noRate": "Divisions with more people naturally have more incidents; the numbers do not compare how safe places are.",
+        "caption": "Incidents by Garda division, {year}: {category}",
+        "divisionHeader": "Garda division"
+      },
+      "population": {
+        "title": "Where Asian people live",
+        "national": "In the {year} census, {asian} people in Ireland were of Asian background, including {chinese} of Chinese background.",
+        "note": "Shown as background for the numbers on this page; no rates are calculated from it.",
+        "region": "Map of the Asian population by county",
+        "legend": "People",
+        "caption": "Asian population by county, {year} census",
+        "asianHeader": "Asian population",
+        "shareHeader": "Share of population"
+      }
     }
   },
   "counties": {
@@ -243,5 +359,15 @@
     "westmeath": "Westmeath",
     "wexford": "Wexford",
     "wicklow": "Wicklow"
+  },
+  "garda": {
+    "cork-city": "Cork City",
+    "cork-county": "Cork County",
+    "dmr-north": "Dublin North",
+    "dmr-north-central": "Dublin North Central",
+    "dmr-south": "Dublin South",
+    "dmr-south-central": "Dublin South Central",
+    "dmr-east": "Dublin East",
+    "dmr-west": "Dublin West"
   }
 }

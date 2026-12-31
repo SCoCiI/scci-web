@@ -488,8 +488,8 @@
         "description": "The subscribe page, the Subscribe button in the header and the subscription API. Unsubscribing is never affected."
       },
       "dataRecords": {
-        "name": "Data: our records",
-        "description": "The “Our records” tab of the data page: maps and tables of incident counts by county and constituency, and the public API behind them. Also shows or hides “Data” in the navigation."
+        "name": "Data: community reports",
+        "description": "The “Community reports” tab of the data page: maps and tables of incident counts by county and constituency, and the public API behind them. The “Official statistics” tab and “Data” in the navigation are always shown."
       }
     },
     "confirm": {

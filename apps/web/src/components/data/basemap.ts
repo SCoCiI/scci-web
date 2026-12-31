@@ -13,6 +13,31 @@ import { basemapLang } from "@/lib/data/basemap-lang";
 export const BASEMAP_URL = process.env.NEXT_PUBLIC_BASEMAP_URL ?? "";
 /** Soft sea colour, also behind the map outside the basemap's frame (the frame is portrait). */
 export const SEA = "#d5e7ee";
+/**
+ * Land outside our areas (Northern Ireland, Scotland…) in a light grey, paler than "no data"
+ * (#d4d4d4): the basemap's greens (grass, farmland, woods, parks) looked like our brand-green
+ * colour classes.
+ */
+export const LAND = "#ececec";
+const LAND_FILLS = [
+  "earth",
+  "park_a",
+  "park_b",
+  "wood_a",
+  "wood_b",
+  "scrub_a",
+  "scrub_b",
+  "glacier",
+  "sand",
+  "beach",
+  "zoo",
+  "pedestrian",
+  "school",
+  "hospital",
+  "industrial",
+  "aerodrome",
+  "military",
+] as const;
 
 /** Memoises byte ranges so both layers read each tile from the network once. */
 function sharedSource(url: string, Source: typeof import("pmtiles").FetchSource) {
@@ -35,6 +60,23 @@ function sharedSource(url: string, Source: typeof import("pmtiles").FetchSource)
   };
 }
 
+/**
+ * One archive per page, shared by every map on it (the public data tab has two): separate readers
+ * of the same file raced each other and some tile requests failed. Fails early (and quietly, in
+ * addBasemap) when the file cannot be read, e.g. a CORS or network error; then the next map tries
+ * again.
+ */
+let archivePromise: Promise<import("pmtiles").PMTiles> | null = null;
+function sharedArchive(url: string) {
+  archivePromise ??= import("pmtiles").then(async ({ PMTiles, FetchSource }) => {
+    const archive = new PMTiles(sharedSource(url, FetchSource));
+    await archive.getHeader();
+    return archive;
+  });
+  archivePromise.catch(() => (archivePromise = null));
+  return archivePromise;
+}
+
 /** `alive` turns false once the map is removed (React may mount it twice in development). */
 export async function addBasemap(
   map: L.Map,
@@ -45,15 +87,30 @@ export async function addBasemap(
 ) {
   if (!BASEMAP_URL) return;
   try {
-    const [{ leafletLayer, paintRules, labelRules }, { namedFlavor }, { PMTiles, FetchSource }] =
-      await Promise.all([import("protomaps-leaflet"), import("@protomaps/basemaps"), import("pmtiles")]);
-    const archive = new PMTiles(sharedSource(BASEMAP_URL, FetchSource));
-    // Fails early (and quietly, below) when the file cannot be read, e.g. a CORS or network error.
-    await archive.getHeader();
+    const [{ leafletLayer, paintRules, labelRules }, { namedFlavor }, archive] = await Promise.all([
+      import("protomaps-leaflet"),
+      import("@protomaps/basemaps"),
+      sharedArchive(BASEMAP_URL),
+    ]);
     if (!alive()) return;
 
-    // The light theme with a calmer sea, so the area colours stand out.
-    const flavor = { ...namedFlavor("light"), water: SEA, background: SEA };
+    // The light theme with a calmer sea and grey land, so only our areas carry colour.
+    const light = namedFlavor("light");
+    const flavor = {
+      ...light,
+      ...Object.fromEntries(LAND_FILLS.map((k) => [k, LAND])),
+      landcover: light.landcover && {
+        grassland: LAND,
+        barren: LAND,
+        urban_area: LAND,
+        farmland: LAND,
+        glacier: LAND,
+        scrub: LAND,
+        forest: LAND,
+      },
+      water: SEA,
+      background: SEA,
+    };
     const common = { url: archive, bounds, maxDataZoom: maxZoom, maxZoom, noWrap: true };
     leafletLayer({
       ...common,

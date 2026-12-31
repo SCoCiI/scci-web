@@ -1,10 +1,9 @@
 import { useTranslations } from "next-intl";
-import { Mail, Phone } from "lucide-react";
-import { InstagramIcon } from "./icons/instagram-icon";
+import { Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ORG } from "@/lib/site";
 
-// docs/prd/0001-site-shell.md §4
+// docs/prd/0001-site-shell.md §4; the contact details live on the contact page (PRD-0008 §5).
 export function SiteFooter() {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
@@ -30,8 +29,9 @@ export function SiteFooter() {
           <p>{t("emergency")}</p>
         </div>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-3">
-          <div>
+        {/* Names on the left at their own width; the links centred in the space that is left. */}
+        <div className="mt-10 flex flex-col gap-10 md:flex-row md:items-start">
+          <div className="md:shrink-0">
             <p lang="ga" className="font-semibold">
               {ORG.names.ga}
             </p>
@@ -43,39 +43,9 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">
-              {t("contactHeading")}
-            </h2>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <a
-                  href={`mailto:${ORG.email}`}
-                  className="inline-flex min-h-11 items-center gap-2 break-all hover:underline"
-                >
-                  <Mail className="size-4 shrink-0" aria-hidden />
-                  {ORG.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={ORG.instagram.url}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className="inline-flex min-h-11 items-center gap-2 break-all hover:underline"
-                >
-                  <InstagramIcon className="size-4 shrink-0" />
-                  {ORG.instagram.handle}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">
-              {t("linksHeading")}
-            </h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 md:grid-cols-1">
+          {/* No visible heading; screen readers still hear the group's name. Two columns everywhere. */}
+          <nav aria-label={t("linksHeading")} className="md:flex md:flex-1 md:justify-center">
+            <ul className="grid w-fit grid-cols-2 gap-x-12">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="inline-flex min-h-11 items-center hover:underline">
@@ -84,7 +54,7 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
         <p className="mt-10 border-t border-white/20 pt-6 text-sm text-white/70">

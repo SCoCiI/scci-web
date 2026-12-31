@@ -29,7 +29,7 @@ export function parseView(params: { get(name: string): string | null }, now = ne
 
 /** Query string for a view, leaving out the defaults. */
 export function viewQuery(view: RecordsView, now = new Date()): string {
-  const q = new URLSearchParams({ tab: "records" });
+  const q = new URLSearchParams();
   if (view.year !== currentIrishYear(now)) q.set("year", String(view.year));
   if (view.by !== "county") q.set("by", view.by);
   return q.toString();

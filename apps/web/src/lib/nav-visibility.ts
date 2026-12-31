@@ -2,10 +2,9 @@ import "server-only";
 import { isFeatureVisible } from "./flags";
 
 /**
- * Links in the navigation that lead to hidden features (SPEC-0008 §8.2). "Data" has one tab so
- * far; when the CSO tab arrives, it is shown when either tab is visible.
+ * Links in the navigation that lead to hidden features (SPEC-0008 §8.2): community reports follow
+ * the "dataRecords" flag; "Data" then links straight to the official statistics (lib/nav.ts).
  */
 export async function hiddenNavHrefs(): Promise<string[]> {
-  const records = await isFeatureVisible("dataRecords");
-  return records ? [] : ["/data"];
+  return (await isFeatureVisible("dataRecords")) ? [] : ["/data/reports"];
 }

@@ -212,6 +212,38 @@ export const templates = {
         ],
       },
     })[l],
+
+  /** The CSO changed a table so a section of the public data tab cannot update (SPEC-0009 §5.3). */
+  csoParseFailed: (l: AdminLocale, p: { view: string; table: string; detail: string }): Copy =>
+    ({
+      "zh-Hans": {
+        subject: "CSO 数据无法更新",
+        title: "CSO 数据无法更新",
+        lines: [
+          `数据页「公开数据」中的「${p.view}」部分无法更新：CSO 表 ${p.table} 的结构与预期不同（${p.detail}）。`,
+          "页面会继续显示上次成功获取的数据。请把这封邮件转给开发人员处理。",
+        ],
+        notice: "同一部分 7 天内只会提醒一次。",
+      },
+      "zh-Hant": {
+        subject: "CSO 資料無法更新",
+        title: "CSO 資料無法更新",
+        lines: [
+          `資料頁「公開資料」中的「${p.view}」部分無法更新：CSO 表 ${p.table} 的結構與預期不同（${p.detail}）。`,
+          "頁面會繼續顯示上次成功取得的資料。請將這封郵件轉給開發人員處理。",
+        ],
+        notice: "同一部分 7 天內只會提醒一次。",
+      },
+      en: {
+        subject: "CSO data cannot be updated",
+        title: "CSO data cannot be updated",
+        lines: [
+          `The "${p.view}" section of the public data tab cannot be updated: CSO table ${p.table} is not as expected (${p.detail}).`,
+          "The page keeps showing the data last fetched. Please forward this email to a developer.",
+        ],
+        notice: "You are told about each section at most once a week.",
+      },
+    })[l],
 };
 
 /** Subscription emails (PRD-0007 §2.2): Simplified Chinese and English only. */
