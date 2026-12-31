@@ -39,7 +39,7 @@
   },
   "contact": {
     "title": "Makipag-ugnayan sa amin",
-    "intro": "Isa kaming grupo ng mga boluntaryo. Sasagot kami sa lalong madaling panahon, pero maaaring abutin ng ilang araw. Makakasagot kami sa Chinese o Ingles.",
+    "intro": "Makakasagot kami sa Chinese o Ingles.",
     "email": "Email",
     "copy": "Kopyahin",
     "copied": "Nakopya na",
@@ -286,10 +286,10 @@
         "ethnicityHeader": "Lahi",
         "asianNote": "Pinagsasama ng survey ang mga Tsino sa ibang Asyano (gaya ng Indian) at hindi ipinapakita nang hiwalay ang mga Tsino.",
         "settingsTitle": "Ayon sa sitwasyon: mga Asyano at lahat",
-        "settingsBase": "Mula sa lahat ng sumagot, kasama ang mga hindi saklaw ng sitwasyon (halimbawa, mga walang trabaho).",
+        "settingsBase": "Kinuwenta mula sa lahat ng sumagot, kasama ang mga hindi saklaw ng sitwasyon (halimbawa, mga walang trabaho).",
         "settingHeader": "Sitwasyon",
         "actionsTitle": "Ginawa matapos makaranas ng diskriminasyon",
-        "actionsBase": "Mula sa mga nakaranas ng diskriminasyon.",
+        "actionsBase": "Kinuwenta lamang sa mga nakaranas ng diskriminasyon.",
         "actionHeader": "Aksiyon"
       },
       "crime": {

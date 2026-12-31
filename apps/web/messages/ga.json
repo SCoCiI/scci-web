@@ -39,7 +39,7 @@
   },
   "contact": {
     "title": "Déan teagmháil linn",
-    "intro": "Is foireann oibrithe deonacha muid. Freagróimid chomh luath agus is féidir, ach d'fhéadfadh cúpla lá a bheith i gceist. Is féidir linn freagairt i Sínis nó i mBéarla.",
+    "intro": "Is féidir linn freagairt i Sínis nó i mBéarla.",
     "email": "Ríomhphost",
     "copy": "Cóipeáil",
     "copied": "Cóipeáilte",
@@ -286,10 +286,10 @@
         "ethnicityHeader": "Eitneacht",
         "asianNote": "Cuireann an suirbhé daoine Síneacha i dteannta cúlraí Áiseacha eile (mar Indiaigh); ní thaispeántar daoine Síneacha ar leith.",
         "settingsTitle": "De réir suímh: daoine Áiseacha agus gach duine",
-        "settingsBase": "As gach freagróir, lena n-áirítear iad siúd nach mbaineann an suíomh leo (mar shampla, daoine nach bhfuil ag obair).",
+        "settingsBase": "Ríomhtha as gach freagróir, lena n-áirítear daoine nach mbaineann an suíomh leo (mar shampla, daoine nach bhfuil ag obair).",
         "settingHeader": "Suíomh",
         "actionsTitle": "Cad a rinne daoine tar éis idirdhealú a fhulaingt",
-        "actionsBase": "As na daoine a d'fhulaing idirdhealú.",
+        "actionsBase": "Ríomhtha i measc na ndaoine a d'fhulaing idirdhealú amháin.",
         "actionHeader": "Gníomh"
       },
       "crime": {

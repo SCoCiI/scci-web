@@ -42,11 +42,9 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white/70 uppercase">
-              {t("linksHeading")}
-            </h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 md:grid-cols-1">
+          {/* No visible heading; screen readers still hear the group's name. Two columns everywhere. */}
+          <nav aria-label={t("linksHeading")}>
+            <ul className="grid grid-cols-2 gap-x-4">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="inline-flex min-h-11 items-center hover:underline">
@@ -55,7 +53,7 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
         <p className="mt-10 border-t border-white/20 pt-6 text-sm text-white/70">

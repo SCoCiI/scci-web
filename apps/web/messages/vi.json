@@ -39,7 +39,7 @@
   },
   "contact": {
     "title": "Liên hệ",
-    "intro": "Chúng tôi là một nhóm tình nguyện viên. Chúng tôi sẽ trả lời sớm nhất có thể, nhưng có thể mất vài ngày. Chúng tôi có thể trả lời bằng tiếng Trung hoặc tiếng Anh.",
+    "intro": "Chúng tôi có thể trả lời bằng tiếng Trung hoặc tiếng Anh.",
     "email": "Email",
     "copy": "Sao chép",
     "copied": "Đã sao chép",
@@ -286,10 +286,10 @@
         "ethnicityHeader": "Sắc tộc",
         "asianNote": "Khảo sát xếp người Hoa chung nhóm \"người châu Á\" với các gốc châu Á khác (như người Ấn Độ), không tách riêng người Hoa.",
         "settingsTitle": "Theo hoàn cảnh: người châu Á và tất cả",
-        "settingsBase": "Tính trên tất cả người trả lời, kể cả những người không liên quan đến hoàn cảnh đó (ví dụ người không đi làm).",
+        "settingsBase": "Tỷ lệ được tính trên tất cả người trả lời, kể cả những người không liên quan đến hoàn cảnh đó (ví dụ người không đi làm).",
         "settingHeader": "Hoàn cảnh",
         "actionsTitle": "Hành động sau khi bị phân biệt đối xử",
-        "actionsBase": "Tính trên những người đã bị phân biệt đối xử.",
+        "actionsBase": "Tỷ lệ chỉ tính trong số những người đã bị phân biệt đối xử.",
         "actionHeader": "Hành động"
       },
       "crime": {
