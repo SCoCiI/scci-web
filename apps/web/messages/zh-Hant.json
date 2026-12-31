@@ -286,7 +286,7 @@
         "ethnicityHeader": "族裔",
         "asianNote": "這項調查把華人與印度裔等其他亞裔合為「亞裔」一類，沒有單獨列出華人。",
         "settingsTitle": "依場景：亞裔與所有人",
-        "settingsBase": "比例按所有受訪者計算，包括與該場景無關的人（例如沒有工作的人），所以數字看起來偏低。",
+        "settingsBase": "比例按所有受訪者計算，包括與該場景無關的人（例如沒有工作的人）。",
         "settingHeader": "場景",
         "actionsTitle": "遭受歧視後採取的行動",
         "actionsBase": "比例只在遭受過歧視的人當中計算。",
