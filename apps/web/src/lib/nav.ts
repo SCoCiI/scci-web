@@ -4,13 +4,6 @@ export type NavItem = NavLink | { label: string; children: NavLink[] };
 
 export const MAIN_NAV: NavItem[] = [
   {
-    label: "about",
-    children: [
-      { href: "/about", label: "aboutUs" },
-      { href: "/declaration", label: "declaration" },
-    ],
-  },
-  {
     label: "events",
     children: [
       { href: "/events/upcoming", label: "upcoming" },
@@ -25,8 +18,15 @@ export const MAIN_NAV: NavItem[] = [
       { href: "/data/statistics", label: "statistics" },
     ],
   },
-  { href: "/volunteer", label: "joinUs" },
-  { href: "/contact", label: "contact" },
+  {
+    label: "about",
+    children: [
+      { href: "/about", label: "aboutUs" },
+      { href: "/declaration", label: "declaration" },
+      { href: "/volunteer", label: "joinUs" },
+      { href: "/contact", label: "contact" },
+    ],
+  },
 ];
 
 export function isGroup(item: NavItem): item is { label: string; children: NavLink[] } {
