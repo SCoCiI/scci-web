@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "緊急狀況請撥打 999 或 112。本委員會不取代警方或緊急服務。",
-    "contactHeading": "聯絡方式",
     "linksHeading": "連結",
     "privacy": "隱私權政策",
     "terms": "使用條款",
     "copyright": "© {year} 愛爾蘭華人安全委員會"
+  },
+  "contact": {
+    "title": "聯絡我們",
+    "intro": "我們由志願者組成，會盡快回覆，但可能需要幾天時間。我們可以用中文或英文回覆。",
+    "email": "電子郵件",
+    "copy": "複製",
+    "copied": "複製成功",
+    "copyFailed": "複製失敗，請手動複製",
+    "whatsapp": "WhatsApp 社群",
+    "joinWhatsapp": "加入 WhatsApp 社群",
+    "qr": "QR 碼",
+    "qrImage": "{channel} 的 QR 碼",
+    "qrHint": "用手機相機掃描 QR 碼",
+    "close": "關閉"
   },
   "notFound": {
     "title": "找不到頁面",

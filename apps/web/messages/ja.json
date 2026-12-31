@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "緊急時は 999 または 112 に電話してください。当委員会は警察や緊急サービスに代わるものではありません。",
-    "contactHeading": "連絡先",
     "linksHeading": "リンク",
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "intro": "私たちはボランティアのチームです。できるだけ早く返信しますが、数日かかることがあります。中国語または英語で返信できます。",
+    "email": "メール",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした。手動でコピーしてください。",
+    "whatsapp": "WhatsApp コミュニティ",
+    "joinWhatsapp": "WhatsApp コミュニティに参加",
+    "qr": "QR コード",
+    "qrImage": "{channel} の QR コード",
+    "qrHint": "スマートフォンのカメラで QR コードを読み取ってください。",
+    "close": "閉じる"
   },
   "notFound": {
     "title": "ページが見つかりません",

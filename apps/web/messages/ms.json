@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "Dalam kecemasan, hubungi 999 atau 112. Jawatankuasa ini tidak menggantikan polis atau perkhidmatan kecemasan.",
-    "contactHeading": "Hubungi",
     "linksHeading": "Pautan",
     "privacy": "Dasar privasi",
     "terms": "Terma penggunaan",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "Hubungi kami",
+    "intro": "Kami ialah pasukan sukarelawan. Kami akan membalas secepat mungkin, tetapi mungkin mengambil masa beberapa hari. Kami boleh membalas dalam bahasa Cina atau Inggeris.",
+    "email": "E-mel",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "copyFailed": "Tidak dapat menyalin. Sila salin secara manual.",
+    "whatsapp": "Komuniti WhatsApp",
+    "joinWhatsapp": "Sertai komuniti WhatsApp",
+    "qr": "Kod QR",
+    "qrImage": "Kod QR {channel}",
+    "qrHint": "Imbas kod QR dengan kamera telefon anda.",
+    "close": "Tutup"
   },
   "notFound": {
     "title": "Halaman tidak ditemui",

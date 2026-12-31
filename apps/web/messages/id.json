@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "Dalam keadaan darurat, hubungi 999 atau 112. Komite tidak menggantikan polisi atau layanan darurat.",
-    "contactHeading": "Kontak",
     "linksHeading": "Tautan",
     "privacy": "Kebijakan privasi",
     "terms": "Ketentuan penggunaan",
     "copyright": "© {year} Safety Committee of Chinese in Ireland"
+  },
+  "contact": {
+    "title": "Hubungi kami",
+    "intro": "Kami adalah tim relawan. Kami akan membalas secepatnya, tetapi mungkin perlu beberapa hari. Kami dapat membalas dalam bahasa Mandarin atau Inggris.",
+    "email": "Email",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "copyFailed": "Gagal menyalin. Silakan salin secara manual.",
+    "whatsapp": "Komunitas WhatsApp",
+    "joinWhatsapp": "Gabung komunitas WhatsApp",
+    "qr": "Kode QR",
+    "qrImage": "Kode QR {channel}",
+    "qrHint": "Pindai kode QR dengan kamera ponsel Anda.",
+    "close": "Tutup"
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",

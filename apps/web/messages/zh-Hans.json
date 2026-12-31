@@ -32,11 +32,24 @@
   },
   "footer": {
     "emergency": "紧急情况请拨打 999 或 112。本委员会不替代警方或紧急服务。",
-    "contactHeading": "联系方式",
     "linksHeading": "链接",
     "privacy": "隐私政策",
     "terms": "使用条款",
     "copyright": "© {year} 爱尔兰华人安全委员会"
+  },
+  "contact": {
+    "title": "联系我们",
+    "intro": "我们由志愿者组成，会尽快回复，但可能需要几天时间。我们可以用中文或英文回复。",
+    "email": "邮箱",
+    "copy": "复制",
+    "copied": "复制成功",
+    "copyFailed": "复制失败，请手动复制",
+    "whatsapp": "WhatsApp 社群",
+    "joinWhatsapp": "加入 WhatsApp 社群",
+    "qr": "二维码",
+    "qrImage": "{channel} 的二维码",
+    "qrHint": "用手机相机扫描二维码",
+    "close": "关闭"
   },
   "notFound": {
     "title": "页面不存在",
